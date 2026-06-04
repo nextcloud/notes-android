@@ -47,6 +47,8 @@
 
     <color name="widget_background">#ddffffff</color>
     <color name="widget_foreground">#222222</color>
+    <color name="widget_interactive_background">@color/material_dynamic_neutral_variant90</color>
+    <color name="widget_card_background">@color/material_dynamic_neutral99</color>
 
     <color name="action_mode_background">#ededed</color>
     <color name="fontAppbar">#666666</color>
