@@ -81,6 +81,7 @@ public abstract class BaseNoteFragment extends BrandedFragment implements Catego
     @Nullable
     protected NoteFragmentListener listener;
     private boolean titleModified = false;
+    private boolean changesDiscarded = false;
 
     protected boolean isNew = true;
 
@@ -189,6 +190,7 @@ public abstract class BaseNoteFragment extends BrandedFragment implements Catego
     @Override
     public void onResume() {
         super.onResume();
+        changesDiscarded = false;
 
         if (note == null) {
             Log.e(TAG, "note is null, onResume");
@@ -266,6 +268,7 @@ public abstract class BaseNoteFragment extends BrandedFragment implements Catego
     public boolean onOptionsItemSelected(MenuItem item) {
         final int itemId = item.getItemId();
         if (itemId == R.id.menu_cancel) {
+            changesDiscarded = true;
             executor.submit(() -> {
                 if (originalNote == null) {
                     repo.deleteNoteAndSync(localAccount, note.getId());
@@ -410,6 +413,11 @@ public abstract class BaseNoteFragment extends BrandedFragment implements Catego
      */
     protected void saveNote(@Nullable ISyncCallback callback) {
         Log.d(TAG, "saveData()");
+        if (changesDiscarded) {
+            Log.v(TAG, "... not saving, since changes have been discarded");
+            return;
+        }
+
         if (note == null) {
             Log.e(TAG, "note is null, saveNote");
             return;
