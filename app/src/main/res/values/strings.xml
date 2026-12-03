@@ -556,6 +556,32 @@
     <string name="version_restored">Version restored</string>
     <string name="version_restore_failed_unsupported">Version restore not supported: please upgrade Nextcloud Files app</string>
     <string name="version_restore_failed">Could not restore version</string>
+    <!-- TRANSLATORS: %1$s is a date and time, e.g. "Dec 2, 2026, 14:30" -->
+    <string name="version_subtitle">Version from %1$s</string>
+    <string name="version_current">Current version</string>
+    <string name="version_initial">Initial version</string>
+    <string name="version_show">Show version</string>
+    <string name="version_restore_action">Restore version</string>
+    <string name="version_restore_dialog_title">Restore version?</string>
+    <!-- TRANSLATORS: %1$s is a date and time, e.g. "Dec 2, 2026, 14:30" -->
+    <string name="version_restore_dialog_message">The note will be replaced with the version from %1$s. The current content is kept as a new version.</string>
+    <string name="version_view_changes">Changes</string>
+    <string name="version_view_full_text">Full text</string>
+    <string name="version_load_failed">Could not load this version. Check your connection and try again.</string>
+    <string name="version_not_found">This version is no longer available</string>
+    <string name="version_try_again">Try again</string>
+    <string name="version_no_changes">This version matches the current note</string>
+    <string name="version_diff_legend_removed">Only in this version</string>
+    <string name="version_diff_legend_added">Only in the current note</string>
+    <string name="version_diff_legend_entry" translatable="false">%1$s%2$s</string>
+    <string name="version_diff_marker_unchanged" translatable="false">"  "</string>
+    <string name="version_diff_marker_removed" translatable="false">"− "</string>
+    <string name="version_diff_marker_added" translatable="false">"+ "</string>
+    <!-- TRANSLATORS: %1$d is the number of unchanged lines that are not shown, e.g. "⋯ 12 unchanged lines" -->
+    <plurals name="version_diff_hidden_lines">
+        <item quantity="one">⋯ %1$d unchanged line</item>
+        <item quantity="other">⋯ %1$d unchanged lines</item>
+    </plurals>
 
     <string name="placeholder_filename">Note.md</string>
     <string name="activities_favorite">Favorite</string>
