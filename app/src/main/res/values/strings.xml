@@ -24,7 +24,6 @@
     <string name="simple_about">About</string>
     <string name="simple_link">Link</string>
     <string name="action_note_deleted">Deleted %1$s</string>
-    <string name="action_note_restored">Restored %1$s</string>
     <string name="action_undo">Undo</string>
     <string name="action_uncategorized">Uncategorized</string>
     <string name="menu_delete">Delete</string>
@@ -39,7 +38,7 @@
     <string name="search_in_category">Search in %1$s</string>
     <string name="search_in_all">Search all notes</string>
 
-    <string name="change_category_title">Choose a category</string>
+    <string name="category_name">Category name</string>
 
     <!-- UsersAndGroupsSearchProvider -->
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
@@ -208,7 +207,9 @@
     <string name="error_sync_maintenance">The server is in maintenance mode. Your changes will sync later.</string>
     <string name="error_sync_insufficient_storage">Your Nextcloud storage is full. Free up space to sync your changes.</string>
     <string name="error_sync_server_unreachable">Could not reach your server. Check your connection and the Nextcloud Files app.</string>
-    <string name="error_sync_token_mismatch">Notes lost access to your Files app account. Remove and add the account again.</string>
+    <string name="error_sync_no_network">No network connection. Your changes will sync later.</string>
+    <string name="error_sync_token">Notes lost access to your Nextcloud account. Grant access again to keep syncing.</string>
+    <string name="error_sync_account_removed">This account was removed from the Nextcloud Files app. Log in again with the same account (%1$s) to keep syncing.</string>
     <string name="error_no_network">No network connection</string>
     <string name="error_maintenance_mode">Server is in maintenance mode</string>
     <string name="error_unknown">An unknown error has occurred.</string>
@@ -331,7 +332,7 @@
     <!-- Like a gift -->
     <string name="category_presents">Presents</string>
 
-    <string name="account_already_imported">Account has already been imported</string>
+    <string name="account_access_renewed">Access to your account was renewed.</string>
     <string name="no_notes_yet">No notes yet</string>
     <string name="no_notes_yet_description">Press + button to create a new note</string>
     <string name="simple_more">More</string>
@@ -393,10 +394,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Deleted one note</item>
         <item quantity="other">Deleted %1$d notes</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Restored one note</item>
-        <item quantity="other">Restored %1$d notes</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Share content of %1$d note</item>
@@ -482,6 +479,7 @@
     <string name="error_action_open_deck_info">Open App info</string>
     <string name="error_action_open_network">Network settings</string>
     <string name="error_action_update_files_app">Update</string>
+    <string name="error_action_grant_access">Grant access</string>
     <string name="no_account_configured_yet">No account configured yet</string>
     <string name="no_other_accounts">You don\'t have configured any other accounts yet.</string>
     <string name="choose_account">Choose account</string>
@@ -574,5 +572,9 @@
 
     <string name="action_see_details">Details</string>
     <string name="action_send_share">Send/share</string>
+    <string name="action_favorite">Add to favorites</string>
+    <string name="action_unfavorite">Remove from favorites</string>
+    <string name="action_edit_category">Edit category</string>
+    <string name="action_delete_note">Delete note</string>
 
 </resources>

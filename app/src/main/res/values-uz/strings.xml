@@ -30,6 +30,7 @@
     <string name="action_back">Orqaga</string>
     <string name="action_create">Yangi eslatma</string>
     <string name="action_edit_save">Saqlash</string>
+    <string name="action_favorite">Sevimlilarga qo\'shing</string>
     <string name="action_formatting_help">Formatlash</string>
     <string name="action_note_deleted"> %1$sni o\'chirish</string>
     <string name="action_note_restored"> %1$sqayta tiklandi</string>
@@ -40,6 +41,7 @@
     <string name="action_trashbin">O\'chirilgan qaydlar</string>
     <string name="action_uncategorized">Kategoriyasiz</string>
     <string name="action_undo">Bekor qilish</string>
+    <string name="action_unfavorite">Sevimlilardan olib tashlang</string>
     <string name="activities_favorite">Sevimli</string>
     <string name="activities_no_results">Hozircha qoʻshimchalar, oʻzgartirishlar va baham koʻrish kabi tadbirlar yoʻq.</string>
     <string name="activities_title">Faollik</string>
@@ -115,6 +117,7 @@
     <string name="ecosystem_apps_display_talk">Gaplash</string>
     <string name="ecosystem_apps_talk">Keyingi bulut suhbati</string>
     <string name="email_pick_failed">Elektron pochta manzilini tanlashda xatolik yuz berdi.</string>
+    <string name="error_action_grant_access">Ruxsat berish</string>
     <string name="error_action_open_battery_settings">Batareya sozlamalari</string>
     <string name="error_action_open_deck_info">Ilova ma\'lumotlarini oching</string>
     <string name="error_action_open_network">Tarmoq sozlamalari</string>
@@ -370,9 +373,6 @@
     </plurals>
     <plurals name="bulk_notes_deleted">
         <item quantity="other"> %1$d ta qayd oʻchirildi</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="other"> %1$d ta qayd tiklandi</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="other"> %1$d ta qayd mazmunini ulashing</item>

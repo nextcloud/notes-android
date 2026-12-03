@@ -24,13 +24,17 @@
     <string name="about_translators_transifex">Nextcloud komunita na %1$s</string>
     <string name="about_version">Momentálne používate %1$s</string>
     <string name="about_version_title">Verzia</string>
+    <string name="account_access_renewed">Prístup k vášmu účtu bol obnovený.</string>
     <string name="account_already_imported">Účet už bol importovaný</string>
     <string name="account_imported">Účet bol importovaný.</string>
     <string name="account_not_found">Účet sa nenašiel!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Nepodarilo sa získať stav, prosím, skúste to znova.</string>
     <string name="action_back">Späť</string>
     <string name="action_create">Nová poznámka</string>
+    <string name="action_delete_note">Zmazať poznámku</string>
+    <string name="action_edit_category">Upraviť kategóriu</string>
     <string name="action_edit_save">Uložiť</string>
+    <string name="action_favorite">Pridať do obľúbených</string>
     <string name="action_formatting_help">Formátovanie</string>
     <string name="action_note_deleted">Vymazané %1$s</string>
     <string name="action_note_restored">Obnovené %1$s</string>
@@ -42,7 +46,10 @@
     <string name="action_trashbin">Zmazané poznámky</string>
     <string name="action_uncategorized">Nezaradené</string>
     <string name="action_undo">Vrátiť</string>
+    <string name="action_unfavorite">Odstrániť z obľúbených</string>
+    <string name="activities_error">Pri načítavaní aktivít sa vyskytla chyba</string>
     <string name="activities_favorite">Obľúbené</string>
+    <string name="activities_fetch_failed">Nepodarilo sa načítať aktivity</string>
     <string name="activities_no_results">Zatiaľ neexistujú žiadne udalosti, ako sú prírastky, zmeny a zdieľania.</string>
     <string name="activities_title">Aktivity</string>
     <string name="activity_chooser_send_file_title">Odoslať</string>
@@ -78,6 +85,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Videá</string>
     <string name="category_music">Hudba</string>
+    <string name="category_name">Názov kategórie</string>
     <string name="category_password">Heslo</string>
     <string name="category_passwords">Heslá</string>
     <string name="category_play">Hrať</string>
@@ -121,6 +129,7 @@
     <string name="ecosystem_apps_more">Ďalšie Nextcloud aplikácie</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Nepodarilo sa vybrať e-mailovú adresu.</string>
+    <string name="error_action_grant_access">Povoliť prístup</string>
     <string name="error_action_open_battery_settings">Nastavenia batérie.</string>
     <string name="error_action_open_deck_info">Otvoriť informácie o aplikácii</string>
     <string name="error_action_open_network">Nastavenia siete</string>
@@ -147,14 +156,16 @@
     <string name="error_no_network">Bez sieťového pripojenia</string>
     <string name="error_setting_status_message">Chyba pri nastavovaní správy stavu!</string>
     <string name="error_sync">Synchronizácia zlyhala: %1$s</string>
+    <string name="error_sync_account_removed">Tento účet bol odstránený z aplikácie Nextcloud Files. Ak chcete pokračovať v synchronizácii, prihláste sa znova pomocou rovnakého účtu (%1$s).</string>
     <string name="error_sync_insufficient_storage">Vaše úložisko Nextcloud je plné. Uvoľnite miesto, aby sa vaše zmeny zosynchronizovali.</string>
     <string name="error_sync_locked">Poznámka je otvorená v inej aplikácii. Ak chcete zosynchronizovať zmeny, zatvorte ju tam.</string>
     <string name="error_sync_maintenance">Server je v režime údržby. Vaše zmeny sa zosynchronizujú neskôr.</string>
+    <string name="error_sync_no_network">Žiadne sieťové pripojenie. Vaše zmeny sa zosynchronizujú neskôr.</string>
     <string name="error_sync_notes_app_unavailable">Aplikácia Notes nie je dostupná na vašom serveri.</string>
     <string name="error_sync_permission">Nemáte oprávnenie uložiť túto poznámku. Skontrolujte svoj prístup a skúste to znova.</string>
     <string name="error_sync_server_error">Server nemohol uložiť vaše zmeny. Požiadajte správcu, aby skontroloval protokoly.</string>
     <string name="error_sync_server_unreachable">Nepodarilo sa pripojiť k vášmu serveru. Skontrolujte pripojenie a aplikáciu Nextcloud Files.</string>
-    <string name="error_sync_token_mismatch">Aplikácia Notes stratila prístup k vášmu účtu v aplikácii Files. Odstráňte účet a znova ho pridajte.</string>
+    <string name="error_sync_token">Aplikácia Notes stratila prístup k vášmu účtu Nextcloud. Ak chcete pokračovať v synchronizácii, udeľte jej prístup znova.</string>
     <string name="error_sync_unauthorized">Vaše prihlásenie už nie je platné. Znova sa prihláste v aplikácii Nextcloud Files.</string>
     <string name="error_synchronization">Synchronizácia zlyhala</string>
     <string name="error_unknown">Vyskytla sa neznáma chyba</string>
@@ -289,6 +300,7 @@
     <string name="online">Pripojený</string>
     <string name="online_status">Stav prítomnosti</string>
     <string name="pin_to_homescreen">Pripnúť na domovskú obrazovku</string>
+    <string name="placeholder_filename">Poznámka.md</string>
     <string name="pref_value_font_normal">Normálne</string>
     <string name="pref_value_lock">Ochrana heslom</string>
     <string name="pref_value_wifi_and_mobile">Synchronizovať cez Wi-Fi a mobilné dáta</string>
@@ -395,6 +407,7 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">Nepodarilo sa obnoviť verziu</string>
+    <string name="version_restore_failed_unsupported">Obnovenie verzie nie je podporované: aktualizujte aplikáciu Nextcloud Files</string>
     <string name="version_restored">Verzia bola obnovená</string>
     <string name="welcome_text">Vitajte v %1$s</string>
     <string name="whats_your_status">Aký je váš stav?</string>
@@ -424,12 +437,6 @@
         <item quantity="few">Odstránené %1$d poznámky</item>
         <item quantity="many">Odstránené %1$d poznámky</item>
         <item quantity="other">Odstránených %1$d poznámok</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Obnovená jedna poznámka</item>
-        <item quantity="few">Obnovené %1$d poznámky</item>
-        <item quantity="many">Obnovené %1$d poznámky</item>
-        <item quantity="other">Obnovených %1$d poznámok</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Zdieľať obsah %1$d poznámky</item>

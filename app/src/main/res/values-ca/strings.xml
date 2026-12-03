@@ -29,18 +29,27 @@
     <string name="account_not_found">No s\'ha trobat el compte!</string>
     <string name="action_back">Torna</string>
     <string name="action_create">Nota nova</string>
+    <string name="action_delete_note">Suprimeix l\'anotació</string>
+    <string name="action_edit_category">Edita la categoria</string>
     <string name="action_edit_save">Desa</string>
+    <string name="action_favorite">Afegeix a preferits</string>
     <string name="action_formatting_help">Format</string>
     <string name="action_note_deleted">S\'ha suprimit %1$s</string>
     <string name="action_note_restored">S\'ha restaurat %1$s</string>
     <string name="action_search">Cerca</string>
+    <string name="action_see_details">Detalls</string>
     <string name="action_settings">Paràmetres</string>
     <string name="action_sorting_method">Mètode d\'ordenació</string>
     <string name="action_trashbin">Notes suprimides</string>
     <string name="action_uncategorized">Sense categoria</string>
     <string name="action_undo">Desfés</string>
+    <string name="action_unfavorite">Suprimeix dels preferits</string>
+    <string name="activities_favorite">En els preferits</string>
+    <string name="activities_no_results">Encara no hi ha esdeveniments com ara addicions, canvis i comparticions.</string>
+    <string name="activities_title">Activitats</string>
     <string name="activity_chooser_send_file_title">Envia</string>
     <string name="activity_chooser_title">Envia l\'enllaç a…</string>
+    <string name="activity_icon">Activitat</string>
     <string name="activity_select_single_note">Seleccioneu una nota</string>
     <string name="activity_sharing_title">Ús compartit</string>
     <string name="add_account">Afegeix un compte</string>
@@ -113,6 +122,7 @@
     <string name="ecosystem_apps_more">Més aplicacions de Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">No s\'ha pogut triar l\'adreça electrònica.</string>
+    <string name="error_action_grant_access">Concedeix l\'accés</string>
     <string name="error_action_open_battery_settings">Paràmetres de la bateria</string>
     <string name="error_action_open_deck_info">Obre la informació de l\'aplicació</string>
     <string name="error_action_open_network">Paràmetres de la xarxa</string>
@@ -206,11 +216,13 @@
     <string name="manage_accounts">Gestiona els comptes</string>
     <string name="menu_change_category">Categoria</string>
     <string name="menu_delete">Suprimeix</string>
+    <string name="menu_details">Detalls</string>
     <string name="menu_edit_title">Edita el títol</string>
     <string name="menu_favorite">Preferida</string>
     <string name="menu_preview">Previsualitza</string>
     <string name="menu_share">Comparteix</string>
     <string name="mute_all_notifications">Silencieu totes les notificacions</string>
+    <string name="new_version_was_created">S\'ha creat una nova versió</string>
     <string name="no_account_configured_yet">Encara no s\'ha configurat cap compte</string>
     <string name="no_actions">No hi ha cap acció per a aquest usuari</string>
     <string name="no_browser_available">No hi ha cap aplicació disponible per manegar els enllaços</string>
@@ -345,6 +357,8 @@
     <string name="today">Avui</string>
     <string name="unlock_notes">Desbloca les notes</string>
     <string name="username">Nom d\'usuari</string>
+    <string name="version_restore_failed">No s\'ha pogut recuperar la versió</string>
+    <string name="version_restored">S\'ha recuperat la versió</string>
     <string name="welcome_text">Us donem la benvinguda a %1$s</string>
     <string name="whats_your_status">Quin és el vostre estat?</string>
     <string name="widget_entry_fav_contentDescription">La icona de l\'estrella serveix per a marcar un element com a preferit</string>
@@ -362,10 +376,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">S\'ha suprimit una nota</item>
         <item quantity="other">S\'han suprimit %1$d notes</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">S\'ha restaurat una nota</item>
-        <item quantity="other">S\'han restaurat %1$d notes</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Comparteix el contingut d\'%1$d nota</item>

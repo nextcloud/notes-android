@@ -24,13 +24,17 @@
     <string name="about_translators_transifex">%1$s 上的 Nextcloud 社群</string>
     <string name="about_version">你目前使用 %1$s</string>
     <string name="about_version_title">版本</string>
+    <string name="account_access_renewed">您帳號的存取權已更新。</string>
     <string name="account_already_imported">已成功匯入帳戶</string>
     <string name="account_imported">已匯入賬戶。</string>
     <string name="account_not_found">找不到帳號！</string>
     <string name="account_switch_dialog_status_fetching_error_message">無法擷取狀態，請重試。</string>
     <string name="action_back">返回</string>
     <string name="action_create">新筆記</string>
+    <string name="action_delete_note">刪除筆記</string>
+    <string name="action_edit_category">編輯分類</string>
     <string name="action_edit_save">儲存</string>
+    <string name="action_favorite">新增至最愛</string>
     <string name="action_formatting_help">文字樣式</string>
     <string name="action_note_deleted">已刪除 %1$s</string>
     <string name="action_note_restored">已還原 %1$s</string>
@@ -42,7 +46,10 @@
     <string name="action_trashbin">已刪除筆記</string>
     <string name="action_uncategorized">未分類</string>
     <string name="action_undo">上一步</string>
+    <string name="action_unfavorite">從最愛中移除</string>
+    <string name="activities_error">載入活動時發生錯誤</string>
     <string name="activities_favorite">最愛</string>
+    <string name="activities_fetch_failed">無法擷取活動</string>
     <string name="activities_no_results">尚未有任何新增、變更或分享事件。</string>
     <string name="activities_title">活動狀態</string>
     <string name="activity_chooser_send_file_title">傳送</string>
@@ -78,6 +85,7 @@
     <string name="category_movie">電影</string>
     <string name="category_movies">電影</string>
     <string name="category_music">音樂</string>
+    <string name="category_name">分類名稱</string>
     <string name="category_password">密碼</string>
     <string name="category_passwords">密碼</string>
     <string name="category_play">播放</string>
@@ -121,6 +129,7 @@
     <string name="ecosystem_apps_more">更多 Nextcloud 應用程式</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">挑選電子郵件地址失敗。</string>
+    <string name="error_action_grant_access">授權存取</string>
     <string name="error_action_open_battery_settings">電池設定</string>
     <string name="error_action_open_deck_info">開啟應用程式資訊</string>
     <string name="error_action_open_network">網路設定</string>
@@ -147,14 +156,16 @@
     <string name="error_no_network">沒有網路連線</string>
     <string name="error_setting_status_message">設定狀態訊息時發生錯誤！</string>
     <string name="error_sync">同步失敗：%1$s</string>
+    <string name="error_sync_account_removed">此帳號已從 Nextcloud Files 應用程式中移除。再次使用相同帳號 (%1$s) 登入以維持同步。</string>
     <string name="error_sync_insufficient_storage">您的 Nextcloud 儲存空間已滿。請釋放空間以同步變更。</string>
     <string name="error_sync_locked">有另一個應用程式正在開啟此筆記。請先在該應用程式關閉筆記以同步變更。</string>
     <string name="error_sync_maintenance">伺服器正處於維護模式。您的變更將於稍後同步。</string>
+    <string name="error_sync_no_network">沒有網路連線。您的變更將於稍後同步。</string>
     <string name="error_sync_notes_app_unavailable">您的伺服器上並未提供筆記應用程式。</string>
     <string name="error_sync_permission">您無權儲存此筆記。請檢查您的存取權，然後重試。</string>
     <string name="error_sync_server_error">伺服器無法儲存您的變更。請要求您的管理員檢查紀錄檔。</string>
     <string name="error_sync_server_unreachable">無法連線至您的伺服器。請檢查網路連線及 Nextcloud Files 應用程式。</string>
-    <string name="error_sync_token_mismatch">筆記應用程式已失去對您 Files 應用程式帳號的存取權。請移除該帳號後重新加入。</string>
+    <string name="error_sync_token">「筆記」已無法存取您的 Nextcloud 帳號。請重新授予存取權以維持同步。</string>
     <string name="error_sync_unauthorized">您的登入資訊已失效。請在 Nextcloud Files 應用程式中重新登入。</string>
     <string name="error_synchronization">同步失敗</string>
     <string name="error_unknown">發生未知錯誤。</string>
@@ -289,6 +300,7 @@
     <string name="online">上線</string>
     <string name="online_status">線上狀態</string>
     <string name="pin_to_homescreen">釘選至主畫面</string>
+    <string name="placeholder_filename">Note.md</string>
     <string name="pref_value_font_normal">一般</string>
     <string name="pref_value_lock">密碼保護</string>
     <string name="pref_value_wifi_and_mobile">在使用 Wi-Fi 及行動網路時同步</string>
@@ -395,6 +407,7 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">無法還原版本</string>
+    <string name="version_restore_failed_unsupported">不支援版本還原：請升級 Nextcloud Files 應用程式</string>
     <string name="version_restored">版本已還原</string>
     <string name="welcome_text">歡迎使用 %1$s</string>
     <string name="whats_your_status">您目前的狀態是什麼呢？</string>
@@ -415,9 +428,6 @@
     </plurals>
     <plurals name="bulk_notes_deleted">
         <item quantity="other">已刪除 %1$d 記事</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="other">已回復 %1$d 記事</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="other">共享 %1$d 記事內容</item>

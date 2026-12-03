@@ -24,26 +24,37 @@
     <string name="about_translators_transifex">Communauté Nextcloud sur %1$s</string>
     <string name="about_version">Vous utilisez actuellement %1$s</string>
     <string name="about_version_title">Version</string>
+    <string name="account_access_renewed">L\'accès à votre compte a été renouvelé.</string>
     <string name="account_already_imported">Ce compte a déjà été importé</string>
     <string name="account_imported">Compte importé.</string>
     <string name="account_not_found">Compte introuvable !</string>
     <string name="account_switch_dialog_status_fetching_error_message">Impossible de récupérer le statut, Veuillez réessayer.</string>
     <string name="action_back">Retour</string>
     <string name="action_create">Nouvelle note</string>
+    <string name="action_delete_note">Supprimer la note</string>
+    <string name="action_edit_category">Modifier une catégorie</string>
     <string name="action_edit_save">Enregistrer</string>
+    <string name="action_favorite">Ajouter aux favoris</string>
     <string name="action_formatting_help">Formatage</string>
     <string name="action_note_deleted">%1$s supprimé</string>
     <string name="action_note_restored">%1$s restauré</string>
     <string name="action_search">Rechercher</string>
+    <string name="action_see_details">Détails</string>
+    <string name="action_send_share">Envoyer / Partager</string>
     <string name="action_settings">Paramètres</string>
     <string name="action_sorting_method">Méthode de tri</string>
     <string name="action_trashbin">Notes supprimées</string>
     <string name="action_uncategorized">Non catégorisé</string>
     <string name="action_undo">Annuler</string>
+    <string name="action_unfavorite">Retirer des favoris</string>
+    <string name="activities_error">Une erreur est survenue lors du chargement des activités</string>
     <string name="activities_favorite">Ajouter aux favoris</string>
+    <string name="activities_fetch_failed">Impossible de récupérer les activités</string>
     <string name="activities_no_results">Aucun événement d’ajout, de modification ou de partage pour l’instant.</string>
+    <string name="activities_title">Activités</string>
     <string name="activity_chooser_send_file_title">Envoyer</string>
     <string name="activity_chooser_title">Envoyer le lien vers…</string>
+    <string name="activity_icon">Activité</string>
     <string name="activity_select_single_note">Choisir une note</string>
     <string name="activity_sharing_details_title">Détails du partage</string>
     <string name="activity_sharing_title">Partage</string>
@@ -74,6 +85,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Films</string>
     <string name="category_music">Musique</string>
+    <string name="category_name">Nom de la catégorie</string>
     <string name="category_password">Mot de passe</string>
     <string name="category_passwords">Mots de passe</string>
     <string name="category_play">Lire</string>
@@ -117,6 +129,7 @@
     <string name="ecosystem_apps_more">Plus d\'applis Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Le choix de l\'adresse e-mail a échoué.</string>
+    <string name="error_action_grant_access">Autoriser l’accès</string>
     <string name="error_action_open_battery_settings">Paramètres de batterie</string>
     <string name="error_action_open_deck_info">Ouvrir les informations de l\'application</string>
     <string name="error_action_open_network">Paramètres réseau</string>
@@ -143,14 +156,16 @@
     <string name="error_no_network">Aucune connexion réseau</string>
     <string name="error_setting_status_message">Erreur de définition du message d\'état !</string>
     <string name="error_sync">Échec de synchronisation : %1$s</string>
+    <string name="error_sync_account_removed">Cet compte a été retiré de l\'application Nextcloud Fichiers. Connectez-vous de nouveau avec le même compte (%1$s) pour garder la synchronisation.</string>
     <string name="error_sync_insufficient_storage">Votre stockage Nextcloud est plein. Libérez de la place pour synchroniser vos modifications.</string>
     <string name="error_sync_locked">Une note est ouverte dans une autre application. Fermez-la ici pour synchroniser vos modifications.</string>
     <string name="error_sync_maintenance">Le serveur est en mode maintenance. Vos modifications seront synchronisées ultérieurement.</string>
+    <string name="error_sync_no_network">Aucune connexion réseau. Vos modifications seront synchronisées ultérieurement.</string>
     <string name="error_sync_notes_app_unavailable">L\'application Notes n\'est pas disponible sur votre serveur.</string>
     <string name="error_sync_permission">Vous n\'avez pas la permission d\'enregistrer cette note. Veuillez vérifier vos droits d\'accès et réessayer.</string>
     <string name="error_sync_server_error">Le serveur n\'a pas pu enregistrer vos modifications. Demandez à votre administrateur de vérifier les logs.</string>
     <string name="error_sync_server_unreachable">Impossible de contacter votre serveur. Vérifiez votre connexion et l\'application Nextcloud Fichiers.</string>
-    <string name="error_sync_token_mismatch">Notes a perdu l\'accès au compte de votre application Fichiers. Retirez puis ajoutez le compte à nouveau.</string>
+    <string name="error_sync_token">Notes a perdu l\'accès à votre compte Nextcloud. Accordez de nouveau l\'accès pour poursuivre la synchronisation.</string>
     <string name="error_sync_unauthorized">Votre identifiant n\'est plus valide. Reconnectez-vous dans l\'application Nextcloud Fichiers.</string>
     <string name="error_synchronization">Échec de synchronisation</string>
     <string name="error_unknown">Une erreur inconnue est survenue</string>
@@ -230,6 +245,7 @@
     <string name="menu_share">Partager</string>
     <string name="menu_shared_note">Note partagée</string>
     <string name="mute_all_notifications">Désactiver les notifications</string>
+    <string name="new_version_was_created">Une nouvelle version a été créée</string>
     <string name="no_account_configured_yet">Aucun compte n\'est encore configuré</string>
     <string name="no_actions">Aucune action pour cet utilisateur</string>
     <string name="no_browser_available">Aucune application n\'est disponible pour ouvrir les liens</string>
@@ -284,6 +300,7 @@
     <string name="online">En ligne</string>
     <string name="online_status">Statut de connexion</string>
     <string name="pin_to_homescreen">Épingler sur l\'écran d\'accueil</string>
+    <string name="placeholder_filename">Note.md</string>
     <string name="pref_value_font_normal">Normal</string>
     <string name="pref_value_lock">Protection par mot de passe</string>
     <string name="pref_value_wifi_and_mobile">Synchroniser en Wifi et données mobiles</string>
@@ -390,6 +407,7 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">Impossible de restaurer la version</string>
+    <string name="version_restore_failed_unsupported">Restauration de version non prise en charge : veuillez mettre à niveau votre application Nextcloud Fichiers</string>
     <string name="version_restored">Version restaurée</string>
     <string name="welcome_text">Bienvenue sur %1$s</string>
     <string name="whats_your_status">Quel est votre statut ?</string>
@@ -416,11 +434,6 @@
         <item quantity="one">Une note supprimée</item>
         <item quantity="many">%1$d notes supprimées</item>
         <item quantity="other">%1$d notes supprimées</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Une note restaurée</item>
-        <item quantity="many">%1$d notes restaurées</item>
-        <item quantity="other">%1$d notes restaurées</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Partager le contenu de %1$d note</item>

@@ -31,6 +31,7 @@
     <string name="action_back">Назад</string>
     <string name="action_create">Нова белешка</string>
     <string name="action_edit_save">Сачувај</string>
+    <string name="action_favorite">Додаје у омиљене</string>
     <string name="action_formatting_help">Форматирање</string>
     <string name="action_note_deleted">Обрисано %1$s</string>
     <string name="action_note_restored">Повраћено %1$s</string>
@@ -42,6 +43,7 @@
     <string name="action_trashbin">Обрисане белешке</string>
     <string name="action_uncategorized">Некатегоризовано</string>
     <string name="action_undo">Опозови</string>
+    <string name="action_unfavorite">Избаци из омиљених</string>
     <string name="activities_favorite">Омиљени</string>
     <string name="activities_no_results">Још нема догађаја попут додавања, измене или дељења.</string>
     <string name="activities_title">Активности</string>
@@ -77,6 +79,7 @@
     <string name="category_movie">Филм</string>
     <string name="category_movies">Филмови</string>
     <string name="category_music">Музика</string>
+    <string name="category_name">Име категорије</string>
     <string name="category_password">Лозинка</string>
     <string name="category_passwords">Лозинке</string>
     <string name="category_play">Пусти</string>
@@ -120,6 +123,7 @@
     <string name="ecosystem_apps_more">Још Nextcloud апликација</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Није успело бирање и-мејл адресе.</string>
+    <string name="error_action_grant_access">Одобри приступ</string>
     <string name="error_action_open_battery_settings">Подешавања батерије</string>
     <string name="error_action_open_deck_info">Отвори инфо о апликацији</string>
     <string name="error_action_open_network">Поставке мреже</string>
@@ -403,11 +407,6 @@
         <item quantity="one">Обрисана једна белешка</item>
         <item quantity="few">Обрисано %1$d белешке</item>
         <item quantity="other">Обрисано %1$d белешки</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Повраћена једна белешка</item>
-        <item quantity="few">Повраћене %1$d белешке</item>
-        <item quantity="other">Повраћено %1$d белешки</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Подели садржај %1$d белешке</item>

@@ -10,6 +10,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import it.niedermann.owncloud.notes.R
 import it.niedermann.owncloud.notes.persistence.NoteSyncException
+import it.niedermann.owncloud.notes.persistence.SyncFailureReason
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -26,49 +27,63 @@ class SyncErrorMessageTest {
 
     @Test
     fun singleLockedNoteIsNamed() {
-        val message = SyncErrorMessage.of(context, listOf(noteSyncException(GROCERIES, HTTP_LOCKED)))
+        val syncError = SyncErrorMessage(listOf(noteSyncException(GROCERIES, HTTP_LOCKED)))
 
-        assertEquals(context.getString(R.string.error_sync_note_locked, GROCERIES), message)
+        assertEquals(SyncFailureReason.LOCKED, syncError.reasonOf())
+        assertEquals(
+            context.getString(R.string.error_sync_note_locked, GROCERIES),
+            syncError.lockedNotesText(context)
+        )
     }
 
     @Test
     fun severalLockedNotesAreCounted() {
-        val exceptions = listOf(
-            noteSyncException(GROCERIES, HTTP_LOCKED),
-            noteSyncException(INVOICES, HTTP_LOCKED),
+        val syncError = SyncErrorMessage(
+            listOf(
+                noteSyncException(GROCERIES, HTTP_LOCKED),
+                noteSyncException(INVOICES, HTTP_LOCKED)
+            )
         )
 
-        val message = SyncErrorMessage.of(context, exceptions)
-
-        assertEquals(context.resources.getQuantityString(R.plurals.error_sync_notes_locked, 2, 2), message)
+        assertEquals(SyncFailureReason.LOCKED, syncError.reasonOf())
+        assertEquals(
+            context.resources.getQuantityString(R.plurals.error_sync_notes_locked, 2, 2),
+            syncError.lockedNotesText(context)
+        )
     }
 
     @Test
     fun lockedNoteIsFoundInCauseChain() {
         val wrapped = RuntimeException(IllegalStateException(noteSyncException(GROCERIES, HTTP_LOCKED)))
 
-        val message = SyncErrorMessage.of(context, wrapped)
+        val syncError = SyncErrorMessage(listOf(wrapped))
 
-        assertEquals(context.getString(R.string.error_sync_note_locked, GROCERIES), message)
+        assertEquals(
+            context.getString(R.string.error_sync_note_locked, GROCERIES),
+            syncError.lockedNotesText(context)
+        )
     }
 
     @Test
-    fun lockedTogetherWithOtherFailuresFallsBackToGenericMessage() {
-        val exceptions = listOf(
-            noteSyncException(GROCERIES, HTTP_LOCKED),
-            noteSyncException(INVOICES, HTTP_INSUFFICIENT_STORAGE),
+    fun lockWithoutKnownNoteGetsGenericLockedText() {
+        val syncError = SyncErrorMessage(listOf(IllegalStateException()))
+
+        assertEquals(
+            context.getString(R.string.error_sync_unknown_note_locked),
+            syncError.lockedNotesText(context)
+        )
+    }
+
+    @Test
+    fun lockedTogetherWithOtherFailuresIsNotReportedAsLocked() {
+        val syncError = SyncErrorMessage(
+            listOf(
+                noteSyncException(GROCERIES, HTTP_LOCKED),
+                noteSyncException(INVOICES, HTTP_INSUFFICIENT_STORAGE)
+            )
         )
 
-        val message = SyncErrorMessage.of(context, exceptions)
-
-        assertEquals(context.getString(R.string.error_synchronization), message)
-    }
-
-    @Test
-    fun otherFailureReasonsKeepTheirMessage() {
-        val message = SyncErrorMessage.of(context, noteSyncException(GROCERIES, HTTP_INSUFFICIENT_STORAGE))
-
-        assertEquals(context.getString(R.string.error_sync_insufficient_storage), message)
+        assertEquals(SyncFailureReason.UNKNOWN, syncError.reasonOf())
     }
 
     private fun noteSyncException(title: String, statusCode: Int) =

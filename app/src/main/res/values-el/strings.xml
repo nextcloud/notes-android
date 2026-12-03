@@ -29,18 +29,26 @@
     <string name="account_not_found">Δεν βρέθηκε λογαριασμός!</string>
     <string name="action_back">Πίσω</string>
     <string name="action_create">Νέα σημείωση</string>
+    <string name="action_edit_category">Επεξεργασία κατηγορίας</string>
     <string name="action_edit_save">Αποθήκευση</string>
+    <string name="action_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="action_formatting_help">Διαμόρφωση σε εξέλιξη</string>
     <string name="action_note_deleted">Διεγραμμένα %1$s</string>
     <string name="action_note_restored">Επαναφέρθηκαν %1$s</string>
     <string name="action_search">Ψάχνει</string>
+    <string name="action_see_details">Λεπτομέρειες</string>
     <string name="action_settings">Ρυθμίσεις</string>
     <string name="action_sorting_method">Μέθοδος ταξινόμησης</string>
     <string name="action_trashbin">Διεγραμμένες σημειώσεις</string>
     <string name="action_uncategorized">Μή-κατηγοριοποιημένα</string>
     <string name="action_undo">Αναίρεση</string>
+    <string name="action_unfavorite">Αφαίρεση από τα αγαπημένα</string>
+    <string name="activities_favorite">Αγαπημένο</string>
+    <string name="activities_no_results">Δεν υπάρχουν ακόμη συμβάντα όπως προσθήκες, αλλαγές και κοινοποιήσεις.</string>
+    <string name="activities_title">Δραστηριότητες</string>
     <string name="activity_chooser_send_file_title">Αποστολή</string>
     <string name="activity_chooser_title">Αποστολή συνδέσμου σε…</string>
+    <string name="activity_icon">Δραστηριότητα</string>
     <string name="activity_select_single_note">Επιλογή σημείωσης</string>
     <string name="activity_sharing_title">Διαμοιρασμός</string>
     <string name="add_account">Προσθήκη λογαριασμού</string>
@@ -68,6 +76,7 @@
     <string name="category_movie">Ταινία</string>
     <string name="category_movies">Ταινίες</string>
     <string name="category_music">Μουσική</string>
+    <string name="category_name">Όνομα κατηγορίας</string>
     <string name="category_password">Συνθηματικό</string>
     <string name="category_passwords">Συνθηματικά</string>
     <string name="category_play">Αναπαραγωγή</string>
@@ -202,6 +211,7 @@
     <string name="menu_preview">Προεπισκόπηση</string>
     <string name="menu_share">Διαμοιρασμός</string>
     <string name="mute_all_notifications">Σίγαση όλων των ειδοποιήσεων</string>
+    <string name="new_version_was_created">Νέα έκδοση δημιουργήθηκε</string>
     <string name="no_account_configured_yet">Δεν έχει ρυθμιστεί ακόμη κάποιος λογαριασμός</string>
     <string name="no_actions">Δεν υπάρχουν ενέργειες για αυτόν τον χρήστη</string>
     <string name="no_browser_available">Δεν υπάρχει διαθέσιμη εφαρμογή για χειρισμό συνδέσμων</string>
@@ -326,6 +336,7 @@
     <string name="unlock_notes">Ξεκλείδωμα σημειώσεων</string>
     <string name="username">Όνομα χρήστη</string>
     <string name="version_restore_failed">Δεν ήταν δυνατή η επαναφορά της έκδοσης</string>
+    <string name="version_restored">Η έκδοση επαναφέρθηκε</string>
     <string name="welcome_text">Καλώς ήρθατε στο %1$s</string>
     <string name="whats_your_status">Ποια είναι η κατάστασή σας;</string>
     <string name="widget_entry_fav_contentDescription">Το εικονίδιο αστεριού χρησιμοποιείται για να υποδηλώσει ένα αντικείμενο ως αγαπημένο</string>
@@ -343,10 +354,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Διαγράφηκε μία σημείωση</item>
         <item quantity="other">Διαγράφηκαν %1$d σημειώσεις</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Επαναφέρθηκε μία σημείωση</item>
-        <item quantity="other">Επαναφέρθηκαν %1$dσημειώσεις</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Διαμοιρασμός περιεχομένου %1$d σημείωσης</item>

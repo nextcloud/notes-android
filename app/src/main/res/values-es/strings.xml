@@ -30,19 +30,27 @@
     <string name="account_switch_dialog_status_fetching_error_message">Fallo al obtener el estado. Por favor, vuelve a intentarlo.</string>
     <string name="action_back">Atrás</string>
     <string name="action_create">Nueva nota</string>
+    <string name="action_delete_note">Borrar nota</string>
     <string name="action_edit_save">Guardar</string>
+    <string name="action_favorite">Añadir a favoritos</string>
     <string name="action_formatting_help">Formato</string>
     <string name="action_note_deleted">Borrado %1$s</string>
     <string name="action_note_restored">Restaurado %1$s</string>
     <string name="action_search">Buscar</string>
+    <string name="action_see_details">Detalles</string>
+    <string name="action_send_share">Enviar/compartir</string>
     <string name="action_settings">Ajustes</string>
     <string name="action_sorting_method">Método de orden</string>
     <string name="action_trashbin">Notas eliminadas</string>
     <string name="action_uncategorized">Sin categoría</string>
     <string name="action_undo">Deshacer</string>
+    <string name="action_unfavorite">Eliminar de favoritos</string>
     <string name="activities_favorite">Favorito</string>
+    <string name="activities_no_results">Aún no hay eventos como añadidos, cambios y compartidos.</string>
+    <string name="activities_title">Actividades</string>
     <string name="activity_chooser_send_file_title">Enviar</string>
     <string name="activity_chooser_title">Enviar enlace a…</string>
+    <string name="activity_icon">Actividad</string>
     <string name="activity_select_single_note">Selecciona nota</string>
     <string name="activity_sharing_details_title">Detalles de compartir</string>
     <string name="activity_sharing_title">Compartiendo</string>
@@ -73,6 +81,7 @@
     <string name="category_movie">Película</string>
     <string name="category_movies">Películas</string>
     <string name="category_music">Música</string>
+    <string name="category_name">Nombre de categoría</string>
     <string name="category_password">Contraseña</string>
     <string name="category_passwords">Contraseñas</string>
     <string name="category_play">Reproducir</string>
@@ -116,6 +125,7 @@
     <string name="ecosystem_apps_more">Más apps de Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Fallo al seleccionar dirección de correo.</string>
+    <string name="error_action_grant_access">Conceder acceso</string>
     <string name="error_action_open_battery_settings">Ajustes de batería</string>
     <string name="error_action_open_deck_info">Abrir info de la app</string>
     <string name="error_action_open_network">Configuración de red</string>
@@ -219,6 +229,7 @@
     <string name="menu_preview">Previsualizar</string>
     <string name="menu_share">Compartir</string>
     <string name="mute_all_notifications">Silenciar todas las notificaciones</string>
+    <string name="new_version_was_created">Se ha creado una versión nueva</string>
     <string name="no_account_configured_yet">Todavía no hay una cuenta configurada</string>
     <string name="no_actions">No hay acciones para este usuario</string>
     <string name="no_browser_available">No hay ninguna app disponible para manejar enlaces</string>
@@ -376,6 +387,7 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">No se ha podido restaurar la versión</string>
+    <string name="version_restored">Versión restaurada</string>
     <string name="welcome_text">Bienvenido a %1$s</string>
     <string name="whats_your_status">¿Cuál es tu estado?</string>
     <string name="widget_entry_fav_contentDescription">El ícono de estrella se usa para indicar que el elemento es un favorito</string>
@@ -400,11 +412,6 @@
         <item quantity="one">Borrada una nota</item>
         <item quantity="many">Borradas %1$d notas</item>
         <item quantity="other">Borradas %1$d notas</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Restaurada una nota</item>
-        <item quantity="many">Restauradas %1$d notas</item>
-        <item quantity="other">Restauradas %1$d notas</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Compartido contenido de %1$d nota</item>

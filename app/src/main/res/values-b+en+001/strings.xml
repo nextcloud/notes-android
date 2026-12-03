@@ -24,24 +24,37 @@
     <string name="about_translators_transifex">Nextcloud community on %1$s</string>
     <string name="about_version">You are currently using %1$s</string>
     <string name="about_version_title">Version</string>
+    <string name="account_access_renewed">Access to your account was renewed.</string>
     <string name="account_already_imported">Account has already been imported</string>
     <string name="account_imported">Account imported.</string>
     <string name="account_not_found">Account not found!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Failed to fetch status, please try again.</string>
     <string name="action_back">Back</string>
     <string name="action_create">New note</string>
+    <string name="action_delete_note">Delete note</string>
+    <string name="action_edit_category">Edit category</string>
     <string name="action_edit_save">Save</string>
+    <string name="action_favorite">Add to favourites</string>
     <string name="action_formatting_help">Formatting</string>
     <string name="action_note_deleted">Deleted %1$s</string>
     <string name="action_note_restored">Restored %1$s</string>
     <string name="action_search">Search</string>
+    <string name="action_see_details">Details</string>
+    <string name="action_send_share">Send/share</string>
     <string name="action_settings">Settings</string>
     <string name="action_sorting_method">Sorting method</string>
     <string name="action_trashbin">Deleted notes</string>
     <string name="action_uncategorized">Uncategorised</string>
     <string name="action_undo">Undo</string>
+    <string name="action_unfavorite">Remove from favourites</string>
+    <string name="activities_error">An error occurred loading activities</string>
+    <string name="activities_favorite">Favourite</string>
+    <string name="activities_fetch_failed">Unable to fetch activities</string>
+    <string name="activities_no_results">No events like additions, changes and shares yet.</string>
+    <string name="activities_title">Activities</string>
     <string name="activity_chooser_send_file_title">Send</string>
     <string name="activity_chooser_title">Send link to…</string>
+    <string name="activity_icon">Activity</string>
     <string name="activity_select_single_note">Select note</string>
     <string name="activity_sharing_details_title">Sharing Details</string>
     <string name="activity_sharing_title">Sharing</string>
@@ -72,6 +85,7 @@
     <string name="category_movie">Movie</string>
     <string name="category_movies">Movies</string>
     <string name="category_music">Music</string>
+    <string name="category_name">Category name</string>
     <string name="category_password">Password</string>
     <string name="category_passwords">Passwords</string>
     <string name="category_play">Play</string>
@@ -115,6 +129,7 @@
     <string name="ecosystem_apps_more">More Nextcloud Apps</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Failed to pick email address.</string>
+    <string name="error_action_grant_access">Grant access</string>
     <string name="error_action_open_battery_settings">Battery settings</string>
     <string name="error_action_open_deck_info">Open App info</string>
     <string name="error_action_open_network">Network settings</string>
@@ -141,14 +156,16 @@
     <string name="error_no_network">No network connection</string>
     <string name="error_setting_status_message">Error setting status message!</string>
     <string name="error_sync">Synchronisation failed: %1$s</string>
+    <string name="error_sync_account_removed">This account was removed from the Nextcloud Files app. Log in again with the same account (%1$s) to keep syncing.</string>
     <string name="error_sync_insufficient_storage">Your Nextcloud storage is full. Free up space to sync your changes.</string>
     <string name="error_sync_locked">A note is open in another app. Close it there to sync your changes.</string>
     <string name="error_sync_maintenance">The server is in maintenance mode. Your changes will sync later.</string>
+    <string name="error_sync_no_network">No network connection. Your changes will sync later.</string>
     <string name="error_sync_notes_app_unavailable">The Notes app is not available on your server.</string>
     <string name="error_sync_permission">You don’t have permission to save this note. Please check your access and try again.</string>
     <string name="error_sync_server_error">The server could not save your changes. Ask your administrator to check the logs.</string>
     <string name="error_sync_server_unreachable">Could not reach your server. Check your connection and the Nextcloud Files app.</string>
-    <string name="error_sync_token_mismatch">Notes lost access to your Files app account. Remove and add the account again.</string>
+    <string name="error_sync_token">Notes lost access to your Nextcloud account. Grant access again to keep syncing.</string>
     <string name="error_sync_unauthorized">Your login is no longer valid. Log in again in the Nextcloud Files app.</string>
     <string name="error_synchronization">Synchronization failed</string>
     <string name="error_unknown">An unknown error has occurred.</string>
@@ -228,6 +245,7 @@
     <string name="menu_share">Share</string>
     <string name="menu_shared_note">Shared note</string>
     <string name="mute_all_notifications">Mute all notifications</string>
+    <string name="new_version_was_created">New version was created</string>
     <string name="no_account_configured_yet">No account configured yet</string>
     <string name="no_actions">No actions for this user</string>
     <string name="no_browser_available">No app available to handle links</string>
@@ -282,6 +300,7 @@
     <string name="online">Online</string>
     <string name="online_status">Online status</string>
     <string name="pin_to_homescreen">Pin to homescreen</string>
+    <string name="placeholder_filename">Note.md</string>
     <string name="pref_value_font_normal">Normal</string>
     <string name="pref_value_lock">Password protection</string>
     <string name="pref_value_wifi_and_mobile">Sync on Wi-Fi and mobile data</string>
@@ -388,6 +407,8 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">Could not restore version</string>
+    <string name="version_restore_failed_unsupported">Version restore not supported: please upgrade Nextcloud Files app</string>
+    <string name="version_restored">Version restored</string>
     <string name="welcome_text">Welcome to %1$s</string>
     <string name="whats_your_status">What is your status?</string>
     <string name="widget_entry_fav_contentDescription">Star icon is used to denote an item as a favourite</string>
@@ -410,10 +431,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Deleted one note</item>
         <item quantity="other">Deleted %1$d notes</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Restored one note</item>
-        <item quantity="other">Restored %1$d notes</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Share content of %1$d note</item>

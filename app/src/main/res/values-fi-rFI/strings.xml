@@ -28,20 +28,27 @@
     <string name="account_not_found">Tiliä ei löydy!</string>
     <string name="action_back">Takaisin</string>
     <string name="action_create">Uusi muistiinpano</string>
+    <string name="action_edit_category">Muokkaa luokkaa</string>
     <string name="action_edit_save">Tallenna</string>
+    <string name="action_favorite">Lisää suosikkeihin</string>
     <string name="action_formatting_help">Muotoilu</string>
     <string name="action_note_deleted">Poistettiin %1$s</string>
     <string name="action_note_restored">Palautettiin %1$s</string>
     <string name="action_search">Etsi</string>
+    <string name="action_see_details">Tiedot</string>
+    <string name="action_send_share">Lähetä/jaa</string>
     <string name="action_settings">Asetukset</string>
     <string name="action_sorting_method">Järjestämistapa</string>
     <string name="action_trashbin">Poistetut muistiinpanot</string>
     <string name="action_uncategorized">Luokittelemattomat</string>
     <string name="action_undo">Kumoa</string>
+    <string name="action_unfavorite">Poista suosikeista</string>
     <string name="activities_favorite">Suosikki</string>
     <string name="activities_no_results">Ei vielä tapahtumia kuten lisäyksiä, muutoksia tai jakoja.</string>
+    <string name="activities_title">Tapahtumat</string>
     <string name="activity_chooser_send_file_title">Lähetä</string>
     <string name="activity_chooser_title">Lähetä linkki…</string>
+    <string name="activity_icon">Tapahtumat</string>
     <string name="activity_select_single_note">Valitse muistiinpano</string>
     <string name="activity_sharing_title">Jakaminen</string>
     <string name="add_account">Lisää tili</string>
@@ -70,6 +77,7 @@
     <string name="category_movie">Elokuva</string>
     <string name="category_movies">Elokuvat</string>
     <string name="category_music">Musiikki</string>
+    <string name="category_name">Luokan nimi</string>
     <string name="category_password">Salasana</string>
     <string name="category_passwords">Salasanat</string>
     <string name="category_play">Esitys</string>
@@ -112,6 +120,7 @@
     <string name="ecosystem_apps_more">Lisää Nextcloud-sovelluksia</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Sähköpostiosoitteen valinta epäonnistui.</string>
+    <string name="error_action_grant_access">Myönnä pääsy</string>
     <string name="error_action_open_battery_settings">Akkuasetukset</string>
     <string name="error_action_open_deck_info">Avaa sovelluksen tiedot</string>
     <string name="error_action_open_network">Verkkoasetukset</string>
@@ -212,6 +221,7 @@
     <string name="menu_preview">Esikatselu</string>
     <string name="menu_share">Jaa</string>
     <string name="mute_all_notifications">Mykistä kaikki ilmoitukset</string>
+    <string name="new_version_was_created">Luotiin uusi versio</string>
     <string name="no_account_configured_yet">Tiliä ei ole vielä asetettu</string>
     <string name="no_actions">Ei tapahtumia tälle käyttäjälle</string>
     <string name="no_browser_available">Linkkien käsittelyyn ei ole sovellusta</string>
@@ -363,10 +373,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Poistettu muistiinpano</item>
         <item quantity="other">Poistettu %1$d muistiinpanoa</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Muistiinpano palautettu</item>
-        <item quantity="other">Palautettu %1$d muistiinpanoa</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Jaa %1$d muistiinpanon sisältö</item>

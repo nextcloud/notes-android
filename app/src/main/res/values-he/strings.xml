@@ -27,11 +27,13 @@
     <string name="account_not_found">החשבון לא נמצא!</string>
     <string name="action_back">חזרה</string>
     <string name="action_create">פתק חדש</string>
+    <string name="action_delete_note">מחיקת פתק</string>
     <string name="action_edit_save">שמירה</string>
     <string name="action_formatting_help">עיצוב</string>
     <string name="action_note_deleted">%1$s נמחק</string>
     <string name="action_note_restored">%1$s שוחזר</string>
     <string name="action_search">חיפוש</string>
+    <string name="action_see_details">פרטים</string>
     <string name="action_send_share">שליחה/שיתוף</string>
     <string name="action_settings">הגדרות</string>
     <string name="action_sorting_method">שיטת מיון</string>
@@ -40,8 +42,10 @@
     <string name="action_undo">ביטול</string>
     <string name="activities_favorite">סימון כמועדף</string>
     <string name="activities_no_results">אין אירועים כמו תוספות, שינויים ושיתופים עדיין.</string>
+    <string name="activities_title">פעילויות</string>
     <string name="activity_chooser_send_file_title">שליחה</string>
     <string name="activity_chooser_title">שליחת קישור אל…</string>
+    <string name="activity_icon">פעילות</string>
     <string name="activity_select_single_note">נא לבחור פתק</string>
     <string name="activity_sharing_title">שיתוף</string>
     <string name="add_account">הוספת חשבון</string>
@@ -90,6 +94,7 @@
     <string name="ecosystem_apps_display_files">קבצים</string>
     <string name="ecosystem_apps_display_more">יותר</string>
     <string name="ecosystem_apps_display_talk">שיחה</string>
+    <string name="error_action_grant_access">הענקת גישה</string>
     <string name="error_action_open_deck_info">פתיחת פרטי יישומון</string>
     <string name="error_action_open_network">הגדרות רשת</string>
     <string name="error_action_update_files_app">עדכון</string>
