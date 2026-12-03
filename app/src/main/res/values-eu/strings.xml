@@ -145,6 +145,7 @@
     <string name="error_dialog_we_need_info">Zuri laguntzeko hurrengo informazio teknikoa behar dugu:</string>
     <string name="error_maintenance_mode">Zerbitzaria mantentze moduan dago</string>
     <string name="error_no_network">Ez dago sare konexiorik</string>
+    <string name="error_setting_status_message">Errorea egoera-mezua ezartzean!</string>
     <string name="error_sync">Sinkronizazioak huts egin du: %1$s</string>
     <string name="error_synchronization">Sinkronizazioak huts egin du</string>
     <string name="error_unknown">Errore ezezagun bat gertatu da.</string>
@@ -239,6 +240,7 @@
     <string name="note_share_activity_could_not_retrieve_url">Ezin izan da URLa berreskuratu</string>
     <string name="note_share_activity_resharing_not_allowed">Politikak edo baimenek ez dute berriro partekatzen uzten</string>
     <string name="note_share_activity_search_text">Izena, federatutako hodei IDa edo helbide elektronikoa...</string>
+    <string name="note_share_activity_send_copy_to">Bidali kopia hona</string>
     <string name="note_share_activity_share_link">Partekatu esteka</string>
     <string name="note_share_activity_shared_with_you"> %1$s-(e)k zurekin partekatua</string>
     <string name="note_share_activity_subject_shared_with_you">\"%1$s\" zurekin partekatu dute</string>
@@ -260,6 +262,7 @@
     <string name="note_share_detail_activity_share_via_link_hide_download">Ezkutatu deskarga</string>
     <string name="oneHour">Ordu 1</string>
     <string name="online">Linean</string>
+    <string name="online_status">Lineako egoera</string>
     <string name="pin_to_homescreen">Finkatu hasierako pantailan</string>
     <string name="pref_value_font_normal">Normala</string>
     <string name="pref_value_lock">Pasahitz bidezko babesa</string>
@@ -271,6 +274,8 @@
     <string name="remove_account">%1$s kendu </string>
     <string name="search_in_all">Bilatu ohar guztiak</string>
     <string name="search_in_category">Bilatu %1$s(e)n</string>
+    <string name="set_message">Ezarri mezua</string>
+    <string name="set_online_status">Lineako egoera</string>
     <string name="settings_background_sync">Atzeko planoko sinkronizazioa</string>
     <string name="settings_enable_direct_edit">Zuzeneko edizioa</string>
     <string name="settings_enable_direct_edit_summary">Desgaituta dagoenean, editore aurreratua ezkutatu egingo da.</string>
@@ -351,6 +356,7 @@
     <string name="sort_alphabetically">Ordenatu alfabetikoki</string>
     <string name="sort_last_modified">Ordenatu aldatze-dataren arabera</string>
     <string name="status_message">Egoera-mezua</string>
+    <string name="status_set_fail_message">Ezin izan da egoera ezarri!</string>
     <string name="switch_to_plain_editing">Aldatu edizio arruntera</string>
     <string name="thirtyMinutes">30 minutu</string>
     <string name="thisWeek">Aste honetan</string>
