@@ -318,6 +318,7 @@
     <string name="settings_theme_title">Thema</string>
     <string name="settings_wifi_only">Alleen met Wi-Fi synchroniseren</string>
     <string name="share">Delen</string>
+    <string name="share_delete_link">Link verwijderen</string>
     <string name="share_dialog_title">Delen</string>
     <string name="share_expiration_date_format">%1$s</string>
     <string name="share_expiration_date_label">Vervalt op %1$s</string>
