@@ -10,6 +10,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/bg_default"
+    android:foreground="?attr/selectableItemBackground"
     android:orientation="horizontal"
     android:paddingLeft="@dimen/standard_padding"
     android:paddingRight="@dimen/standard_padding"
@@ -51,11 +52,14 @@
                 android:textSize="@dimen/primary_font_size"
                 tools:text="@string/placeholder_filename" />
 
-            <ImageView
+            <ImageButton
                 android:id="@+id/action_icon"
-                android:layout_width="@dimen/activity_action_icon_width"
-                android:layout_height="@dimen/activity_action_icon_height"
-                android:src="@drawable/ic_history"/>
+                android:layout_width="@dimen/activity_action_button_size"
+                android:layout_height="@dimen/activity_action_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/version_restore_action"
+                android:padding="@dimen/activity_action_button_padding"
+                android:src="@drawable/ic_history" />
 
         </LinearLayout>
 

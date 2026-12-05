@@ -9,6 +9,8 @@ package it.niedermann.owncloud.notes.activities.adapter.viewholder
 
 import android.view.View
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.bumptech.glide.Glide
 import com.nextcloud.android.common.core.utils.DateFormatter
 import com.nextcloud.android.common.ui.theme.utils.ColorRole
@@ -33,18 +35,29 @@ class ActivityViewHolder(
         bindMessage(item)
         bindIcon(item)
         bindActionIcon(item)
-        binding.root.setOnClickListener {
-            when (item) {
-                is ActivityListItem.ActivityItem -> listener.onActivityItemClick(item.activity)
-                is ActivityListItem.FileVersionItem -> listener.onVersionItemClick(item.fileVersion)
-            }
+        bindClickListeners(item, listener)
+    }
+
+    private fun bindClickListeners(item: ActivityListItem, listener: OnActivityClickListener) {
+        if (item !is ActivityListItem.FileVersionItem) {
+            binding.root.setOnClickListener(null)
+            binding.root.isClickable = false
+            return
         }
+        binding.root.setOnClickListener { listener.onVersionItemClick(item.toReference()) }
+        binding.actionIcon.setOnClickListener { listener.onVersionRestoreClick(item.toReference()) }
+        ViewCompat.replaceAccessibilityAction(
+            binding.root,
+            AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+            binding.root.context.getString(R.string.version_show),
+            null
+        )
     }
 
     private fun bindDateTime(activity: ActivityListItem) {
         binding.datetime.apply {
             visibility = View.VISIBLE
-            text = dateFormatter.getConditionallyRelativeFormattedTimeSpan(
+            text = activity.getExplicitDateTime() ?: dateFormatter.getConditionallyRelativeFormattedTimeSpan(
                 calendar.apply {
                     timeInMillis = activity.getTimestamp()
                 }
@@ -93,6 +106,7 @@ class ActivityViewHolder(
         val util = BrandingUtil.of(color, binding.root.context)
         util.platform.colorViewBackground(binding.root)
         util.platform.colorImageView(binding.icon, ColorRole.ON_SURFACE_VARIANT)
+        util.platform.colorImageView(binding.actionIcon, ColorRole.ON_SURFACE_VARIANT)
     }
 
 }
