@@ -29,7 +29,9 @@
     <string name="account_not_found">¡No se encontró la cuenta!</string>
     <string name="action_back">Atrás</string>
     <string name="action_create">Nota nueva</string>
+    <string name="action_edit_category">Editar categoría</string>
     <string name="action_edit_save">Guardar</string>
+    <string name="action_favorite">Agregar a favoritos</string>
     <string name="action_formatting_help">Formato</string>
     <string name="action_note_deleted">%1$s eliminado</string>
     <string name="action_note_restored">%1$s restaurado</string>
@@ -74,6 +76,7 @@
     <string name="category_movie">Película</string>
     <string name="category_movies">Películas</string>
     <string name="category_music">Música</string>
+    <string name="category_name">Nombre de categoría</string>
     <string name="category_password">Contraseña</string>
     <string name="category_passwords">Contraseñas</string>
     <string name="category_play">Reproducir</string>
@@ -112,6 +115,7 @@
     <string name="dontClear">No borrar</string>
     <string name="ecosystem_apps_display_files">Archivo</string>
     <string name="ecosystem_apps_display_talk">Hablar</string>
+    <string name="error_action_grant_access">Conceder acceso</string>
     <string name="error_action_open_battery_settings">Configuración de la batería</string>
     <string name="error_action_open_deck_info">Abrir información de la aplicación</string>
     <string name="error_action_open_network">Configuración de red</string>
@@ -355,11 +359,6 @@
         <item quantity="one">Eliminada una nota</item>
         <item quantity="many">Eliminadas %1$d notas</item>
         <item quantity="other">Eliminadas %1$d notas</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Restaurada una nota</item>
-        <item quantity="many">Restauradas %1$d notas</item>
-        <item quantity="other">Restauradas %1$d notas</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Compartir contenido de %1$d nota</item>

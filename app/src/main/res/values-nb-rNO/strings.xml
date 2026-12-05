@@ -30,6 +30,7 @@
     <string name="action_back">Tilbake</string>
     <string name="action_create">Nytt notat</string>
     <string name="action_edit_save">Lagre</string>
+    <string name="action_favorite">Legg til favoritter</string>
     <string name="action_formatting_help">Formatering</string>
     <string name="action_note_deleted">Slettet %1$s</string>
     <string name="action_note_restored">Gjennopprettet %1$s</string>
@@ -41,6 +42,7 @@
     <string name="action_trashbin">Slettede notat</string>
     <string name="action_uncategorized">Ukategorisert</string>
     <string name="action_undo">Angre</string>
+    <string name="action_unfavorite">Fjern fra favoritter</string>
     <string name="activities_favorite">Favoritt</string>
     <string name="activities_no_results">Ingen hendelser som tillegg, endringer eller delinger enda.</string>
     <string name="activities_title">Aktiviteter</string>
@@ -76,6 +78,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Filmer</string>
     <string name="category_music">Musikk</string>
+    <string name="category_name">Kategorinavn</string>
     <string name="category_password">Passord</string>
     <string name="category_passwords">Passord</string>
     <string name="category_play">Spill</string>
@@ -119,6 +122,7 @@
     <string name="ecosystem_apps_more">Flere Nextcloud apper</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Valg av e-postadresse feilet</string>
+    <string name="error_action_grant_access">Gi tilgang</string>
     <string name="error_action_open_battery_settings">Batteri innstillinger</string>
     <string name="error_action_open_deck_info">Åpne App info</string>
     <string name="error_action_open_network">Nettverksinnstillinger</string>
@@ -385,10 +389,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Slettet ett notat</item>
         <item quantity="other">Slettet %1$d notater</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Gjenopprettet ett notat</item>
-        <item quantity="other">Gjenopprettet %1$d notater</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Del innhold i %1$d notat</item>

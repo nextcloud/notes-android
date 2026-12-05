@@ -30,7 +30,10 @@
     <string name="account_switch_dialog_status_fetching_error_message">Não foi possível obter o status. Tente novamente.</string>
     <string name="action_back">Voltar</string>
     <string name="action_create">Nova nota</string>
+    <string name="action_delete_note">Excluir nota</string>
+    <string name="action_edit_category">Editar categoria</string>
     <string name="action_edit_save">Salvar</string>
+    <string name="action_favorite">Adicionar aos favoritos</string>
     <string name="action_formatting_help">Formatação</string>
     <string name="action_note_deleted">%1$s excluído</string>
     <string name="action_note_restored">%1$s Restaurado</string>
@@ -42,6 +45,7 @@
     <string name="action_trashbin">Anotações excluídas</string>
     <string name="action_uncategorized">Sem categoria</string>
     <string name="action_undo">Desfazer</string>
+    <string name="action_unfavorite">Remover dos favoritos</string>
     <string name="activities_error">Ocorreu um erro ao carregar as atividades</string>
     <string name="activities_favorite">Favorito</string>
     <string name="activities_fetch_failed">Não foi possível obter as atividades</string>
@@ -80,6 +84,7 @@
     <string name="category_movie">Filme</string>
     <string name="category_movies">Filmes</string>
     <string name="category_music">Música</string>
+    <string name="category_name">Nome da categoria</string>
     <string name="category_password">Senha</string>
     <string name="category_passwords">Senhas</string>
     <string name="category_play">Peça teatral</string>
@@ -123,6 +128,7 @@
     <string name="ecosystem_apps_more">Mais aplicativos Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Falha ao escolher o endereço de e-mail.</string>
+    <string name="error_action_grant_access">Garantir acesso</string>
     <string name="error_action_open_battery_settings">Configurações da bateria</string>
     <string name="error_action_open_deck_info">Abra as informações do Aplicativo</string>
     <string name="error_action_open_network">Configurações da rede</string>
@@ -156,7 +162,6 @@
     <string name="error_sync_permission">Você não tem permissão para salvar esta nota. Verifique suas permissões de acesso e tente novamente.</string>
     <string name="error_sync_server_error">O servidor não conseguiu salvar suas alterações. Peça ao seu administrador para verificar os registros.</string>
     <string name="error_sync_server_unreachable">Não foi possível acessar seu servidor. Verifique sua conexão e o aplicativo Nextcloud Arquivos.</string>
-    <string name="error_sync_token_mismatch">O aplicativo Notas perdeu o acesso à sua conta no aplicativo Arquivos. Remova e adicione a conta novamente.</string>
     <string name="error_sync_unauthorized">Seu login não é mais válido. Faça login novamente no aplicativo Nextcloud Arquivos.</string>
     <string name="error_synchronization">A sincronização falhou</string>
     <string name="error_unknown">Ocorreu um erro desconhecido.</string>
@@ -425,11 +430,6 @@
         <item quantity="one">Uma nota excluída</item>
         <item quantity="many">%1$d notas excluídas</item>
         <item quantity="other">%1$d notas excluídas</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Uma nota restaurada</item>
-        <item quantity="many">%1$d notas restauradas</item>
-        <item quantity="other">%1$d notas restauradas</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Compartilhar conteúdo de %1$d nota</item>

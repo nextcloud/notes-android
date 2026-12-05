@@ -31,6 +31,7 @@
     <string name="action_back">Poprzednia</string>
     <string name="action_create">Nowa notatka</string>
     <string name="action_edit_save">Zapisz</string>
+    <string name="action_favorite">Dodaj do ulubionych</string>
     <string name="action_formatting_help">Formatowanie</string>
     <string name="action_note_deleted">Usunięto %1$s</string>
     <string name="action_note_restored">Przywrócono %1$s</string>
@@ -42,6 +43,7 @@
     <string name="action_trashbin">Usunięte notatki</string>
     <string name="action_uncategorized">Bez kategorii</string>
     <string name="action_undo">Cofnij</string>
+    <string name="action_unfavorite">Usuń z ulubionych</string>
     <string name="activities_favorite">Ulubiony</string>
     <string name="activities_no_results">Brak zdarzeń, takich jak dodatki, zmiany i udostępnienia.</string>
     <string name="activities_title">Aktywność</string>
@@ -78,6 +80,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Filmy</string>
     <string name="category_music">Muzyka</string>
+    <string name="category_name">Nazwa kategorii</string>
     <string name="category_password">Hasło</string>
     <string name="category_passwords">Hasła</string>
     <string name="category_play">Zabawa</string>
@@ -121,6 +124,7 @@
     <string name="ecosystem_apps_more">Więcej aplikacji Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Nie udało się wybrać adresu e-mail.</string>
+    <string name="error_action_grant_access">Udziel dostępu</string>
     <string name="error_action_open_battery_settings">Ustawienia baterii</string>
     <string name="error_action_open_deck_info">Otwórz informacje o aplikacji</string>
     <string name="error_action_open_network">Ustawienia sieci</string>
@@ -412,12 +416,6 @@
         <item quantity="few">Usunięto %1$d notatki</item>
         <item quantity="many">Usunięto %1$d notatek</item>
         <item quantity="other">Usunięto %1$d notatek</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Przywrócono jedną notatkę</item>
-        <item quantity="few">Przywrócono %1$d notatki</item>
-        <item quantity="many">Przywrócono %1$d notatek</item>
-        <item quantity="other">Przywrócono %1$d notatek</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Udostępnij zawartość %1$d notatki</item>

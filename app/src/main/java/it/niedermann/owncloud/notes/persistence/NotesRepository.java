@@ -12,7 +12,6 @@ import static androidx.lifecycle.Transformations.distinctUntilChanged;
 import static androidx.lifecycle.Transformations.map;
 import static java.util.stream.Collectors.toMap;
 import static it.niedermann.owncloud.notes.edit.EditNoteActivity.ACTION_SHORTCUT;
-import static it.niedermann.owncloud.notes.shared.util.ApiVersionUtil.getPreferredApiVersion;
 import static it.niedermann.owncloud.notes.shared.util.NoteUtil.generateNoteExcerpt;
 import static it.niedermann.owncloud.notes.widget.notelist.NoteListWidget.updateNoteListWidgets;
 import static it.niedermann.owncloud.notes.widget.singlenote.SingleNoteWidget.updateSingleNoteWidgets;
@@ -48,7 +47,6 @@ import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundExce
 import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
-import com.owncloud.android.lib.common.utils.Log_OC;
 import com.owncloud.android.lib.resources.shares.OCShare;
 
 import java.util.ArrayList;
@@ -87,6 +85,7 @@ import it.niedermann.owncloud.notes.shared.util.ApiVersionUtil;
 import it.niedermann.owncloud.notes.shared.util.ConnectionLiveData;
 import it.niedermann.owncloud.notes.shared.util.NoteUtil;
 import it.niedermann.owncloud.notes.shared.util.SSOUtil;
+import it.niedermann.owncloud.notes.shared.util.SingleLiveEvent;
 import retrofit2.Call;
 
 @SuppressWarnings("UnusedReturnValue")
@@ -109,7 +108,7 @@ public class NotesRepository {
     private String syncOnlyOnWifiKey;
     private boolean syncOnlyOnWifi;
     private final MutableLiveData<Boolean> syncStatus = new MutableLiveData<>(false);
-    private final MutableLiveData<ArrayList<Throwable>> syncErrors = new MutableLiveData<>();
+    private final SingleLiveEvent<ArrayList<Throwable>> syncErrors = new SingleLiveEvent<>();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private final Observer<? super ConnectionLiveData.ConnectionType> syncObserver = (Observer<ConnectionLiveData.ConnectionType>) connectionType -> {
@@ -553,26 +552,8 @@ public class NotesRepository {
     @AnyThread
     public void toggleFavoriteAndSync(Account account, Note note) {
         executor.submit(() -> {
-            try {
-                final var noteWithContent = getNoteById(note.getId());
-                if (noteWithContent == null) {
-                    return;
-                }
-
-                final var ssoAccount = AccountImporter.getSingleSignOnAccount(context, account.getAccountName());
-                final var notesAPI = apiProvider.getNotesAPI(context, ssoAccount, getPreferredApiVersion(account.getApiVersion()));
-                noteWithContent.setFavorite(!noteWithContent.getFavorite());
-                final var result = notesAPI.updateNote(noteWithContent);
-                final var response = result.execute();
-                if (response.isSuccessful()) {
-                    final var updatedNote = response.body();
-                    if (updatedNote != null) {
-                        scheduleSync(account, false);
-                    }
-                }
-            } catch (Exception e) {
-                Log_OC.e(TAG, "toggleFavoriteAndSync: " + e);
-            }
+            db.getNoteDao().toggleFavorite(note.getId());
+            scheduleSync(account, true);
         });
     }
 
@@ -907,13 +888,15 @@ public class NotesRepository {
             syncActive.putIfAbsent(account.getId(), false);
             Log.d(TAG, "Sync requested (" + (onlyLocalChanges ? "onlyLocalChanges" : "full") + "; " + (Boolean.TRUE.equals(syncActive.get(account.getId())) ? "sync active" : "sync NOT active") + ") ...");
             if (isSyncPossible() && (!Boolean.TRUE.equals(syncActive.get(account.getId())) || onlyLocalChanges)) {
-                syncActive.put(account.getId(), true);
                 try {
                     Log.d(TAG, "... starting now");
                     final NotesServerSyncTask syncTask = new NotesServerSyncTask(context, this, account, onlyLocalChanges, apiProvider) {
                         @Override
                         void onPreExecute() {
-                            syncStatus.postValue(true);
+                            // Local changes are already visible, so no spinner for pushing them
+                            if (!onlyLocalChanges) {
+                                syncStatus.postValue(true);
+                            }
                             if (!syncScheduled.containsKey(localAccount.getId()) || syncScheduled.get(localAccount.getId()) == null) {
                                 syncScheduled.put(localAccount.getId(), false);
                             }
@@ -943,7 +926,9 @@ public class NotesRepository {
                             if (syncScheduled.containsKey(localAccount.getId()) && syncScheduled.get(localAccount.getId()) != null && Boolean.TRUE.equals(syncScheduled.get(localAccount.getId()))) {
                                 scheduleSync(localAccount, false);
                             }
-                            syncStatus.postValue(false);
+                            if (!onlyLocalChanges) {
+                                syncStatus.postValue(false);
+                            }
                         }
                     };
                     syncTask.addCallbacks(account, callbacksPush.get(account.getId()));
@@ -952,10 +937,11 @@ public class NotesRepository {
                         syncTask.addCallbacks(account, callbacksPull.get(account.getId()));
                         callbacksPull.put(account.getId(), new ArrayList<>());
                     }
+                    syncActive.put(account.getId(), true);
                     syncExecutor.submit(syncTask);
                 } catch (NextcloudFilesAppAccountNotFoundException e) {
                     Log.e(TAG, "... Could not find " + SingleSignOnAccount.class.getSimpleName() + " for account name " + account.getAccountName());
-                    e.printStackTrace();
+                    syncErrors.postValue(new ArrayList<>(List.of(e)));
                 }
             } else if (!onlyLocalChanges) {
                 Log.d(TAG, "... scheduled");

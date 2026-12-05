@@ -27,8 +27,8 @@ android {
         minSdk = 28
         compileSdk = 37
         targetSdk = 36
-        versionCode = 350200003
-        versionName = "35.20.0 Alpha 03"
+        versionCode = 350200005
+        versionName = "35.20.0 Alpha 05"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
@@ -134,7 +134,7 @@ dependencies {
     }
     implementation("org.apache.jackrabbit:jackrabbit-webdav:2.13.5")
 
-    implementation("com.github.nextcloud:android-library:2.26.1") {
+    implementation("com.github.nextcloud:android-library:2.27.0") {
         exclude(group = "org.ogce", module = "xpp3")
     }
 
@@ -157,7 +157,7 @@ dependencies {
     }
 
     // Glide
-    val glideVersion = "5.0.9"
+    val glideVersion = "5.0.10"
     implementation("com.github.bumptech.glide:glide:$glideVersion")
     ksp("com.github.bumptech.glide:ksp:$glideVersion")
     implementation("com.caverock:androidsvg-aar:1.4")
@@ -167,7 +167,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.fragment:fragment:1.9.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
     implementation("androidx.preference:preference:1.2.1")
     implementation("androidx.recyclerview:recyclerview-selection:1.2.0")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
@@ -198,8 +198,8 @@ dependencies {
     testImplementation("androidx.test:core:1.7.0")
     testImplementation("androidx.arch.core:core-testing:2.2.0")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.mockito:mockito-core:5.24.0")
-    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation("org.mockito:mockito-core:5.25.0")
+    testImplementation("org.robolectric:robolectric:4.18.1")
 }
 
 configurations.configureEach {

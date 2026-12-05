@@ -204,6 +204,16 @@ public class NotesDaoTest {
     }
 
     @Test
+    public void toggleFavoriteStatus() {
+        db.getNoteDao().addNote(new Note(1, 1L, Calendar.getInstance(), "My-Title", "My-Content", "", false, "1", VOID, account.getId(), "", 0));
+        db.getNoteDao().addNote(new Note(2, 2L, Calendar.getInstance(), "My-Title", "My-Content", "", false, "1", LOCAL_EDITED, account.getId(), "", 0));
+        db.getNoteDao().toggleFavorite(1);
+        db.getNoteDao().toggleFavorite(2);
+        assertEquals(DBStatus.LOCAL_FAVORITED, db.getNoteDao().getNoteById(1).getStatus());
+        assertEquals(LOCAL_EDITED, db.getNoteDao().getNoteById(2).getStatus());
+    }
+
+    @Test
     public void updateRemoteId() {
         final var note = new Note(1, 1L, Calendar.getInstance(), "My-Title", "My-Content", "", false, "1", LOCAL_DELETED, account.getId(), "", 0);
         db.getNoteDao().addNote(note);
@@ -365,6 +375,16 @@ public class NotesDaoTest {
         assertTrue(secondAccountCategories.stream().anyMatch(cat -> "Music".equals(cat.getCategory()) && Integer.valueOf(1).equals(cat.getTotalNotes())));
         assertFalse(secondAccountCategories.stream().anyMatch(cat -> "ToDo".equals(cat.getCategory())));
         assertFalse(secondAccountCategories.stream().anyMatch(cat -> "日记".equals(cat.getCategory())));
+    }
+
+    @Test
+    public void getCategoriesSortsUncategorizedLast() throws InterruptedException {
+        db.getNoteDao().addNote(new Note(1, 1L, Calendar.getInstance(), "T", "C", "", false, null, VOID, account.getId(), "", 0));
+        db.getNoteDao().addNote(new Note(2, 2L, Calendar.getInstance(), "T", "C", "Zebra", false, null, VOID, account.getId(), "", 0));
+        db.getNoteDao().addNote(new Note(3, 3L, Calendar.getInstance(), "T", "C", "Apple", false, null, VOID, account.getId(), "", 0));
+
+        final var categories = NotesTestingUtil.getOrAwaitValue(db.getNoteDao().getCategories$(account.getId()));
+        assertEquals(List.of("Apple", "Zebra", ""), categories.stream().map(CategoryWithNotesCount::getCategory).toList());
     }
 
     @Test

@@ -24,13 +24,17 @@
     <string name="about_translators_transifex">Сообщество Nextcloud на сайте %1$s</string>
     <string name="about_version">В данный момент вы используете %1$s</string>
     <string name="about_version_title">Версия</string>
+    <string name="account_access_renewed">Доступ к учётной записи возобновлён.</string>
     <string name="account_already_imported">Учётная запись уже импортирована</string>
     <string name="account_imported">Учётная запись импортирована.</string>
     <string name="account_not_found">Учётная запись не найдена!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Не удалось получить статус. Повторите попытку.</string>
     <string name="action_back">Назад</string>
     <string name="action_create">Новая заметка</string>
+    <string name="action_delete_note">Удалить заметку</string>
+    <string name="action_edit_category">Изменить категорию</string>
     <string name="action_edit_save">Сохранить</string>
+    <string name="action_favorite">Добавить в избранное</string>
     <string name="action_formatting_help">Форматирование</string>
     <string name="action_note_deleted">Заметка %1$s удалена</string>
     <string name="action_note_restored">Заметка %1$s восстановлена</string>
@@ -42,6 +46,7 @@
     <string name="action_trashbin">Удалённые заметки</string>
     <string name="action_uncategorized">Без категории</string>
     <string name="action_undo">Отменить</string>
+    <string name="action_unfavorite">Убрать из избранного</string>
     <string name="activities_error">При загрузке списка событий произошла ошибка</string>
     <string name="activities_favorite">Избранное</string>
     <string name="activities_fetch_failed">Не удалось получить данные событий</string>
@@ -80,6 +85,7 @@
     <string name="category_movie">Фильм</string>
     <string name="category_movies">Фильмы</string>
     <string name="category_music">Музыка</string>
+    <string name="category_name">Название категории</string>
     <string name="category_password">Пароль</string>
     <string name="category_passwords">Пароли</string>
     <string name="category_play">Играть</string>
@@ -123,6 +129,7 @@
     <string name="ecosystem_apps_more">Больше приложений для Nextcloud</string>
     <string name="ecosystem_apps_talk">Конференции для Nextcloud</string>
     <string name="email_pick_failed">Невозможно выбрать адрес электронной почты.</string>
+    <string name="error_action_grant_access">Разрешить доступ</string>
     <string name="error_action_open_battery_settings">Настройки батареи</string>
     <string name="error_action_open_deck_info">Открыть информацию о приложении</string>
     <string name="error_action_open_network">Параметры сети</string>
@@ -149,14 +156,16 @@
     <string name="error_no_network">Нет подключения к сети</string>
     <string name="error_setting_status_message">Ошибка при установке сообщения статуса</string>
     <string name="error_sync">Сбой синхронизации: %1$s</string>
+    <string name="error_sync_account_removed">Учётная запись удалена из приложения «Файлы» Nextcloud. Войдите снова с той же учётной записью (%1$s), чтобы продолжить синхронизацию.</string>
     <string name="error_sync_insufficient_storage">Хранилище Nextcloud заполнено. Освободите место для синхронизации изменений.</string>
     <string name="error_sync_locked">Заметка открыта в другом приложении. Закройте её там для синхронизации изменений.</string>
     <string name="error_sync_maintenance">Сервер в режиме обслуживания. Изменения будут синхронизированы позже.</string>
+    <string name="error_sync_no_network">Нет подключения к сети. Изменения будут синхронизированы позже.</string>
     <string name="error_sync_notes_app_unavailable">Приложение «Заметки» недоступно на сервере.</string>
     <string name="error_sync_permission">Нет разрешения на сохранение этой заметки. Проверьте права доступа и повторите попытку.</string>
     <string name="error_sync_server_error">Сервер не смог сохранить изменения. Попросите администратора проверить журналы.</string>
     <string name="error_sync_server_unreachable">Не удалось связаться с сервером. Проверьте подключение и приложение «Файлы» Nextcloud.</string>
-    <string name="error_sync_token_mismatch">Заметки потеряли доступ к учётной записи приложения «Файлы». Удалите учётную запись и добавьте её снова.</string>
+    <string name="error_sync_token">Приложение «Заметки» потеряло доступ к вашей учётной записи Nextcloud. Снова предоставьте доступ, чтобы продолжить синхронизацию.</string>
     <string name="error_sync_unauthorized">Сеанс входа больше не действителен. Войдите снова в приложении «Файлы» Nextcloud.</string>
     <string name="error_synchronization">Сбой синхронизации</string>
     <string name="error_unknown">Произошла неизвестная ошибка.</string>
@@ -428,12 +437,6 @@
         <item quantity="few">Удалены %1$d заметки</item>
         <item quantity="many">Удалены %1$d заметки</item>
         <item quantity="other">Удалены %1$d заметки</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Восстановлена одна заметка</item>
-        <item quantity="few">Восстановлено %1$d заметки</item>
-        <item quantity="many">Восстановлено %1$d заметок</item>
-        <item quantity="other">Восстановлено %1$d заметок</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Поделиться содержимым %1$d заметки</item>

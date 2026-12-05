@@ -31,6 +31,7 @@
     <string name="action_back">Terug</string>
     <string name="action_create">Nieuwe notitie</string>
     <string name="action_edit_save">Opslaan</string>
+    <string name="action_favorite">Toevoegen aan favorieten</string>
     <string name="action_formatting_help">Opmaak</string>
     <string name="action_note_deleted">Verwijderd %1$s</string>
     <string name="action_note_restored">Hersteld %1$s</string>
@@ -42,6 +43,7 @@
     <string name="action_trashbin">Verwijderde notities</string>
     <string name="action_uncategorized">Niet gecategoriseerd</string>
     <string name="action_undo">Ongedaan maken</string>
+    <string name="action_unfavorite">Verwijder uit favorieten</string>
     <string name="activities_favorite">Favoriet</string>
     <string name="activities_no_results">Er zijn nog geen gebeurtenissen zoals toevoegingen, wijzigingen en shares.</string>
     <string name="activities_title">Activiteiten</string>
@@ -78,6 +80,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Films</string>
     <string name="category_music">Muziek</string>
+    <string name="category_name">Categorienaam</string>
     <string name="category_password">Wachtwoord</string>
     <string name="category_passwords">Wachtwoorden</string>
     <string name="category_play">Spelen</string>
@@ -121,6 +124,7 @@
     <string name="ecosystem_apps_more">Meer Nextcloud Apps</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Email adres ophalen mislukt.</string>
+    <string name="error_action_grant_access">Toegang verlenen</string>
     <string name="error_action_open_battery_settings">Batterij instellingen</string>
     <string name="error_action_open_deck_info">Open app-informatie</string>
     <string name="error_action_open_network">Netwerk instellingen</string>
@@ -314,6 +318,7 @@
     <string name="settings_theme_title">Thema</string>
     <string name="settings_wifi_only">Alleen met Wi-Fi synchroniseren</string>
     <string name="share">Delen</string>
+    <string name="share_delete_link">Link verwijderen</string>
     <string name="share_dialog_title">Delen</string>
     <string name="share_expiration_date_format">%1$s</string>
     <string name="share_expiration_date_label">Vervalt op %1$s</string>
@@ -403,10 +408,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Verwijderde één notitie</item>
         <item quantity="other">Verwijderde %1$d notities</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Een notitie hersteld</item>
-        <item quantity="other">%1$d notities hersteld</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Inhoud van %1$d notitie delen</item>

@@ -31,6 +31,7 @@
     <string name="action_back">Назад</string>
     <string name="action_create">Новий запис</string>
     <string name="action_edit_save">Зберегти</string>
+    <string name="action_favorite">Додати зірочку</string>
     <string name="action_formatting_help">Форматування</string>
     <string name="action_note_deleted">Вилучено %1$s</string>
     <string name="action_note_restored">Відновлено %1$s</string>
@@ -42,6 +43,7 @@
     <string name="action_trashbin">Вилучені нотатки</string>
     <string name="action_uncategorized">Некатегоризоване</string>
     <string name="action_undo">скасувати зміни</string>
+    <string name="action_unfavorite">Прибрати зірочку</string>
     <string name="activities_favorite">Із зірочкою</string>
     <string name="activities_no_results">Такі події, як створення, зміни, надання у спільний доступ, відсутні.</string>
     <string name="activities_title">Події</string>
@@ -78,6 +80,7 @@
     <string name="category_movie">Фільм</string>
     <string name="category_movies">Відео</string>
     <string name="category_music">Музика</string>
+    <string name="category_name">Назва категорії</string>
     <string name="category_password">Пароль</string>
     <string name="category_passwords">Паролі</string>
     <string name="category_play">Грати</string>
@@ -121,6 +124,7 @@
     <string name="ecosystem_apps_more">Більше застосунків Nextcloud</string>
     <string name="ecosystem_apps_talk">Розмови Nextcloud</string>
     <string name="email_pick_failed">Не вдалося вибрати ел. адресу.</string>
+    <string name="error_action_grant_access">Дозволити доступ</string>
     <string name="error_action_open_battery_settings">Налаштування батареї</string>
     <string name="error_action_open_deck_info">Відкрити інформацію про застосунок</string>
     <string name="error_action_open_network">Налаштування мережі</string>
@@ -415,12 +419,6 @@
         <item quantity="few">Вилучено %1$d нотатки</item>
         <item quantity="many">Вилучено %1$d нотаток</item>
         <item quantity="other">Вилучено %1$d нотаток</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Відновлена нотатка</item>
-        <item quantity="few">Відновлені %1$d нотатки</item>
-        <item quantity="many">Відновлені %1$d нотатки</item>
-        <item quantity="other">Відновлені %1$d нотатки</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Поділитися вмістом %1$d нотатки</item>

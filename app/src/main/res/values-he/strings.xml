@@ -27,6 +27,7 @@
     <string name="account_not_found">החשבון לא נמצא!</string>
     <string name="action_back">חזרה</string>
     <string name="action_create">פתק חדש</string>
+    <string name="action_delete_note">מחיקת פתק</string>
     <string name="action_edit_save">שמירה</string>
     <string name="action_formatting_help">עיצוב</string>
     <string name="action_note_deleted">%1$s נמחק</string>
@@ -93,6 +94,7 @@
     <string name="ecosystem_apps_display_files">קבצים</string>
     <string name="ecosystem_apps_display_more">יותר</string>
     <string name="ecosystem_apps_display_talk">שיחה</string>
+    <string name="error_action_grant_access">הענקת גישה</string>
     <string name="error_action_open_deck_info">פתיחת פרטי יישומון</string>
     <string name="error_action_open_network">הגדרות רשת</string>
     <string name="error_action_update_files_app">עדכון</string>

@@ -30,7 +30,9 @@
     <string name="account_switch_dialog_status_fetching_error_message">Fallo al obtener el estado. Por favor, vuelve a intentarlo.</string>
     <string name="action_back">Atrás</string>
     <string name="action_create">Nueva nota</string>
+    <string name="action_delete_note">Borrar nota</string>
     <string name="action_edit_save">Guardar</string>
+    <string name="action_favorite">Añadir a favoritos</string>
     <string name="action_formatting_help">Formato</string>
     <string name="action_note_deleted">Borrado %1$s</string>
     <string name="action_note_restored">Restaurado %1$s</string>
@@ -42,6 +44,7 @@
     <string name="action_trashbin">Notas eliminadas</string>
     <string name="action_uncategorized">Sin categoría</string>
     <string name="action_undo">Deshacer</string>
+    <string name="action_unfavorite">Eliminar de favoritos</string>
     <string name="activities_favorite">Favorito</string>
     <string name="activities_no_results">Aún no hay eventos como añadidos, cambios y compartidos.</string>
     <string name="activities_title">Actividades</string>
@@ -78,6 +81,7 @@
     <string name="category_movie">Película</string>
     <string name="category_movies">Películas</string>
     <string name="category_music">Música</string>
+    <string name="category_name">Nombre de categoría</string>
     <string name="category_password">Contraseña</string>
     <string name="category_passwords">Contraseñas</string>
     <string name="category_play">Reproducir</string>
@@ -121,6 +125,7 @@
     <string name="ecosystem_apps_more">Más apps de Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Fallo al seleccionar dirección de correo.</string>
+    <string name="error_action_grant_access">Conceder acceso</string>
     <string name="error_action_open_battery_settings">Ajustes de batería</string>
     <string name="error_action_open_deck_info">Abrir info de la app</string>
     <string name="error_action_open_network">Configuración de red</string>
@@ -407,11 +412,6 @@
         <item quantity="one">Borrada una nota</item>
         <item quantity="many">Borradas %1$d notas</item>
         <item quantity="other">Borradas %1$d notas</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Restaurada una nota</item>
-        <item quantity="many">Restauradas %1$d notas</item>
-        <item quantity="other">Restauradas %1$d notas</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Compartido contenido de %1$d nota</item>

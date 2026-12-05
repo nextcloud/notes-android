@@ -100,6 +100,7 @@
     <string name="ecosystem_apps_display_files">Tệp Tin</string>
     <string name="ecosystem_apps_display_more">Thêm</string>
     <string name="ecosystem_apps_display_talk">Nói chuyện</string>
+    <string name="error_action_grant_access">Cấp quyền truy cập</string>
     <string name="error_action_open_battery_settings">Cài đặt pin</string>
     <string name="error_action_open_deck_info">Mở Thông tin ứng dụng</string>
     <string name="error_action_open_network">Cài đặt mạng</string>
@@ -333,9 +334,6 @@
     </plurals>
     <plurals name="bulk_notes_deleted">
         <item quantity="other">Đã xóa %1$d ghi chú</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="other">Đã khôi phục %1$d ghi chú</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="other">Chia sẻ nội dung của %1$d ghi chú</item>

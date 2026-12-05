@@ -24,13 +24,17 @@
     <string name="about_translators_transifex">Nextcloud-gemenskapen på %1$s</string>
     <string name="about_version">Du använder %1$s för närvarande</string>
     <string name="about_version_title">Version</string>
+    <string name="account_access_renewed">Åtkomsten till ditt konto har förnyats.</string>
     <string name="account_already_imported">Kontot har redan importerats</string>
     <string name="account_imported">Konto importerat.</string>
     <string name="account_not_found">Kontot hittades inte!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Kunde inte hämta status, försök igen.</string>
     <string name="action_back">Tillbaka</string>
     <string name="action_create">Ny anteckning</string>
+    <string name="action_delete_note">Ta bort anteckning</string>
+    <string name="action_edit_category">Redigera kategori</string>
     <string name="action_edit_save">Spara</string>
+    <string name="action_favorite">Lägg till i favoriter</string>
     <string name="action_formatting_help">Formatering</string>
     <string name="action_note_deleted">Tog bort %1$s</string>
     <string name="action_note_restored">Återställde %1$s</string>
@@ -42,6 +46,7 @@
     <string name="action_trashbin">Borttagna anteckningar</string>
     <string name="action_uncategorized">Okategoriserade</string>
     <string name="action_undo">Gör om</string>
+    <string name="action_unfavorite">Ta bort från favoriter</string>
     <string name="activities_error">Kunde inte läsa in aktiviteter</string>
     <string name="activities_favorite">Favoritmarkera</string>
     <string name="activities_fetch_failed">Kunde inte hämta aktiviteter</string>
@@ -80,6 +85,7 @@
     <string name="category_movie">Film</string>
     <string name="category_movies">Filmer</string>
     <string name="category_music">Musik</string>
+    <string name="category_name">Kategorinamn</string>
     <string name="category_password">Lösenord</string>
     <string name="category_passwords">Lösenord</string>
     <string name="category_play">Spela</string>
@@ -123,6 +129,7 @@
     <string name="ecosystem_apps_more">Fler Nextcloud-appar</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Det gick inte att välja e-postadress.</string>
+    <string name="error_action_grant_access">Tillåt åtkomst</string>
     <string name="error_action_open_battery_settings">Batteriinställningar</string>
     <string name="error_action_open_deck_info">Öppna appinformation</string>
     <string name="error_action_open_network">Nätverksinställningar</string>
@@ -149,14 +156,16 @@
     <string name="error_no_network">Ingen nätverksanslutning</string>
     <string name="error_setting_status_message">Fel uppstod vid skapande av statusmeddelande!</string>
     <string name="error_sync">Synkronisering misslyckades: %1$s</string>
+    <string name="error_sync_account_removed">Det här kontot har tagits bort från Nextcloud Files-appen. Logga in igen med samma konto (%1$s) för att fortsätta synkronisera.</string>
     <string name="error_sync_insufficient_storage">Ditt lagringsutrymme i Nextcloud är fullt. Frigör utrymme för att synkronisera dina ändringar.</string>
     <string name="error_sync_locked">En anteckning är öppen i en annan app. Stäng den där för att synkronisera dina ändringar.</string>
     <string name="error_sync_maintenance">Servern är i underhållsläge. Dina ändringar synkroniseras senare.</string>
+    <string name="error_sync_no_network">Ingen nätverksanslutning. Dina ändringar synkroniseras senare.</string>
     <string name="error_sync_notes_app_unavailable">Appen Anteckningar är inte tillgänglig på din server.</string>
     <string name="error_sync_permission">Du har inte behörighet att spara den här anteckningen. Kontrollera din åtkomst och försök igen.</string>
     <string name="error_sync_server_error">Servern kunde inte spara dina ändringar. Be din administratör att kontrollera loggarna.</string>
     <string name="error_sync_server_unreachable">Det gick inte att nå din server. Kontrollera din anslutning och Nextcloud Filer-appen.</string>
-    <string name="error_sync_token_mismatch">Anteckningar förlorade åtkomsten till ditt konto i Filer-appen. Ta bort och lägg till kontot igen.</string>
+    <string name="error_sync_token">Anteckningar har förlorat åtkomsten till ditt Nextcloud-konto. Bevilja åtkomst igen för att fortsätta synkronisera.</string>
     <string name="error_sync_unauthorized">Din inloggning är inte längre giltig. Logga in igen i Nextcloud Filer-appen.</string>
     <string name="error_synchronization">Synkroniseringen misslyckades</string>
     <string name="error_unknown">Ett okänt fel uppstod.</string>
@@ -422,10 +431,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Tog bort en anteckning</item>
         <item quantity="other">Tog bort %1$d anteckningar</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Återställde en anteckning</item>
-        <item quantity="other">Återställde %1$d anteckningar</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Dela innehållet i %1$d anteckning</item>

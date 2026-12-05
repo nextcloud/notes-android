@@ -20,7 +20,6 @@ import static it.niedermann.owncloud.notes.shared.model.ENavigationCategoryType.
 import static it.niedermann.owncloud.notes.shared.model.ENavigationCategoryType.UNCATEGORIZED;
 import static it.niedermann.owncloud.notes.shared.util.SSOUtil.askForNewAccount;
 
-import android.accounts.NetworkErrorException;
 import android.animation.AnimatorInflater;
 import android.app.SearchManager;
 import android.content.Context;
@@ -54,6 +53,7 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.selection.SelectionTracker;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -70,17 +70,16 @@ import com.nextcloud.android.common.ui.theme.utils.ColorRole;
 import com.nextcloud.android.sso.AccountImporter;
 import com.nextcloud.android.sso.exceptions.AccountImportCancelledException;
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException;
-import com.nextcloud.android.sso.exceptions.NextcloudHttpRequestFailedException;
 import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
-import com.nextcloud.android.sso.exceptions.TokenMismatchException;
 import com.nextcloud.android.sso.exceptions.UnknownErrorException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.owncloud.android.lib.common.utils.Log_OC;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.net.HttpURLConnection;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
@@ -102,6 +101,7 @@ import it.niedermann.owncloud.notes.exception.ExceptionDialogFragment;
 import it.niedermann.owncloud.notes.exception.IntendedOfflineException;
 import it.niedermann.owncloud.notes.importaccount.ImportAccountActivity;
 import it.niedermann.owncloud.notes.itemactions.ItemActionBottomSheet;
+import it.niedermann.owncloud.notes.itemactions.NoteAction;
 import it.niedermann.owncloud.notes.main.items.ItemAdapter;
 import it.niedermann.owncloud.notes.main.items.grid.GridItemDecoration;
 import it.niedermann.owncloud.notes.main.items.list.NotesListViewItemTouchHelper;
@@ -125,7 +125,7 @@ import it.niedermann.owncloud.notes.shared.util.DisplayUtils;
 import it.niedermann.owncloud.notes.shared.util.NoteUtil;
 import it.niedermann.owncloud.notes.shared.util.ShareUtil;
 
-public class MainActivity extends LockedActivity implements NoteClickListener, AccountPickerListener, AccountSwitcherListener, CategoryDialogFragment.CategoryDialogListener {
+public class MainActivity extends LockedActivity implements NoteClickListener, AccountPickerListener, AccountSwitcherListener, CategoryDialogFragment.CategoryDialogListener, ItemActionBottomSheet.Listener {
 
     private static final String TAG = MainActivity.class.getSimpleName();
 
@@ -143,6 +143,7 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
 
     private static final int REQUEST_CODE_CREATE_NOTE = 0;
     private static final int REQUEST_CODE_SERVER_SETTINGS = 1;
+    private static final String STATE_CATEGORY_NOTE_ID = "categoryNoteId";
 
     protected ItemAdapter adapter;
     private NavigationAdapter adapterCategories;
@@ -159,8 +160,11 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
     private SwipeRefreshLayout swipeRefreshLayout;
     private RecyclerView listView;
     private ActionMode mActionMode;
+    @Nullable
+    private Long categoryNoteId;
 
     boolean canMoveNoteToAnotherAccounts = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -216,11 +220,7 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
         mainViewModel.getSyncStatus().observe(this, syncStatus -> swipeRefreshLayout.setRefreshing(syncStatus));
         mainViewModel.getSyncErrors().observe(this, exceptions -> {
             if (mainViewModel.containsNonInfrastructureRelatedItems(exceptions)) {
-                BrandedSnackbar.make(coordinatorLayout, SyncErrorMessage.of(exceptions), Snackbar.LENGTH_LONG)
-                        .setAnchorView(binding.activityNotesListView.fabCreate)
-                        .setAction(R.string.simple_more, v -> ExceptionDialogFragment.newInstance(exceptions)
-                                .show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName()))
-                        .show();
+                BrandedSnackbar.showSyncError(this, coordinatorLayout, fabCreate, exceptions);
             }
         });
         mainViewModel.getSelectedCategory().observe(this, (selectedCategory) -> {
@@ -300,6 +300,7 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
         });
         mainViewModel.getNavigationCategories().observe(this, navigationItems -> this.adapterCategories.setItems(navigationItems));
         mainViewModel.getCurrentAccount().observe(this, (nextAccount) -> {
+            BrandedSnackbar.onCurrentAccountChanged(nextAccount);
             fabCreate.hide();
             Glide
                     .with(this)
@@ -320,17 +321,10 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
                     runOnUiThread(() -> {
                         if (t instanceof IntendedOfflineException) {
                             Log.i(TAG, "Capabilities and notes not updated because " + nextAccount.getAccountName() + " is offline by intention.");
-                        } else if (t instanceof NetworkErrorException) {
-                            BrandedSnackbar.make(coordinatorLayout, getString(R.string.error_sync, getString(R.string.error_no_network)), Snackbar.LENGTH_LONG)
-                                    .setAnchorView(binding.activityNotesListView.fabCreate)
-                                    .show();
-                        } else {
-                            BrandedSnackbar.make(coordinatorLayout, SyncErrorMessage.of(t), Snackbar.LENGTH_LONG)
-                                    .setAction(R.string.simple_more, v -> ExceptionDialogFragment.newInstance(t)
-                                            .show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName()))
-                                    .setAnchorView(binding.activityNotesListView.fabCreate)
-                                    .show();
+                            return;
                         }
+
+                        BrandedSnackbar.showSyncError(MainActivity.this, coordinatorLayout, fabCreate, t);
                     });
                 }
             });
@@ -492,6 +486,17 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
     protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
         mainViewModel.restoreInstanceState();
+        if (savedInstanceState.containsKey(STATE_CATEGORY_NOTE_ID)) {
+            categoryNoteId = savedInstanceState.getLong(STATE_CATEGORY_NOTE_ID);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (categoryNoteId != null) {
+            outState.putLong(STATE_CATEGORY_NOTE_ID, categoryNoteId);
+        }
     }
 
     private void handleEcosystemIntent(Intent intent) {
@@ -550,7 +555,7 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
     private void setupNotesList() {
         adapter = new ItemAdapter(this, gridView);
         listView.setAdapter(adapter);
-        listView.setItemAnimator(null);
+        ((SimpleItemAnimator) Objects.requireNonNull(listView.getItemAnimator())).setSupportsChangeAnimations(false);
         if (gridView) {
             final int spanCount = getResources().getInteger(R.integer.grid_view_span_count);
             final var gridLayoutManager = new StaggeredGridLayoutManager(spanCount, StaggeredGridLayoutManager.VERTICAL);
@@ -600,21 +605,10 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
                             swipeRefreshLayout.setRefreshing(false);
                             if (t instanceof IntendedOfflineException) {
                                 Log.i(TAG, "Capabilities and notes not updated because " + currentAccount.getAccountName() + " is offline by intention.");
-                            } else if (t instanceof NextcloudHttpRequestFailedException && ((NextcloudHttpRequestFailedException) t).getStatusCode() == HttpURLConnection.HTTP_UNAVAILABLE) {
-                                BrandedSnackbar.make(coordinatorLayout, R.string.error_maintenance_mode, Snackbar.LENGTH_LONG)
-                                        .setAnchorView(binding.activityNotesListView.fabCreate)
-                                        .show();
-                            } else if (t instanceof NetworkErrorException) {
-                                BrandedSnackbar.make(coordinatorLayout, getString(R.string.error_sync, getString(R.string.error_no_network)), Snackbar.LENGTH_LONG)
-                                        .setAnchorView(binding.activityNotesListView.fabCreate)
-                                        .show();
-                            } else {
-                                BrandedSnackbar.make(coordinatorLayout, SyncErrorMessage.of(t), Snackbar.LENGTH_LONG)
-                                        .setAction(R.string.simple_more, v -> ExceptionDialogFragment.newInstance(t)
-                                                .show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName()))
-                                        .setAnchorView(binding.activityNotesListView.fabCreate)
-                                        .show();
+                                return;
                             }
+
+                            BrandedSnackbar.showSyncError(MainActivity.this, coordinatorLayout, fabCreate, t);
                         });
                     }
                 });
@@ -822,8 +816,20 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
             default -> {
                 try {
                     AccountImporter.onActivityResult(requestCode, resultCode, data, this, (ssoAccount) -> {
+                        ApiProvider.getInstance().invalidateAPICache(ssoAccount);
                         CapabilitiesWorker.update(this);
                         executor.submit(() -> {
+                            final var existingAccount = mainViewModel.getLocalAccountByAccountName(ssoAccount.name);
+                            if (existingAccount != null) {
+                                runOnUiThread(() -> {
+                                    mainViewModel.postCurrentAccount(existingAccount);
+                                    BrandedSnackbar
+                                            .make(coordinatorLayout, R.string.account_access_renewed, Snackbar.LENGTH_LONG)
+                                            .setAnchorView(binding.activityNotesListView.fabCreate)
+                                            .show();
+                                });
+                                return;
+                            }
                             final var importSnackbar = BrandedSnackbar.make(coordinatorLayout, R.string.progress_import_indeterminate, Snackbar.LENGTH_INDEFINITE)
                                     .setAnchorView(binding.activityNotesListView.fabCreate);
                             Log.i(TAG, "Added account: " + "name:" + ssoAccount.name + ", " + ssoAccount.url + ", userId" + ssoAccount.userId);
@@ -861,19 +867,9 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
                             } catch (Throwable e) {
                                 importSnackbar.dismiss();
                                 ApiProvider.getInstance().invalidateAPICache(ssoAccount);
-                                // Happens when importing an already existing account the second time
-                                if (e instanceof TokenMismatchException && mainViewModel.getLocalAccountByAccountName(ssoAccount.name) != null) {
-                                    Log.w(TAG, "Received " + TokenMismatchException.class.getSimpleName() + " and the given ssoAccount.name (" + ssoAccount.name + ") does already exist in the database. Assume that this account has already been imported.");
-                                    runOnUiThread(() -> {
-                                        mainViewModel.postCurrentAccount(mainViewModel.getLocalAccountByAccountName(ssoAccount.name));
-                                        // TODO there is already a sync in progress and results in displaying a TokenMissMatchException snackbar which conflicts with this one
-                                        coordinatorLayout.post(() -> BrandedSnackbar.make(coordinatorLayout, R.string.account_already_imported, Snackbar.LENGTH_LONG)
-                                                .setAnchorView(binding.activityNotesListView.fabCreate)
-                                                .show());
-                                    });
-                                } else if (e instanceof UnknownErrorException && e.getMessage() != null && e.getMessage().contains("No address associated with hostname")) {
+                                if (e instanceof UnknownErrorException && e.getMessage() != null && e.getMessage().contains("No address associated with hostname")) {
                                     // https://github.com/nextcloud/notes-android/issues/1014
-                                    runOnUiThread(() -> Snackbar.make(coordinatorLayout, R.string.you_have_to_be_connected_to_the_internet_in_order_to_add_an_account, Snackbar.LENGTH_LONG)
+                                    runOnUiThread(() -> BrandedSnackbar.make(coordinatorLayout, R.string.you_have_to_be_connected_to_the_internet_in_order_to_add_an_account, Snackbar.LENGTH_LONG)
                                             .setAnchorView(binding.activityNotesListView.fabCreate)
                                             .show());
                                 } else {
@@ -909,11 +905,7 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
             return;
         }
 
-        final var toggleLiveData = mainViewModel.toggleFavoriteAndSync(note);
-        toggleLiveData.observe(this, (next) -> {{
-            toggleLiveData.removeObservers(this);
-            adapter.notifyItemChanged(position);
-        }});
+        mainViewModel.toggleFavoriteAndSync(note);
     }
 
     @Override
@@ -925,6 +917,22 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
             final var fragment = new ItemActionBottomSheet(note, account);
             fragment.show(getSupportFragmentManager(), ItemActionBottomSheet.TAG);
 
+        }
+    }
+
+    @Override
+    public void onNoteActionSelected(@NonNull Note note, @NonNull NoteAction action) {
+        switch (action) {
+            case FAVORITE, UNFAVORITE -> mainViewModel.toggleFavoriteAndSync(note);
+            case EDIT_CATEGORY -> {
+                categoryNoteId = note.getId();
+                CategoryDialogFragment
+                        .newInstance(note.getAccountId(), note.getCategory())
+                        .show(getSupportFragmentManager(), CategoryDialogFragment.class.getSimpleName());
+            }
+            case DELETE -> NotesListViewItemTouchHelper.deleteNoteWithUndo(this, mainViewModel, this, coordinatorLayout, fabCreate, note.getId());
+            default -> {
+            }
         }
     }
 
@@ -966,7 +974,14 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
 
     @Override
     public void onCategoryChosen(String category) {
-        final var categoryLiveData = mainViewModel.setCategory(tracker.getSelection(), category);
+        final Iterable<Long> noteIds;
+        if (tracker.hasSelection() || categoryNoteId == null) {
+            noteIds = tracker.getSelection();
+        } else {
+            noteIds = List.of(categoryNoteId);
+        }
+        categoryNoteId = null;
+        final var categoryLiveData = mainViewModel.setCategory(noteIds, category);
         categoryLiveData.observe(this, (next) -> categoryLiveData.removeObservers(this));
         tracker.clearSelection();
     }

@@ -31,6 +31,7 @@
     <string name="action_back">Til baka</string>
     <string name="action_create">Nýr minnispunktur</string>
     <string name="action_edit_save">Vista</string>
+    <string name="action_favorite">Bæta í eftirlæti</string>
     <string name="action_formatting_help">Sniðmótun</string>
     <string name="action_note_deleted">Eyddi %1$s</string>
     <string name="action_note_restored">Endurheimti %1$s</string>
@@ -42,6 +43,7 @@
     <string name="action_trashbin">Eyddir minnispunktar</string>
     <string name="action_uncategorized">Óflokkað</string>
     <string name="action_undo">Afturkalla</string>
+    <string name="action_unfavorite">Fjarlægja úr eftirlætum</string>
     <string name="activities_favorite">Eftirlæti</string>
     <string name="activities_no_results">Ennþá engir atburðir á borð við viðbætur, breytingar og deilingar.</string>
     <string name="activities_title">Athafnir</string>
@@ -122,6 +124,7 @@
     <string name="ecosystem_apps_more">Fleiri Nextcloud-forrit</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
     <string name="email_pick_failed">Mistókst að velja tölvupóstfang.</string>
+    <string name="error_action_grant_access">Veita aðgengi</string>
     <string name="error_action_open_battery_settings">Stillingar rafhlöðu</string>
     <string name="error_action_open_deck_info">Opna upplýsingar um forrit</string>
     <string name="error_action_open_network">Netkerfisstillingar</string>
@@ -441,10 +444,6 @@
     <plurals name="bulk_notes_deleted">
         <item quantity="one">Eyddi einum minnispunkti</item>
         <item quantity="other">Eyddi %1$d minnispunktum</item>
-    </plurals>
-    <plurals name="bulk_notes_restored">
-        <item quantity="one">Endurheimti einn minnispunkt</item>
-        <item quantity="other">Endurheimti %1$d minnispunkta</item>
     </plurals>
     <plurals name="share_multiple">
         <item quantity="one">Deila efni úr %1$d minnispunkti</item>
