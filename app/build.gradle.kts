@@ -27,8 +27,8 @@ android {
         minSdk = 28
         compileSdk = 37
         targetSdk = 36
-        versionCode = 350200005
-        versionName = "35.20.0 Alpha 05"
+        versionCode = 350200006
+        versionName = "35.20.0 Alpha 06"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
