@@ -66,7 +66,7 @@
     <string name="allow_resharing">Opnieuw delen toestaan</string>
     <string name="app_name">Notities</string>
     <string name="app_name_long">Nextcloud Notities</string>
-    <string name="appear_offline">Offline weergeven</string>
+    <string name="appear_offline">Als offline weergeven</string>
     <string name="appearance_and_behavior">Uiterlijk en gedrag</string>
     <string name="append_to_note">Achteraan aan notitie toevoegen</string>
     <string name="away">Afwezig</string>
@@ -221,7 +221,7 @@
     <string name="formatting_help_text_title">Tekst</string>
     <string name="fourHours">4 uur</string>
     <string name="http_status_code">HTTP status code: %1$d</string>
-    <string name="invisible">Verborgen</string>
+    <string name="invisible">Onzichtbaar</string>
     <string name="label_all_notes">Alle notities</string>
     <string name="label_favorites">Favorieten</string>
     <string name="link_share_allow_upload_and_editing">Uploaden en bewerken toestaan</string>

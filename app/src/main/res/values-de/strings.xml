@@ -53,7 +53,7 @@
     <string name="activities_no_results">Bisher keine Ereignisse wie Hinzugekommenes, Änderungen und Freigaben</string>
     <string name="activities_title">Aktivitäten</string>
     <string name="activity_chooser_send_file_title">Senden</string>
-    <string name="activity_chooser_title">Link senden an…</string>
+    <string name="activity_chooser_title">Link senden an …</string>
     <string name="activity_icon">Aktivität</string>
     <string name="activity_select_single_note">Notiz auswählen</string>
     <string name="activity_sharing_details_title">Freigabedetails</string>
@@ -110,7 +110,7 @@
     <string name="clipboard_text_copied">Link kopiert</string>
     <string name="clipboard_unexpected_error">Unerwarteter Fehler beim Kopieren in die Zwischenablage</string>
     <string name="common_delete">Löschen</string>
-    <string name="common_loading">Lade…</string>
+    <string name="common_loading">Lade …</string>
     <string name="common_ok">OK</string>
     <string name="context_based_formatting">Pop-up für die kontextbasierte Formatierung</string>
     <string name="copy_link">Link kopieren</string>
@@ -269,7 +269,7 @@
     <string name="note_share_activity_icon_content_description">Symbol zum Teilen von Notizen</string>
     <string name="note_share_activity_more_icon_content_description">Symbol für weitere Notizen teilen</string>
     <string name="note_share_activity_resharing_not_allowed">Richtlinien oder Berechtigungen verhindern das Weiterteilen</string>
-    <string name="note_share_activity_search_text">Name, Federated-Cloud-ID oder E-Mail-Adresse…</string>
+    <string name="note_share_activity_search_text">Name, Federated-Cloud-ID oder E-Mail-Adresse …</string>
     <string name="note_share_activity_send_copy_to">Kopie senden an</string>
     <string name="note_share_activity_share_icon_content_description">Symbol zum Teilen von Notizen</string>
     <string name="note_share_activity_share_link">Link teilen</string>
