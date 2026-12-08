@@ -88,7 +88,7 @@
     <string name="category_name">Kategorienname</string>
     <string name="category_password">Passwort</string>
     <string name="category_passwords">Passwörter</string>
-    <string name="category_play">Spielen</string>
+    <string name="category_play">Abspielen</string>
     <string name="category_present">Geschenk</string>
     <string name="category_presents">Geschenke</string>
     <string name="category_readonly">Schreibgeschützt</string>
@@ -133,7 +133,7 @@
     <string name="error_action_open_battery_settings">Batterie-Einstellungen</string>
     <string name="error_action_open_deck_info">App-Informationen öffnen</string>
     <string name="error_action_open_network">Netzwerkeinstellungen</string>
-    <string name="error_action_update_files_app">Aktualisierung</string>
+    <string name="error_action_update_files_app">Aktualisieren</string>
     <string name="error_dialog_check_maintenance">Bitte prüfen, ob sich der Nextcloud-Server derzeit im Wartungsmodus befindet.</string>
     <string name="error_dialog_check_server">Die Antwort Ihres Servers war falsch. Bitte überprüfen Sie, ob Sie über die Weboberfläche auf Ihre Notizen zugreifen können.</string>
     <string name="error_dialog_check_server_logs">Es liegt ein Problem mit Ihrer Nextcloud-Konfiguration vor. Bitte schauen Sie in die Serverprotokolldateien.</string>
@@ -402,8 +402,8 @@
     <string name="thirtyMinutes">30 Minuten</string>
     <string name="thisWeek">Diese Woche</string>
     <string name="today">Heute</string>
-    <string name="unlock_notes">Notiz entsperren</string>
-    <string name="username">Kontenname</string>
+    <string name="unlock_notes">Notizen entsperren</string>
+    <string name="username">Benutzername</string>
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">Version konnte nicht wiederhergestellt werden</string>
