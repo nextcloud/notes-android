@@ -359,9 +359,9 @@
     <string name="share_password_dialog_fragment_skip">Jäta vahele</string>
     <string name="share_password_title">Kaitstud salasõnaga</string>
     <string name="share_permission_can_edit">Võib muuta</string>
-    <string name="share_permission_file_drop">Failiedastus</string>
+    <string name="share_permission_file_drop">Failiedastus ja üleslaadimine</string>
     <string name="share_permission_file_request">Failipäring</string>
-    <string name="share_permission_secure_file_drop">Turvaline failiedastus</string>
+    <string name="share_permission_secure_file_drop">Turvaline failiedastus ja üleslaadimine</string>
     <string name="share_permission_unknown">Teadmata</string>
     <string name="share_permission_view_only">Ainult vaatamine</string>
     <string name="share_permissions">Jaga õigusi</string>
