@@ -135,6 +135,8 @@ dependencies {
     implementation(libs.nextcloud.android.common.ui)
     implementation(libs.nextcloud.android.common.core)
 
+    implementation(libs.conscrypt.android)
+
     implementation(libs.nextcloud.single.sign.on)
 
     implementation(libs.niedermann.android.commons.shared.preferences)

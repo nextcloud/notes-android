@@ -16,6 +16,7 @@ niedermannNextcloudCommons = "2.6.0"
 desugarJdkLibs = "2.1.5"
 commonsHttpclient = "3.1"
 jackrabbitWebdav = "2.13.5"
+conscrypt = "2.10.0"
 glide = "5.0.10"
 androidsvg = "1.4"
 appcompat = "1.8.0"
@@ -60,6 +61,7 @@ niedermann-nextcloud-commons-markdown = { module = "com.github.stefan-niedermann
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 commons-httpclient = { module = "commons-httpclient:commons-httpclient", version.ref = "commonsHttpclient" }
 jackrabbit-webdav = { module = "org.apache.jackrabbit:jackrabbit-webdav", version.ref = "jackrabbitWebdav" }
+conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
 glide-core = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 glide-ksp = { module = "com.github.bumptech.glide:ksp", version.ref = "glide" }
 androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
