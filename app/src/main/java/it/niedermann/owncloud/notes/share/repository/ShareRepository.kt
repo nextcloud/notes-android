@@ -8,7 +8,6 @@ package it.niedermann.owncloud.notes.share.repository
 
 import android.content.Context
 import com.google.gson.Gson
-import com.google.gson.internal.LinkedTreeMap
 import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.utils.Log_OC
 import com.owncloud.android.lib.resources.shares.OCShare
@@ -80,10 +79,10 @@ class ShareRepository(private val applicationContext: Context, private val accou
 
         try {
             if (call != null) {
-                val respOCS = call["ocs"] as? LinkedTreeMap<*, *>
+                val respOCS = call["ocs"] as? Map<*, *>
                 val respData = respOCS?.getList("data")
                 respData?.forEach { data ->
-                    val map = data as? LinkedTreeMap<*, *>
+                    val map = data as? Map<*, *>
                     val id = map?.get("id") as? String
                     val note = map?.get("note") as? String
                     val path = map?.get("path") as? String
@@ -145,7 +144,7 @@ class ShareRepository(private val applicationContext: Context, private val accou
         }
     }
 
-    private fun LinkedTreeMap<*, *>.getList(key: String): ArrayList<*>? = this[key] as? ArrayList<*>
+    private fun Map<*, *>.getList(key: String): List<*>? = this[key] as? List<*>
 
     /**
      * Searches for potential share recipients (sharees).
@@ -165,9 +164,9 @@ class ShareRepository(private val applicationContext: Context, private val accou
             perPage = perPage.toString()
         )
         return if (call != null) {
-            val respOCS = call["ocs"] as? LinkedTreeMap<*, *>
-            val respData = respOCS?.get("data") as? LinkedTreeMap<*, *>
-            val respExact = respData?.get("exact") as? LinkedTreeMap<*, *>
+            val respOCS = call["ocs"] as? Map<*, *>
+            val respData = respOCS?.get("data") as? Map<*, *>
+            val respExact = respData?.get("exact") as? Map<*, *>
 
             val respExactUsers = respExact?.getList("users")
             val respExactGroups = respExact?.getList("groups")

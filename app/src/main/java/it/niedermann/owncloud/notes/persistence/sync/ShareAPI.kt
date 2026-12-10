@@ -6,7 +6,6 @@
  */
 package it.niedermann.owncloud.notes.persistence.sync
 
-import com.google.gson.internal.LinkedTreeMap
 import it.niedermann.owncloud.notes.share.model.CreateShareRequest
 import it.niedermann.owncloud.notes.share.model.CreateShareResponse
 import it.niedermann.owncloud.notes.share.model.SharePasswordRequest
@@ -31,14 +30,14 @@ interface ShareAPI {
         @Query("page") page: String,
         @Query("perPage") perPage: String,
         @Query("lookup") lookup: String = "false",
-    ): LinkedTreeMap<String, Any?>?
+    ): Map<String, Any?>?
 
     @GET("shares/?format=json")
     fun fetchSharesForSpecificNote(
         @Query("path") path: String,
         @Query("reshares") reshares: Boolean = true,
         @Query("subfiles") subfiles: Boolean = true
-    ): LinkedTreeMap<String, Any?>?
+    ): Map<String, Any?>?
 
     @DELETE("shares/{shareId}?format=json")
     fun removeShare(@Path("shareId") shareId: Long): Call<Any>
