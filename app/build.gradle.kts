@@ -27,8 +27,8 @@ android {
         minSdk = 28
         compileSdk = 37
         targetSdk = 36
-        versionCode = 350200007
-        versionName = "35.20.0 Alpha 07"
+        versionCode = 350010051
+        versionName = "35.1.0 RC1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
@@ -134,7 +134,7 @@ dependencies {
     }
     implementation("org.apache.jackrabbit:jackrabbit-webdav:2.13.5")
 
-    implementation("com.github.nextcloud:android-library:2.27.0") {
+    implementation("com.github.nextcloud:android-library:rc-2.27.1") {
         exclude(group = "org.ogce", module = "xpp3")
     }
 
