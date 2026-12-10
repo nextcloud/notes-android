@@ -247,10 +247,6 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
                             val cursor =
                                 provider.searchForUsersOrGroups(newText, isFederationShareAllowed)
 
-                            if (cursor == null || cursor.count == 0) {
-                                return@schedule
-                            }
-
                             activity?.runOnUiThread {
                                 if (binding!!.searchView.isVisible) {
                                     suggestionAdapter.swapCursor(cursor)
