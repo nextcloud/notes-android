@@ -25,7 +25,6 @@
     <string name="about_version">Sul on hetkel kasutusel: %1$s</string>
     <string name="about_version_title">Versioon</string>
     <string name="account_access_renewed">Ligipääs sinu  kasutajakontole on taastatud.</string>
-    <string name="account_already_imported">Kasutajakonto on juba imporditud</string>
     <string name="account_imported">Kasutajakonto on imporditud.</string>
     <string name="account_not_found">Kontot ei leidu!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Oleku tuvastamine ei õnnestunud, palun proovi uuesti.</string>
@@ -37,7 +36,6 @@
     <string name="action_favorite">Lisa lemmikuks</string>
     <string name="action_formatting_help">Vorming</string>
     <string name="action_note_deleted">Kustutatud %1$s</string>
-    <string name="action_note_restored">Taastatud %1$s</string>
     <string name="action_search">Otsi</string>
     <string name="action_see_details">Üksikasjad</string>
     <string name="action_send_share">Saada või jaga</string>
@@ -100,7 +98,6 @@
     <string name="category_todo">Tegemine</string>
     <string name="category_todos">Tegemised</string>
     <string name="category_work">Töö</string>
-    <string name="change_category_title">Vali kategooria</string>
     <string name="change_note_title">Muuda märkme pealkirja</string>
     <string name="choose_account">Vali kasutajakonto</string>
     <string name="clear">Tühjenda</string>

@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Спільнота Nextcloud на %1$s</string>
     <string name="about_version">Ви використовуєте %1$s</string>
     <string name="about_version_title">Версія</string>
-    <string name="account_already_imported">Обліковий запис вже імпортовано</string>
     <string name="account_imported">Обліковий запис імпортовано.</string>
     <string name="account_not_found">Обліковий запис не знайдено!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Не вдалося отримати статус, спробуйте ще раз.</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">Додати зірочку</string>
     <string name="action_formatting_help">Форматування</string>
     <string name="action_note_deleted">Вилучено %1$s</string>
-    <string name="action_note_restored">Відновлено %1$s</string>
     <string name="action_search">Пошук</string>
     <string name="action_see_details">Докладно</string>
     <string name="action_send_share">Надіслати або поділитися</string>
@@ -95,7 +93,6 @@
     <string name="category_todo">Завдання</string>
     <string name="category_todos">Завдання</string>
     <string name="category_work">Робочий</string>
-    <string name="change_category_title">Оберіть категорію</string>
     <string name="change_note_title">Змінити заголовок нотатки</string>
     <string name="choose_account">Оберіть обліковий запис</string>
     <string name="clear">Очистити</string>

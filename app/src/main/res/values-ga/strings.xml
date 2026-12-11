@@ -25,7 +25,6 @@
     <string name="about_version">Tá tú ag úsáid faoi láthair %1$s</string>
     <string name="about_version_title">Leagan</string>
     <string name="account_access_renewed">Athnuadh rochtain ar do chuntas.</string>
-    <string name="account_already_imported">Iompórtáladh an cuntas cheana</string>
     <string name="account_imported">Cuntas allmhairithe.</string>
     <string name="account_not_found">Cuntas gan aimsiú!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Theip ar an stádas a fháil, déan iarracht arís.</string>
@@ -37,7 +36,6 @@
     <string name="action_favorite">Cuir le ceanáin</string>
     <string name="action_formatting_help">Formáidiú</string>
     <string name="action_note_deleted">Scriosadh %1$s</string>
-    <string name="action_note_restored">Aischuireadh %1$s</string>
     <string name="action_search">Cuardach</string>
     <string name="action_see_details">Sonraí</string>
     <string name="action_send_share">Seol/roinn</string>
@@ -100,7 +98,6 @@
     <string name="category_todo">A dhéanamh</string>
     <string name="category_todos">Rudaí le déanamh</string>
     <string name="category_work">Obair</string>
-    <string name="change_category_title">Roghnaigh catagóir</string>
     <string name="change_note_title">Athraigh teideal an nóta</string>
     <string name="choose_account">Roghnaigh cuntas</string>
     <string name="clear">Glan</string>

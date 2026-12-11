@@ -63,7 +63,6 @@
     <string name="category_readonly">Sólo lectura</string>
     <string name="category_tasks">Tareas</string>
     <string name="category_work">Trabajo</string>
-    <string name="change_category_title">Elige una categoría</string>
     <string name="choose_account">Elige la cuenta</string>
     <string name="clear">Limpiar</string>
     <string name="clear_status_after">Limpiar el estado después de</string>

@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Некстклауд заједница на %1$s</string>
     <string name="about_version">Тренутно користите %1$s</string>
     <string name="about_version_title">Верзија</string>
-    <string name="account_already_imported">Налог је већ увезен</string>
     <string name="account_imported">Налог је увезен.</string>
     <string name="account_not_found">Налог није нађен!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Није успело добављање статуса, покушајте поново.</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">Додаје у омиљене</string>
     <string name="action_formatting_help">Форматирање</string>
     <string name="action_note_deleted">Обрисано %1$s</string>
-    <string name="action_note_restored">Повраћено %1$s</string>
     <string name="action_search">Тражи</string>
     <string name="action_see_details">Детаљи</string>
     <string name="action_send_share">Слање/дељење</string>
@@ -94,7 +92,6 @@
     <string name="category_todo">Обавеза</string>
     <string name="category_todos">Обавезе</string>
     <string name="category_work">Посао</string>
-    <string name="change_category_title">Одаберите категорију</string>
     <string name="change_note_title">Промени назив белешке</string>
     <string name="choose_account">Одаберите налог</string>
     <string name="clear">Очисти</string>

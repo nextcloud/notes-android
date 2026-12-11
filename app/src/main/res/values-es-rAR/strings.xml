@@ -15,7 +15,6 @@
     <string name="about_translate_title">Traducir</string>
     <string name="about_translators_title">Traductores</string>
     <string name="about_version_title">Versión</string>
-    <string name="account_already_imported">La cuenta ya ha sido importada</string>
     <string name="account_not_found">Cuenta no encontrada!</string>
     <string name="action_back">Atrás</string>
     <string name="action_create">Nueva nota</string>
@@ -53,7 +52,6 @@
     <string name="category_readonly">Solo lectura</string>
     <string name="category_tasks">Tareas</string>
     <string name="category_work">Trabajo</string>
-    <string name="change_category_title">Elegir categoría</string>
     <string name="choose_account">Elija la cuenta</string>
     <string name="clear">Borrar</string>
     <string name="clipboard_label">Texto copiado desde %1$s</string>

@@ -23,7 +23,6 @@
     <string name="about_translators_transifex">%1$s에 위치한 Nextcloud 커뮤니티</string>
     <string name="about_version"> 현재 %1$s사용 중</string>
     <string name="about_version_title">버전</string>
-    <string name="account_already_imported">계정을 이미 가져왔습니다.</string>
     <string name="account_imported">계정을 불러왔습니다.</string>
     <string name="account_not_found">계정을 찾을 수 없습니다!</string>
     <string name="action_back">뒤로</string>
@@ -31,7 +30,6 @@
     <string name="action_edit_save">저장</string>
     <string name="action_formatting_help">서식</string>
     <string name="action_note_deleted">%1$s 삭제됨</string>
-    <string name="action_note_restored">%1$s 복원됨</string>
     <string name="action_search">검색</string>
     <string name="action_see_details">세부사항</string>
     <string name="action_send_share">보내기/공유</string>
@@ -89,7 +87,6 @@
     <string name="category_todo">할 일</string>
     <string name="category_todos">할 일들</string>
     <string name="category_work">직장</string>
-    <string name="change_category_title">카테고리 선택</string>
     <string name="change_note_title">메모 제목 변경</string>
     <string name="choose_account">계정 선택</string>
     <string name="clear">비우기</string>

@@ -25,7 +25,6 @@
     <string name="about_version">В данный момент вы используете %1$s</string>
     <string name="about_version_title">Версия</string>
     <string name="account_access_renewed">Доступ к учётной записи возобновлён.</string>
-    <string name="account_already_imported">Учётная запись уже импортирована</string>
     <string name="account_imported">Учётная запись импортирована.</string>
     <string name="account_not_found">Учётная запись не найдена!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Не удалось получить статус. Повторите попытку.</string>
@@ -37,7 +36,6 @@
     <string name="action_favorite">Добавить в избранное</string>
     <string name="action_formatting_help">Форматирование</string>
     <string name="action_note_deleted">Заметка %1$s удалена</string>
-    <string name="action_note_restored">Заметка %1$s восстановлена</string>
     <string name="action_search">Поиск</string>
     <string name="action_see_details">Дополнительно</string>
     <string name="action_send_share">Отправить/открыть доступ</string>
@@ -100,7 +98,6 @@
     <string name="category_todo">Задача</string>
     <string name="category_todos">Задачи</string>
     <string name="category_work">Рабочий</string>
-    <string name="change_category_title">Выберите категорию</string>
     <string name="change_note_title">Изменить заголовок заметки</string>
     <string name="choose_account">Выбрать учётную запись</string>
     <string name="clear">Очистить</string>

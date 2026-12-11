@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Comunidad de Nextcloud en %1$s</string>
     <string name="about_version">Actualmente estás usando %1$s</string>
     <string name="about_version_title">Versión</string>
-    <string name="account_already_imported">La cuenta ya ha sido importada</string>
     <string name="account_imported">Cuenta importada.</string>
     <string name="account_not_found">¡No se encontró la cuenta!</string>
     <string name="action_back">Atrás</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">Agregar a favoritos</string>
     <string name="action_formatting_help">Formato</string>
     <string name="action_note_deleted">%1$s eliminado</string>
-    <string name="action_note_restored">%1$s restaurado</string>
     <string name="action_search">Buscar</string>
     <string name="action_see_details">Detalles</string>
     <string name="action_settings">Configuraciones</string>
@@ -91,7 +89,6 @@
     <string name="category_todo">Pendiente</string>
     <string name="category_todos">Pendientes</string>
     <string name="category_work">Trabajo</string>
-    <string name="change_category_title">Elige una categoría</string>
     <string name="change_note_title">Cambiar el título de la nota</string>
     <string name="choose_account">Elige la cuenta</string>
     <string name="clear">Limpiar</string>

@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Η κοινότητα του Nextcloud στο %1$s</string>
     <string name="about_version">Αυτή τη στιγμή χρησιμοποιείτε %1$s</string>
     <string name="about_version_title">Έκδοση</string>
-    <string name="account_already_imported">Ο λογαριασμός έχει εισαχθεί ήδη</string>
     <string name="account_imported">Έγινε εισαγωγή του Λογαριασμού</string>
     <string name="account_not_found">Δεν βρέθηκε λογαριασμός!</string>
     <string name="action_back">Πίσω</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="action_formatting_help">Διαμόρφωση σε εξέλιξη</string>
     <string name="action_note_deleted">Διεγραμμένα %1$s</string>
-    <string name="action_note_restored">Επαναφέρθηκαν %1$s</string>
     <string name="action_search">Ψάχνει</string>
     <string name="action_see_details">Λεπτομέρειες</string>
     <string name="action_settings">Ρυθμίσεις</string>
@@ -88,7 +86,6 @@
     <string name="category_restaurants">Εστιατόρια</string>
     <string name="category_tasks">Εργασίες</string>
     <string name="category_work">Εργασία</string>
-    <string name="change_category_title">Επιλογή κατηγορίας</string>
     <string name="change_note_title">Αλλαγή τίτλου σημείωσης</string>
     <string name="choose_account">Επιλογή λογαριασμού</string>
     <string name="clear">Εκκαθάριση</string>
@@ -116,6 +113,7 @@
     <string name="ecosystem_apps_display_talk">Talk</string>
     <string name="ecosystem_apps_more">Περισσότερες εφαρμογές Nextcloud</string>
     <string name="ecosystem_apps_talk">Nextcloud Talk</string>
+    <string name="error_action_grant_access">Παροχή πρόσβασης</string>
     <string name="error_action_open_battery_settings">Ρυθμίσεις μπαταρίας</string>
     <string name="error_action_open_deck_info">Πληροφορίες εφαρμογής</string>
     <string name="error_action_open_network">Ρυθμίσεις δικτύου</string>

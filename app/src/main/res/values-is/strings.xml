@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Nextcloud-samfélagið á %1$s</string>
     <string name="about_version">Þú ert núna að nota %1$s</string>
     <string name="about_version_title">Útgáfa</string>
-    <string name="account_already_imported">Aðgangur hefur þegar verið fluttur inn</string>
     <string name="account_imported">Aðgangur fluttur inn.</string>
     <string name="account_not_found">Notandaaðgangur fannst ekki!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Mistókst að sækja stöðu, endilega reyndu aftur.</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">Bæta í eftirlæti</string>
     <string name="action_formatting_help">Sniðmótun</string>
     <string name="action_note_deleted">Eyddi %1$s</string>
-    <string name="action_note_restored">Endurheimti %1$s</string>
     <string name="action_search">Leita</string>
     <string name="action_see_details">Nánar</string>
     <string name="action_send_share">Senda/Deila</string>
@@ -95,7 +93,6 @@
     <string name="category_todo">Verkefnalisti</string>
     <string name="category_todos">Verkefnalistar</string>
     <string name="category_work">Vinna</string>
-    <string name="change_category_title">Veldu flokk</string>
     <string name="change_note_title">Breyta titli minnispunkts</string>
     <string name="choose_account">Veldu aðgang</string>
     <string name="clear">Hreinsa</string>

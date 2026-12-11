@@ -23,7 +23,6 @@
     <string name="about_translators_transifex">Nextcloud-yhteisö paikassa %1$s</string>
     <string name="about_version">Käytössäsi on %1$s</string>
     <string name="about_version_title">Versio</string>
-    <string name="account_already_imported">Tili on jo tuotu</string>
     <string name="account_imported">Tili tuotu.</string>
     <string name="account_not_found">Tiliä ei löydy!</string>
     <string name="action_back">Takaisin</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">Lisää suosikkeihin</string>
     <string name="action_formatting_help">Muotoilu</string>
     <string name="action_note_deleted">Poistettiin %1$s</string>
-    <string name="action_note_restored">Palautettiin %1$s</string>
     <string name="action_search">Etsi</string>
     <string name="action_see_details">Tiedot</string>
     <string name="action_send_share">Lähetä/jaa</string>
@@ -92,7 +90,6 @@
     <string name="category_todo">ToD</string>
     <string name="category_todos">ToDo:t</string>
     <string name="category_work">Työ</string>
-    <string name="change_category_title">Valitse luokka</string>
     <string name="change_note_title">Muuta muistinpanon otsikkoa</string>
     <string name="choose_account">Valitse tili</string>
     <string name="clear">Tyhjennä</string>

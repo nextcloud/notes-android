@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">%1$s دىكى Nextcloud مەھەللىسى</string>
     <string name="about_version">ھازىر %1$s ئىشلىتىۋاتىسىز</string>
     <string name="about_version_title">نەشرى</string>
-    <string name="account_already_imported">ھېسابات ئاللىبۇرۇن ئىمپورت قىلىنغان</string>
     <string name="account_imported">ھېسابات ئىمپورت قىلىندى.</string>
     <string name="account_not_found">ھېسابات تېپىلمىدى!</string>
     <string name="account_switch_dialog_status_fetching_error_message">ھالەتنى چۈشۈرۈش مەغلۇپ بولدى، قايتا سىناپ بېقىڭ</string>
@@ -35,7 +34,6 @@
     <string name="action_favorite">ياقتۇردىغانغا قوش</string>
     <string name="action_formatting_help">فورماتلاش</string>
     <string name="action_note_deleted">%1$s ئۆچۈرۈلدى</string>
-    <string name="action_note_restored">%1$s ئەسلىگە كەلتۈرۈلدى</string>
     <string name="action_search">ئىزدەش</string>
     <string name="action_see_details">تەپسىلاتى</string>
     <string name="action_send_share">ئەۋەت / ئورتاق</string>
@@ -95,7 +93,6 @@
     <string name="category_todo">ئىش</string>
     <string name="category_todos">ئىش</string>
     <string name="category_work">خىزمەت</string>
-    <string name="change_category_title">بىر تۈرنى تاللاڭ</string>
     <string name="change_note_title">خاتىرە نامىنى ئۆزگەرتىڭ</string>
     <string name="choose_account">ھېسابات تاللاڭ</string>
     <string name="clear">تازلا</string>

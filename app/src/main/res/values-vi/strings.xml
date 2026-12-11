@@ -23,7 +23,6 @@
     <string name="about_translators_transifex">Cộng đồng Nextcloud trên %1$s</string>
     <string name="about_version">Hiện tại bạn đang sử dụng %1$s</string>
     <string name="about_version_title">Phiên bản</string>
-    <string name="account_already_imported">Tài khoản đã được nhập sẵn</string>
     <string name="account_imported">Đã nhập tài khoản.</string>
     <string name="account_not_found">Không tìm thấy tài khoản!</string>
     <string name="action_back">Quay lại</string>
@@ -31,7 +30,6 @@
     <string name="action_edit_save">Lưu</string>
     <string name="action_formatting_help">Định dạng</string>
     <string name="action_note_deleted">Đã xóa %1$s</string>
-    <string name="action_note_restored">Đã khôi phục %1$s</string>
     <string name="action_search">Tìm</string>
     <string name="action_see_details">Chi tiết</string>
     <string name="action_settings">Cài đặt</string>
@@ -75,7 +73,6 @@
     <string name="category_recipes">Công thức nấu ăn</string>
     <string name="category_tasks">Nhiệm vụ</string>
     <string name="category_work">Công việc</string>
-    <string name="change_category_title">Chọn một hạng mục</string>
     <string name="change_note_title">Đổi tiêu đề ghi chú</string>
     <string name="choose_account">Chọn tài khoản</string>
     <string name="clear">Xóa</string>

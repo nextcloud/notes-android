@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Comunidade Nextcloud en %1$s</string>
     <string name="about_version">Agora está a empregar %1$s</string>
     <string name="about_version_title">Versión</string>
-    <string name="account_already_imported">A conta xa foi importada</string>
     <string name="account_imported">Conta importada.</string>
     <string name="account_not_found">Non se atopou a conta!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Produciuse un fallo ao obter o estado, ténteo de novo</string>
@@ -35,7 +34,6 @@
     <string name="action_favorite">Engadir a favoritos</string>
     <string name="action_formatting_help">Formatado</string>
     <string name="action_note_deleted">Eliminouse %1$s</string>
-    <string name="action_note_restored">Restaurouse %1$s</string>
     <string name="action_search">Buscar</string>
     <string name="action_see_details">Detalles</string>
     <string name="action_send_share">Enviar/compartir</string>
@@ -96,7 +94,6 @@
     <string name="category_todo">Tarefa pendente</string>
     <string name="category_todos">Tarefas pendentes</string>
     <string name="category_work">Traballo</string>
-    <string name="change_category_title">Escoller unha categoría</string>
     <string name="change_note_title">Cambiar o título da nota</string>
     <string name="choose_account">Escoller unha conta</string>
     <string name="clear">Limpar</string>

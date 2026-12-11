@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Jamii ya Nextcloud juu ya %1$s</string>
     <string name="about_version">Sasa unatumia %1$s</string>
     <string name="about_version_title">Toleo</string>
-    <string name="account_already_imported">Akaunti tayari imeingizwa</string>
     <string name="account_imported">Akaunti imeingizwa.</string>
     <string name="account_not_found">Akaunti haipo</string>
     <string name="account_switch_dialog_status_fetching_error_message">Imeshindwa kuleta hali, tafadhali jaribu tena.</string>
@@ -35,7 +34,6 @@
     <string name="action_favorite">Ongeza kwenye vipendwa</string>
     <string name="action_formatting_help">Inaumbiza</string>
     <string name="action_note_deleted">Imefutwa %1$s</string>
-    <string name="action_note_restored">Imehifadhiwa %1$s</string>
     <string name="action_search">Tafuta</string>
     <string name="action_see_details">Maelezo ya kina</string>
     <string name="action_send_share">Tuma/ shiriki</string>
@@ -95,7 +93,6 @@
     <string name="category_todo">Ya kufanya</string>
     <string name="category_todos">Vya kufanya</string>
     <string name="category_work">Kazi</string>
-    <string name="change_category_title">Chagua kipengele</string>
     <string name="change_note_title">Badilisha kichwa cha dokezo</string>
     <string name="choose_account">Chagua akaunti</string>
     <string name="clear">Futa</string>

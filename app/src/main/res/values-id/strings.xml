@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Komunitas Nextcloud di %1$s</string>
     <string name="about_version">Anda sedang menggunakan %1$s</string>
     <string name="about_version_title">Versi</string>
-    <string name="account_already_imported">Akun telah diimpor</string>
     <string name="account_imported">Akun diimpor.</string>
     <string name="account_not_found">Akun tidak ditemukan!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Gagal mengambil status, silakan coba lagi.</string>
@@ -35,7 +34,6 @@
     <string name="action_favorite">Tambahkan ke favorit</string>
     <string name="action_formatting_help">Pemformatan</string>
     <string name="action_note_deleted">Dihapus %1$s</string>
-    <string name="action_note_restored">Dipulihkan %1$s</string>
     <string name="action_search">Cari</string>
     <string name="action_see_details">Detail</string>
     <string name="action_send_share">Kirim/bagikan</string>
@@ -98,7 +96,6 @@
     <string name="category_todo">Tugas</string>
     <string name="category_todos">Daftar Tugas</string>
     <string name="category_work">Kantor</string>
-    <string name="change_category_title">Pilih kategori</string>
     <string name="change_note_title">Ubah judul catatan</string>
     <string name="choose_account">Pilih akun</string>
     <string name="clear">Bersihkan</string>
