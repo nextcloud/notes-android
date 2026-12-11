@@ -26,6 +26,7 @@ import com.nextcloud.android.sso.model.FilesAppType;
 
 import it.niedermann.owncloud.notes.branding.BrandingUtil;
 import it.niedermann.owncloud.notes.preferences.DarkModeSetting;
+import it.niedermann.owncloud.notes.shared.util.ConscryptInstaller;
 
 public class NotesApplication extends Application {
     private static final String TAG = NotesApplication.class.getSimpleName();
@@ -41,6 +42,7 @@ public class NotesApplication extends Application {
 
     @Override
     public void onCreate() {
+        ConscryptInstaller.insertConscrypt();
         PREF_KEY_THEME = getString(R.string.pref_key_theme);
         setAppTheme(getAppTheme(getApplicationContext()));
         final var prefs = getDefaultSharedPreferences(getApplicationContext());
