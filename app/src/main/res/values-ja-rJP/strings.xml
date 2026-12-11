@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">%1$sのNextcloud コミュニティー</string>
     <string name="about_version">現在%1$sを使用しています</string>
     <string name="about_version_title">バージョン</string>
-    <string name="account_already_imported">アカウントはすでにインポートされています</string>
     <string name="account_imported">アカウントを導入しました。</string>
     <string name="account_not_found">アカウントが見つかりません！</string>
     <string name="action_back">戻る</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">お気に入りに追加</string>
     <string name="action_formatting_help">フォーマット</string>
     <string name="action_note_deleted">%1$sを削除しました</string>
-    <string name="action_note_restored">%1$s を復元しました</string>
     <string name="action_search">検索</string>
     <string name="action_see_details">詳細</string>
     <string name="action_send_share">送信/共有</string>
@@ -93,7 +91,6 @@
     <string name="category_todo">ToDo</string>
     <string name="category_todos">ToDo</string>
     <string name="category_work">業種</string>
-    <string name="change_category_title">カテゴリを選択</string>
     <string name="change_note_title">ノートタイトルを変更</string>
     <string name="choose_account">アカウントを選択</string>
     <string name="clear">クリア</string>

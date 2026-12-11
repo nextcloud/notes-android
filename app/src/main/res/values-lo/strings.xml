@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Nextcloud community on %1$s</string>
     <string name="about_version">You are currently using %1$s</string>
     <string name="about_version_title">Version</string>
-    <string name="account_already_imported">Account has already been imported</string>
     <string name="account_imported">Account imported.</string>
     <string name="account_not_found">ບໍ່ພົບບັນຊີ!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Failed to fetch status, please try again.</string>
@@ -34,7 +33,6 @@
     <string name="action_favorite">ເພີ່ມໃສ່ລາຍການທີ່ມັກ</string>
     <string name="action_formatting_help">Formatting</string>
     <string name="action_note_deleted">Deleted %1$s</string>
-    <string name="action_note_restored">Restored %1$s</string>
     <string name="action_search">ຄົ້ນຫາ</string>
     <string name="action_see_details">ລາຍລະອຽດ</string>
     <string name="action_send_share">Send/share</string>
@@ -94,7 +92,6 @@
     <string name="category_todo">ToDo</string>
     <string name="category_todos">ToDos</string>
     <string name="category_work">Work</string>
-    <string name="change_category_title">Choose a category</string>
     <string name="change_note_title">Change note title</string>
     <string name="choose_account">ເລືອກບັນຊີ</string>
     <string name="clear">ລຶບລ້າງ</string>

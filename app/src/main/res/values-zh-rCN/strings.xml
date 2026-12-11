@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">%1$s 上的 Nextcloud 社区</string>
     <string name="about_version">您正使用 %1$s</string>
     <string name="about_version_title">版本</string>
-    <string name="account_already_imported">账号已被导入</string>
     <string name="account_imported">账号已导入</string>
     <string name="account_not_found">找不到账号！</string>
     <string name="action_back">返回</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">添加到收藏</string>
     <string name="action_formatting_help">格式</string>
     <string name="action_note_deleted">已删除 %1$s</string>
-    <string name="action_note_restored">已恢复 %1$s</string>
     <string name="action_search">搜索</string>
     <string name="action_see_details">详情</string>
     <string name="action_send_share">发送/分享</string>
@@ -93,7 +91,6 @@
     <string name="category_todo">待办事项</string>
     <string name="category_todos">待办事项</string>
     <string name="category_work">工作</string>
-    <string name="change_category_title">选择一个分类</string>
     <string name="change_note_title">更改笔记标题</string>
     <string name="choose_account">选择账号</string>
     <string name="clear">清除</string>

@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Nextcloud komunita na portálu %1$s</string>
     <string name="about_version">Nyní používáte %1$s</string>
     <string name="about_version_title">Verze</string>
-    <string name="account_already_imported">Účet už byl naimportován</string>
     <string name="account_imported">Účet naimportován.</string>
     <string name="account_not_found">Účet nenalezen!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Nepodařilo se načíst stav – zkuste to znovu.</string>
@@ -35,7 +34,6 @@
     <string name="action_favorite">Přidat do oblíbených</string>
     <string name="action_formatting_help">Formátování</string>
     <string name="action_note_deleted">Smazáno %1$s</string>
-    <string name="action_note_restored">Obnoveno %1$s</string>
     <string name="action_search">Hledat</string>
     <string name="action_see_details">Podrobnosti</string>
     <string name="action_send_share">Poslat/nasdílet</string>
@@ -96,7 +94,6 @@
     <string name="category_todo">Úkol</string>
     <string name="category_todos">Úkoly</string>
     <string name="category_work">Práce</string>
-    <string name="change_category_title">Zvolte kategorii</string>
     <string name="change_note_title">Změnit nadpis poznámky</string>
     <string name="choose_account">Zvolte účet</string>
     <string name="clear">Vyčistit</string>

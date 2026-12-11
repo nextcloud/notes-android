@@ -25,7 +25,6 @@
     <string name="about_version">Vous utilisez actuellement %1$s</string>
     <string name="about_version_title">Version</string>
     <string name="account_access_renewed">L\'accès à votre compte a été renouvelé.</string>
-    <string name="account_already_imported">Ce compte a déjà été importé</string>
     <string name="account_imported">Compte importé.</string>
     <string name="account_not_found">Compte introuvable !</string>
     <string name="account_switch_dialog_status_fetching_error_message">Impossible de récupérer le statut, Veuillez réessayer.</string>
@@ -37,7 +36,6 @@
     <string name="action_favorite">Ajouter aux favoris</string>
     <string name="action_formatting_help">Formatage</string>
     <string name="action_note_deleted">%1$s supprimé</string>
-    <string name="action_note_restored">%1$s restauré</string>
     <string name="action_search">Rechercher</string>
     <string name="action_see_details">Détails</string>
     <string name="action_send_share">Envoyer / Partager</string>
@@ -100,7 +98,6 @@
     <string name="category_todo">Tâche</string>
     <string name="category_todos">Tâches</string>
     <string name="category_work">Travail</string>
-    <string name="change_category_title">Sélectionnez une catégorie</string>
     <string name="change_note_title">Modifier le titre de la note</string>
     <string name="choose_account">Sélectionnez un compte</string>
     <string name="clear">Effacer</string>

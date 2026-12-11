@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Nextcloud общност на %1$s</string>
     <string name="about_version">В момента използвате%1$s</string>
     <string name="about_version_title">Версия</string>
-    <string name="account_already_imported">Профилът вече е импортиран</string>
     <string name="account_imported">Профилът е импортиран.</string>
     <string name="account_not_found">Няма намерен профил!</string>
     <string name="action_back">Назад</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">Добави в любими</string>
     <string name="action_formatting_help">Форматиране</string>
     <string name="action_note_deleted">Изтриване %1$s</string>
-    <string name="action_note_restored">Възстановено%1$s</string>
     <string name="action_search">Търсене</string>
     <string name="action_see_details">Подробности</string>
     <string name="action_send_share">Прати/сподели</string>
@@ -91,7 +89,6 @@
     <string name="category_todo">ToDo/задача/</string>
     <string name="category_todos">ToDos/задачи/</string>
     <string name="category_work">Служебен</string>
-    <string name="change_category_title">Изберете категория</string>
     <string name="change_note_title">Промяна на заглавието на бележка</string>
     <string name="choose_account">Избор на профил</string>
     <string name="clear">Изчистване</string>

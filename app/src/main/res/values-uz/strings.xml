@@ -24,7 +24,6 @@
     <string name="about_translators_transifex"> %1$s da NextCloud hamjamiyati</string>
     <string name="about_version">Siz hozirda %1$s dan foydalanyapsiz</string>
     <string name="about_version_title">Versiya</string>
-    <string name="account_already_imported">Akkaunt allaqachon import qilingan</string>
     <string name="account_imported">Hisob import qilindi.</string>
     <string name="account_not_found">Akkaunt mavjud emas</string>
     <string name="action_back">Orqaga</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">Sevimlilarga qo\'shing</string>
     <string name="action_formatting_help">Formatlash</string>
     <string name="action_note_deleted"> %1$sni o\'chirish</string>
-    <string name="action_note_restored"> %1$sqayta tiklandi</string>
     <string name="action_search">Qidirish</string>
     <string name="action_see_details">Tafsilotlar</string>
     <string name="action_settings">Sozlamalar</string>
@@ -91,7 +89,6 @@
     <string name="category_todo">Qilish</string>
     <string name="category_todos">Topshiriqlar</string>
     <string name="category_work">Ish</string>
-    <string name="change_category_title">Kategoriyani tanlang</string>
     <string name="change_note_title">Eslatma sarlavhasini o\'zgartiring</string>
     <string name="choose_account">Akkauntni tanlang</string>
     <string name="clear">Toza</string>

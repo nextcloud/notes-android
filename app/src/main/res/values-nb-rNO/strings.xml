@@ -24,7 +24,6 @@
     <string name="about_translators_transifex">Nextcloud-fellesskapet på %1$s</string>
     <string name="about_version">Du bruker forøyeblikket %1$s</string>
     <string name="about_version_title">Versjon</string>
-    <string name="account_already_imported">Kontoen har allerede blitt importert</string>
     <string name="account_imported">Konto importert.</string>
     <string name="account_not_found">Konto ble ikke funnet!</string>
     <string name="action_back">Tilbake</string>
@@ -33,7 +32,6 @@
     <string name="action_favorite">Legg til favoritter</string>
     <string name="action_formatting_help">Formatering</string>
     <string name="action_note_deleted">Slettet %1$s</string>
-    <string name="action_note_restored">Gjennopprettet %1$s</string>
     <string name="action_search">Søk</string>
     <string name="action_see_details">Detaljer</string>
     <string name="action_send_share">Send/del</string>
@@ -93,7 +91,6 @@
     <string name="category_todo">Gjøremål</string>
     <string name="category_todos">Gjøremål</string>
     <string name="category_work">Arbeid</string>
-    <string name="change_category_title">Velg kategori</string>
     <string name="change_note_title">Endre tittel på notat</string>
     <string name="choose_account">Velg konto</string>
     <string name="clear">Tøm</string>

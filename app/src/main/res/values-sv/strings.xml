@@ -25,7 +25,6 @@
     <string name="about_version">Du använder %1$s för närvarande</string>
     <string name="about_version_title">Version</string>
     <string name="account_access_renewed">Åtkomsten till ditt konto har förnyats.</string>
-    <string name="account_already_imported">Kontot har redan importerats</string>
     <string name="account_imported">Konto importerat.</string>
     <string name="account_not_found">Kontot hittades inte!</string>
     <string name="account_switch_dialog_status_fetching_error_message">Kunde inte hämta status, försök igen.</string>
@@ -37,7 +36,6 @@
     <string name="action_favorite">Lägg till i favoriter</string>
     <string name="action_formatting_help">Formatering</string>
     <string name="action_note_deleted">Tog bort %1$s</string>
-    <string name="action_note_restored">Återställde %1$s</string>
     <string name="action_search">Sök</string>
     <string name="action_see_details">Information</string>
     <string name="action_send_share">Skicka/dela</string>
@@ -100,7 +98,6 @@
     <string name="category_todo">Uppgifter</string>
     <string name="category_todos">Uppgifter</string>
     <string name="category_work">Arbete</string>
-    <string name="change_category_title">Välj en kategori</string>
     <string name="change_note_title">Ändra anteckningstitel</string>
     <string name="choose_account">Välj konto</string>
     <string name="clear">Rensa</string>
