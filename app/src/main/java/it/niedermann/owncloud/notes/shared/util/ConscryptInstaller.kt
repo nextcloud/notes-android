@@ -19,6 +19,11 @@ object ConscryptInstaller {
 
     @JvmStatic
     fun insertConscrypt() {
+        if (!Conscrypt.isAvailable()) {
+            Log_OC.e(TAG, "Conscrypt is not available: using Android's cypher protocols")
+            return
+        }
+
         Security.insertProviderAt(Conscrypt.newProvider(), HIGHEST_SECURITY_PROVIDER_POSITION)
 
         try {
