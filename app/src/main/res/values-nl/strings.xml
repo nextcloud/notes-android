@@ -8,7 +8,7 @@
     <string name="about_developers_original_author">oorspronkelijke ontwikkelaar</string>
     <string name="about_developers_title">Ontwikkelaars</string>
     <string name="about_icons_disclaimer_app_icon">Zie %1$s voor het originele pictogram.</string>
-    <string name="about_icons_disclaimer_mdi">Material Design pictogrammen</string>
+    <string name="about_icons_disclaimer_mdi">Material Design-pictogrammen</string>
     <string name="about_icons_disclaimer_mdi_icons">Alle andere pictogrammen in deze app zijn %1$s gemaakt door Google Inc. en vallen onder de Apache 2.0-licentie.</string>
     <string name="about_icons_disclaimer_title">Pictogrammen</string>
     <string name="about_issues">Je kunt problemen rapporteren, verbeteringen voorstellen en functionele aanpassingen aanvragen via de issue-tracker op GitHub: %1$s</string>
@@ -35,7 +35,7 @@
     <string name="action_edit_save">Opslaan</string>
     <string name="action_favorite">Toevoegen aan favorieten</string>
     <string name="action_formatting_help">Opmaak</string>
-    <string name="action_note_deleted">Verwijderd %1$s</string>
+    <string name="action_note_deleted">%1$s verwijderd</string>
     <string name="action_search">Zoeken</string>
     <string name="action_see_details">Details</string>
     <string name="action_send_share">Versturen/delen</string>
@@ -68,7 +68,7 @@
     <string name="appearance_and_behavior">Uiterlijk en gedrag</string>
     <string name="append_to_note">Achteraan aan notitie toevoegen</string>
     <string name="away">Afwezig</string>
-    <string name="backup">We hebben een onherstelbare staat van de app gedetecteerd. Maak een back-up van je niet-gesynchroniseerde wijzigingen en wis de opslag van de Notes-app.</string>
+    <string name="backup">We hebben een onherstelbare staat van de app gedetecteerd. Maak een back-up van je niet-gesynchroniseerde wijzigingen en wis de opslag van de Notities-app.</string>
     <string name="busy">Bezet</string>
     <string name="category_bake">Bakken</string>
     <string name="category_checklists">Controlelijsten</string>
@@ -117,7 +117,7 @@
     <string name="darkmode_system_default">Systeemstandaard</string>
     <string name="delete_share">Deling verwijderen</string>
     <string name="direct_editing_error">Fout bij laden uitgebreid bewerken</string>
-    <string name="dismiss">Wissen</string>
+    <string name="dismiss">Sluiten</string>
     <string name="dnd">Niet storen</string>
     <string name="dontClear">Niet wissen</string>
     <string name="ecosystem_apps_display_files">Bestanden</string>
@@ -136,7 +136,7 @@
     <string name="error_dialog_check_server_logs">Er is een probleem met je Nextcloud-installatie. Bekijk de logbestanden van de server.</string>
     <string name="error_dialog_insufficient_storage">Je Nextcloud-instantie heeft geen vrije ruimte meer. Verwijder enkele bestanden om je lokale wijzigingen te synchroniseren.</string>
     <string name="error_dialog_min_version">De app Notities voor Android vereist minimaal versie 3.18 van de Nextcloud-app voor Android.</string>
-    <string name="error_dialog_redirect">Je server heeft gereageerd met een HTTP 302-statuscode, wat inhoudt dat je de Notes-app niet op je server hebt geïnstalleerd of dat er iets verkeerd is geconfigureerd. Dit kan worden veroorzaakt door maatwerk aanpassingen in een .htaccess-bestand of door Nextcloud-apps zoals de OID Client.</string>
+    <string name="error_dialog_redirect">Je server heeft gereageerd met een HTTP 302-statuscode, wat inhoudt dat je de Notities-app niet op je server hebt geïnstalleerd of dat er iets verkeerd is geconfigureerd. Dit kan worden veroorzaakt door maatwerkaanpassingen in een .htaccess-bestand of door Nextcloud-apps zoals de OID Client.</string>
     <string name="error_dialog_server_app_enabled">Zorg dat de app \"Notities\" op je server is geïnstalleerd en ingeschakeld.</string>
     <string name="error_dialog_timeout_instance">Je server heeft niet op tijd geantwoord. Controleer of je Nextcloud-instantie goed werkt.</string>
     <string name="error_dialog_timeout_toggle">Controleer je netwerkverbinding. Het kan ook helpen om mobiele data of wifi uit en weer aan te zetten.</string>
@@ -145,7 +145,7 @@
     <string name="error_dialog_tip_files_delete_storage">Als geforceerd afsluiten niet helpt, probeer dan van beide apps de gegevensopslag te wissen.</string>
     <string name="error_dialog_tip_files_force_stop">Er lijkt iets mis te zijn met je Nextcloud-app. Probeer beide apps geforceerd te stoppen: de Nextcloud-app en de app Nextcloud Notities.</string>
     <string name="error_dialog_tip_files_outdated">Je Nextcloud-app lijkt verouderd. Download de nieuwste versie uit de Play Store of F-Droid.</string>
-    <string name="error_dialog_tip_token_mismatch_clear_storage">Als het probleem blijft aanhouden, probeer dan de gegevensopslag bij Nextcloud en de Nextcloud Notes apps te wissen.</string>
+    <string name="error_dialog_tip_token_mismatch_clear_storage">Als het probleem blijft aanhouden, probeer dan de gegevensopslag van beide apps te wissen: Nextcloud en Nextcloud Notities.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Probeer de app te sluiten en opnieuw te starten. Er was misschien een onjuiste verbinding met de Nextcloud-app.</string>
     <string name="error_dialog_title">Oh nee - wat nu? 🙁</string>
     <string name="error_dialog_we_need_info">We hebben de volgende technische informatie nodig om je te helpen:</string>
@@ -174,7 +174,7 @@
     <string name="fontSize_medium">Gemiddeld</string>
     <string name="fontSize_small">Klein</string>
     <string name="formatting_help_cbf_body_1">Het ontwerpdoel van de Notes-app is om een afleidingsvrij hulpmiddel te bieden. Maar je kunt altijd je teksten opmaken met Markdown. Voor verschillende van de onderstaande voorbeelden kun je snelcodes gebruiken, zodat je notities kunt opmaken zonder de onderstaande codes in te typen.</string>
-    <string name="formatting_help_cbf_body_2">Selecteer gewoon een tekstbereik of tik op een willekeurige positie op je cursor en je krijgt een pop-upmenu met naast de standaardvermeldingen %1$s, %2$s, %3$s ook meldingen zoals %4$s of %5$s.</string>
+    <string name="formatting_help_cbf_body_2">Selecteer gewoon een tekstbereik of tik op een willekeurige positie op je cursor en je krijgt een pop-upmenu met naast de standaarditems %1$s, %2$s, %3$s ook items zoals %4$s of %5$s.</string>
     <string name="formatting_help_cbf_title">Contextafhankelijke opmaak</string>
     <string name="formatting_help_checkboxes_body_1">Gebruik een lijst gevolgd door haakjes om een aanvinkvakje te maken</string>
     <string name="formatting_help_checkboxes_body_2">Object 1</string>
@@ -191,8 +191,8 @@
     <string name="formatting_help_codefence_outer" translateable="false">````</string>
     <string name="formatting_help_divider" translateable="false">---</string>
     <string name="formatting_help_images_alt">Leuke afbeelding</string>
-    <string name="formatting_help_images_body_1">Links moeten ofwel volledige URL\'s zijn die beginnen met een protocol en domein of absolute paden die beginnen met een %1$s teken.</string>
-    <string name="formatting_help_images_body_2">Gebruik escape-tekens in de afbeeldings-URL om te voldoen aan het Markdown-formaat. Dit betekent bijvoorbeeld spaties vervangen door %1$sin de URL.</string>
+    <string name="formatting_help_images_body_1">Links moeten ofwel volledige URL\'s zijn die beginnen met een protocol en domein of absolute paden die beginnen met een %1$s-teken.</string>
+    <string name="formatting_help_images_body_2">Gebruik escape-tekens in de afbeeldings-URL om te voldoen aan het Markdown-formaat. Dit betekent bijvoorbeeld spaties vervangen door %1$s in de URL.</string>
     <string name="formatting_help_images_title">Afbeeldingen</string>
     <string name="formatting_help_lists_body_1">Soms wil je een genummerde lijst:</string>
     <string name="formatting_help_lists_body_2">Eén</string>
@@ -204,7 +204,7 @@
     <string name="formatting_help_lists_body_8">Zoals dit</string>
     <string name="formatting_help_lists_body_9">En dit</string>
     <string name="formatting_help_lists_title">Lijsten</string>
-    <string name="formatting_help_structured_documents_body_1">Soms is het handig om verschillende niveaus van koppen te hebben om documenten te structureren. Begin regels met een %1$s om koppen te maken. Meerdere %2$s op regel geven kleinere kopformaten aan.</string>
+    <string name="formatting_help_structured_documents_body_1">Soms is het handig om verschillende niveaus van koppen te hebben om documenten te structureren. Begin regels met een %1$s om koppen te maken. Meerdere %2$s achter elkaar geven kleinere kopformaten aan.</string>
     <string name="formatting_help_structured_documents_body_2">Dit is een kop van het derde niveau</string>
     <string name="formatting_help_structured_documents_body_3">Je kunt één %1$s tot en met zes %2$s gebruiken voor verschillende kopgroottes.</string>
     <string name="formatting_help_structured_documents_body_4">Als je iemand wilt citeren, zet dan het teken %1$s voor de regel:</string>
@@ -214,16 +214,16 @@
     <string name="formatting_help_tables_column">Kolom %1d</string>
     <string name="formatting_help_tables_title">Tabellen</string>
     <string name="formatting_help_tables_value">Waarde %1d</string>
-    <string name="formatting_help_text_body">Het is met Markdown makkelijk om sommige woorden %1$svergedrukt%1$s en andere woorden %2$scursief%2$s te maken. Je kunt enkele woorden %3$sdoorhalen%3$s en zelfs een [link to Nextcloud](https://nextcloud.com).</string>
+    <string name="formatting_help_text_body">Het is met Markdown makkelijk om sommige woorden %1$svet%1$s en andere woorden %2$scursief%2$s te maken. Je kunt enkele woorden %3$sdoorhalen%3$s en zelfs [naar Nextcloud linken](https://nextcloud.com).</string>
     <string name="formatting_help_text_title">Tekst</string>
     <string name="fourHours">4 uur</string>
-    <string name="http_status_code">HTTP status code: %1$d</string>
+    <string name="http_status_code">HTTP-statuscode: %1$d</string>
     <string name="invisible">Onzichtbaar</string>
     <string name="label_all_notes">Alle notities</string>
     <string name="label_favorites">Favorieten</string>
     <string name="link_share_allow_upload_and_editing">Uploaden en bewerken toestaan</string>
     <string name="link_share_editing">Bewerken</string>
-    <string name="link_share_file_drop">Bestand droppen (alleen uploaden)</string>
+    <string name="link_share_file_drop">Bestandsopslag (alleen uploaden)</string>
     <string name="link_share_view_only">Alleen bekijken</string>
     <string name="listview_no_content">Geen inhoud</string>
     <string name="listview_updated_last_month">Vorige maand</string>
@@ -241,7 +241,7 @@
     <string name="menu_preview">Voorbeeld</string>
     <string name="menu_share">Delen</string>
     <string name="menu_shared_note">Gedeelde notitie</string>
-    <string name="mute_all_notifications">Onderdruk alle meldingen</string>
+    <string name="mute_all_notifications">Alle meldingen dempen</string>
     <string name="new_version_was_created">Nieuwe versie gemaakt</string>
     <string name="no_account_configured_yet">Nog geen account geconfigureerd</string>
     <string name="no_actions">Geen acties voor deze gebruiker</string>
@@ -249,11 +249,11 @@
     <string name="no_category">Geen categorie</string>
     <string name="no_email_app_available">Geen app beschikbaar voor het openen van het mailadres</string>
     <string name="no_notes_yet">Nog geen notities</string>
-    <string name="no_notes_yet_description">Druk op de + knop om een nieuwe notitie te maken</string>
+    <string name="no_notes_yet_description">Druk op de knop + om een nieuwe notitie te maken</string>
     <string name="no_other_accounts">Je hebt nog geen andere accounts ingesteld.</string>
     <string name="noteMode_plain_edit">Normale bewerkmodus</string>
     <string name="noteMode_plain_preview">Normaal voorbeeld</string>
-    <string name="noteMode_remember_last">Onthoud je laatste selectie</string>
+    <string name="noteMode_remember_last">Laatste selectie onthouden</string>
     <string name="noteMode_rich_edit">Uitgebreide bewerkmodus</string>
     <string name="note_has_been_deleted">Deze notitie is verwijderd</string>
     <string name="note_share_activity_activity_icon_content_description">pictogram voor notitieactiviteit</string>
@@ -265,7 +265,7 @@
     <string name="note_share_activity_external_icon_content_description">extern pictogram voor delen</string>
     <string name="note_share_activity_icon_content_description">pictogram voor delen</string>
     <string name="note_share_activity_more_icon_content_description">meer-pictogram voor delen</string>
-    <string name="note_share_activity_resharing_not_allowed">Beleid of machtigingen staan opnieuw delen niet toe</string>
+    <string name="note_share_activity_resharing_not_allowed">Beleid of rechten staan opnieuw delen niet toe</string>
     <string name="note_share_activity_search_text">Naam, Federated Cloud ID of e-mailadres…</string>
     <string name="note_share_activity_send_copy_to">Kopie sturen naar</string>
     <string name="note_share_activity_share_icon_content_description">pictogram voor delen</string>
@@ -275,7 +275,7 @@
     <string name="note_share_activity_user_icon_content_description">gebruikerspictogram voor delen</string>
     <string name="note_share_activity_you_are_not_allowed_to_share">Je mag geen openbare deling maken.</string>
     <string name="note_share_created">Deling gemaakt</string>
-    <string name="note_share_detail_activity_allow_download_and_sync">Download en synchroniseren toestaan</string>
+    <string name="note_share_detail_activity_allow_download_and_sync">Downloaden en synchroniseren toestaan</string>
     <string name="note_share_detail_activity_cancel">Annuleren</string>
     <string name="note_share_detail_activity_common_confirm">Bevestigen</string>
     <string name="note_share_detail_activity_common_next">Volgende</string>
@@ -300,11 +300,11 @@
     <string name="placeholder_filename">Notitie.md</string>
     <string name="pref_value_font_normal">Normaal</string>
     <string name="pref_value_lock">Wachtwoordbeveiliging</string>
-    <string name="pref_value_wifi_and_mobile">Met Wi-Fi en mobiele data synchroniseren</string>
+    <string name="pref_value_wifi_and_mobile">Met wifi en mobiele data synchroniseren</string>
     <string name="progress_import">Notitie %1$d van %2$d importeren…</string>
     <string name="progress_import_indeterminate">Notities importeren…</string>
     <string name="public_share_name">Nieuwe naam</string>
-    <string name="remote">(remote)</string>
+    <string name="remote">(extern)</string>
     <string name="remove_account">%1$s verwijderen</string>
     <string name="search_in_all">Alle notities doorzoeken</string>
     <string name="search_in_category">Zoeken in %1$s</string>
@@ -314,7 +314,7 @@
     <string name="settings_enable_direct_edit">Direct bewerken</string>
     <string name="settings_enable_direct_edit_summary">Indien uitgeschakeld, wordt de geavanceerde editor verborgen.</string>
     <string name="settings_file_suffix">Bestandsextensie</string>
-    <string name="settings_file_suffix_description">Bestandsextensies voor nieuwe notities in je Nextcloud</string>
+    <string name="settings_file_suffix_description">Bestandsextensie voor nieuwe notities in je Nextcloud</string>
     <string name="settings_file_suffix_success">Nieuw bestandsachtervoegsel: %1$s</string>
     <string name="settings_font_size">Lettergrootte</string>
     <string name="settings_font_title">Monospace-lettertype</string>
@@ -334,13 +334,13 @@
     <string name="settings_swipe_actions">Swipe-acties</string>
     <string name="settings_swipe_actions_summary">Notities als favoriet markeren of verwijderen door te swipen</string>
     <string name="settings_theme_title">Thema</string>
-    <string name="settings_wifi_only">Alleen met Wi-Fi synchroniseren</string>
+    <string name="settings_wifi_only">Alleen met wifi synchroniseren</string>
     <string name="share">Delen</string>
     <string name="share_delete_link">Link verwijderen</string>
     <string name="share_dialog_title">Delen</string>
     <string name="share_expiration_date_format">%1$s</string>
     <string name="share_expiration_date_label">Vervalt op %1$s</string>
-    <string name="share_expires">Delen verloopt op %1$s</string>
+    <string name="share_expires">Deling verloopt op %1$s</string>
     <string name="share_file">%1$s delen</string>
     <string name="share_group_clarification">%1$s (groep)</string>
     <string name="share_internal_link">Interne link delen</string>
@@ -361,7 +361,7 @@
     <string name="share_permission_secure_file_drop">Veilige bestandsoverdracht</string>
     <string name="share_permission_unknown">Onbekend</string>
     <string name="share_permission_view_only">Alleen bekijken</string>
-    <string name="share_permissions">Deelmachtigingen</string>
+    <string name="share_permissions">Deelrechten</string>
     <string name="share_remote_clarification">%1$s (extern)</string>
     <string name="share_room_clarification">%1$s (gesprek)</string>
     <string name="share_send_new_email">Nieuwe e-mail sturen</string>
@@ -408,7 +408,7 @@
     <string name="version_restored">Versie hersteld</string>
     <string name="welcome_text">Welkom bij %1$s</string>
     <string name="whats_your_status">Wat is je status?</string>
-    <string name="widget_entry_fav_contentDescription">\'Ster\' pictogram wordt gebruikt om een object als favoriet te markeren</string>
+    <string name="widget_entry_fav_contentDescription">Het sterpictogram geeft aan dat een item een favoriet is</string>
     <string name="widget_not_logged_in">Log in bij Notities voordat je deze widget gebruikt</string>
     <string name="widget_note_list_placeholder">Geen notities</string>
     <string name="widget_note_list_title">Notitielijst</string>
@@ -434,7 +434,7 @@
         <item quantity="other">Inhoud van %1$d notities delen</item>
     </plurals>
     <plurals name="remove_account_message">
-        <item quantity="one">Als je het %1$s account verwijdert, wordt ook één onherstelbare niet-gesynchroniseerde wijzigingen verwijderd.</item>
-        <item quantity="other">Als je het %1$s account verwijdert, worden ook %2$d onherstelbare  niet-gesynchroniseerde wijzigingen verwijderd.</item>
+        <item quantity="one">Als je het account %1$s verwijdert, wordt ook één niet-gesynchroniseerde wijziging onherstelbaar verwijderd.</item>
+        <item quantity="other">Als je het account %1$s verwijdert, worden ook %2$d niet-gesynchroniseerde wijzigingen onherstelbaar verwijderd.</item>
     </plurals>
 </resources>
