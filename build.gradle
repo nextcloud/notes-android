@@ -10,7 +10,7 @@
 
 buildscript {
     ext {
-        kotlinVersion = '2.4.21'
+        kotlinVersion = '2.5.0'
         commonsVersion = '2.6.0'
 		androidCommonsVersion = '1.1.1'
         nextcloudAndroidCommonLib = "e6e3f8af69ae1f77158c671b24652172cff69fad"
