@@ -43,7 +43,7 @@
     <string name="action_sorting_method">Sorteringsmetod</string>
     <string name="action_trashbin">Borttagna anteckningar</string>
     <string name="action_uncategorized">Okategoriserade</string>
-    <string name="action_undo">Gör om</string>
+    <string name="action_undo">Ångra</string>
     <string name="action_unfavorite">Ta bort från favoriter</string>
     <string name="activities_error">Kunde inte läsa in aktiviteter</string>
     <string name="activities_favorite">Favoritmarkera</string>
