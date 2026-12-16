@@ -15,7 +15,7 @@ niedermannNextcloudCommons = "2.6.0"
 
 desugarJdkLibs = "2.1.5"
 commonsHttpclient = "3.1"
-jackrabbitWebdav = "2.13.5"
+jackrabbitWebdav = "2.22.5"
 glide = "5.0.10"
 androidsvg = "1.4"
 appcompat = "1.8.0"
