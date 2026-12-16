@@ -128,7 +128,6 @@ android {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
-    implementation("com.google.guava:guava:33.7.2-jre")
     implementation("commons-httpclient:commons-httpclient:3.1") {
         exclude(group = "commons-logging", module = "commons-logging")
     }
