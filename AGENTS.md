@@ -107,42 +107,42 @@ Targets API 28+ (minSdk 28, targetSdk 36). Uses Nextcloud Single Sign-On (SSO) f
 ## Build Commands
 
 ```bash
-# Assemble debug APK (F-Droid flavor)
-./gradlew assembleFdroidDebug
+# Assemble debug APK (generic flavor)
+./gradlew assembleGenericDebug
 
 # Assemble Google Play flavor
-./gradlew assemblePlayDebug
+./gradlew assembleGplayDebug
 
 # Run unit tests
 ./gradlew test
 
 # Run a single unit test class
-./gradlew testFdroidDebugUnitTest --tests "it.niedermann.owncloud.notes.SomeTest"
+./gradlew testGenericDebugUnitTest --tests "it.niedermann.owncloud.notes.SomeTest"
 
 # Run instrumented tests (requires device/emulator)
 ./gradlew connectedAndroidTest
 
 # Android lint (per variant, or the default variant)
-./gradlew lintFdroidDebug
+./gradlew lintGenericDebug
 ./gradlew lint
 
 # Lint + unit tests across variants
 ./gradlew check
 
 # JaCoCo coverage report (debug builds only)
-./gradlew createFdroidDebugUnitTestCoverageReport
+./gradlew createGenericDebugUnitTestCoverageReport
 ```
 
 Build output: `app/build/outputs/apk/`
 
 ## Build Flavors
 
-| Flavor   | App ID                              | Purpose           |
-|----------|-------------------------------------|-------------------|
-| `fdroid` | `it.niedermann.owncloud.notes`      | F-Droid release   |
-| `play`   | `it.niedermann.owncloud.notes`      | Google Play       |
-| `dev`    | `it.niedermann.owncloud.notes.dev`  | Development builds|
-| `qa`     | `it.niedermann.owncloud.notes.qa`   | Per-PR testing    |
+| Flavor    | App ID                             | Purpose                         |
+|-----------|------------------------------------|---------------------------------|
+| `generic` | `it.niedermann.owncloud.notes`     | Non-Play release (e.g. F-Droid) |
+| `gplay`   | `it.niedermann.owncloud.notes`     | Google Play                     |
+| `dev`     | `it.niedermann.owncloud.notes.dev` | Development builds              |
+| `qa`      | `it.niedermann.owncloud.notes.qa`  | Per-PR testing                  |
 
 ## Architecture
 
@@ -268,7 +268,7 @@ The bullets below are the summary; [`project-conventions`](.claude/skills/projec
 - When you must edit an existing Java class, use modern Java — Optionals, records, streams where they genuinely help.
   This applies to edits inside files that are already Java; it is never a reason to create a new Java file.
 - Avoid hardcoded strings, colors, dimensions. Use resources.
-- Run `./gradlew lintFdroidDebug` and `./gradlew testFdroidDebugUnitTest`, and fix every finding inside the files you
+- Run `./gradlew lintGenericDebug` and `./gradlew testGenericDebugUnitTest`, and fix every finding inside the files you
   changed.
 
 [//]: # (REUSE-IgnoreEnd)

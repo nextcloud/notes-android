@@ -1,6 +1,7 @@
 /*
  * Nextcloud Notes - Android Client
  *
+ * SPDX-FileCopyrightText: 2026 Alper Ozturk <alper.ozturk@nextcloud.com>
  * SPDX-FileCopyrightText: 2015-2024 Nextcloud GmbH and Nextcloud contributors
  * SPDX-FileCopyrightText: 2015-2024 Stefan Niedermann <info@niedermann.it>
  * SPDX-FileCopyrightText: 2020 Hui-Ouyang16 <11710106@mail.sustech.edu.cn>
@@ -13,22 +14,16 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-val kotlinVersion = rootProject.extra["kotlinVersion"] as String
-val commonsVersion = rootProject.extra["commonsVersion"] as String
-val androidCommonsVersion = rootProject.extra["androidCommonsVersion"] as String
-val nextcloudAndroidCommonLib = rootProject.extra["nextcloudAndroidCommonLib"] as String
-val singleSignOnVersion = rootProject.extra["singleSignOnVersion"] as String
-
 android {
     namespace = "it.niedermann.owncloud.notes"
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "it.niedermann.owncloud.notes"
         minSdk = 28
-        compileSdk = 37
         targetSdk = 36
         versionCode = 350200008
-        versionName = "35.20.0 Alpha 08"
+        versionName = "35.2.0 Alpha 50"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
@@ -41,12 +36,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
-    }
-
-    kotlin {
-        jvmToolchain {
-            languageVersion.set(JavaLanguageVersion.of(21))
-        }
     }
 
     buildFeatures {
@@ -119,92 +108,92 @@ android {
             pickFirsts += "MANIFEST.MF" // workaround for duplicated manifest on some dependencies
         }
     }
-    lintOptions {
-        isAbortOnError = false
-        disable("MissingTranslation")
+    lint {
+        abortOnError = false
+        disable += "MissingTranslation"
+    }
+}
+
+kotlin {
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
 
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    implementation("commons-httpclient:commons-httpclient:3.1") {
+    implementation(libs.commons.httpclient) {
         exclude(group = "commons-logging", module = "commons-logging")
     }
-    implementation("org.apache.jackrabbit:jackrabbit-webdav:2.13.5")
+    implementation(libs.jackrabbit.webdav)
 
-    implementation("com.github.nextcloud:android-library:2.27.0") {
+    implementation(libs.nextcloud.android.library) {
         exclude(group = "org.ogce", module = "xpp3")
     }
 
-    implementation("com.github.nextcloud.android-common:ui:$nextcloudAndroidCommonLib")
-    implementation("com.github.nextcloud.android-common:core:$nextcloudAndroidCommonLib")
+    implementation(libs.nextcloud.android.common.ui)
+    implementation(libs.nextcloud.android.common.core)
 
-    // Nextcloud SSO
-    implementation("com.github.nextcloud:Android-SingleSignOn:$singleSignOnVersion") {
-        version {
-            strictly(singleSignOnVersion)
-        }
-    }
-    implementation("com.github.stefan-niedermann.android-commons:shared-preferences:$androidCommonsVersion")
-    implementation("com.github.stefan-niedermann.android-commons:reactive-livedata:$androidCommonsVersion")
-    implementation("com.github.stefan-niedermann.android-commons:util:$androidCommonsVersion")
-    implementation("com.github.stefan-niedermann.nextcloud-commons:sso-glide:$commonsVersion")
-    implementation("com.github.stefan-niedermann.nextcloud-commons:exception:$commonsVersion")
-    implementation("com.github.stefan-niedermann.nextcloud-commons:markdown:$commonsVersion") {
+    implementation(libs.nextcloud.single.sign.on)
+
+    implementation(libs.niedermann.android.commons.shared.preferences)
+    implementation(libs.niedermann.android.commons.reactive.livedata)
+    implementation(libs.niedermann.android.commons.util)
+    implementation(libs.niedermann.nextcloud.commons.sso.glide)
+    implementation(libs.niedermann.nextcloud.commons.exception)
+    implementation(libs.niedermann.nextcloud.commons.markdown) {
         exclude(group = "org.jetbrains", module = "annotations-java5")
     }
 
     // Glide
-    val glideVersion = "5.0.10"
-    implementation("com.github.bumptech.glide:glide:$glideVersion")
-    ksp("com.github.bumptech.glide:ksp:$glideVersion")
-    implementation("com.caverock:androidsvg-aar:1.4")
+    implementation(libs.glide.core)
+    ksp(libs.glide.ksp)
+    implementation(libs.androidsvg)
 
     // Android X
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.core:core-splashscreen:1.2.0")
-    implementation("androidx.fragment:fragment:1.9.1")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
-    implementation("androidx.preference:preference:1.2.1")
-    implementation("androidx.recyclerview:recyclerview-selection:1.2.0")
-    implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
-    implementation("androidx.work:work-runtime:2.12.0")
-    implementation("com.google.android.material:material:1.14.0")
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.fragment)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.preference)
+    implementation(libs.androidx.recyclerviewSelection)
+    implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.material)
 
     // Vanitech
-    implementation("com.vanniktech:emoji-google:0.24.1")
+    implementation(libs.emoji.google)
 
     // Database
-    val roomVersion = "2.8.5"
-    implementation("androidx.room:room-runtime:$roomVersion")
-    annotationProcessor("androidx.room:room-compiler:$roomVersion")
-    annotationProcessor("org.jetbrains.kotlin:kotlin-metadata-jvm:$kotlinVersion")
+    implementation(libs.androidx.room.runtime)
+    annotationProcessor(libs.androidx.room.compiler)
+    annotationProcessor(libs.kotlin.metadata.jvm)
 
     // Retrofit
-    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation(libs.retrofit)
 
     // Gson
-    implementation("com.google.code.gson:gson:2.15.0")
+    implementation(libs.gson)
 
     // ReactiveX
-    implementation("io.reactivex.rxjava2:rxjava:2.2.21")
-    implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
+    implementation(libs.rxjava)
+    implementation(libs.rxandroid)
 
     // Testing
-    testImplementation("androidx.test:core:1.7.0")
-    testImplementation("androidx.arch.core:core-testing:2.2.0")
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.mockito:mockito-core:5.25.0")
-    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.arch.core.testing)
+    testImplementation(libs.junit)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.robolectric)
 }
 
 configurations.configureEach {
     resolutionStrategy.eachDependency {
         if (requested.group == "com.github.nextcloud.android-common") {
-            useVersion(nextcloudAndroidCommonLib)
+            useVersion(libs.versions.nextcloudAndroidCommon.get())
         }
     }
 }
