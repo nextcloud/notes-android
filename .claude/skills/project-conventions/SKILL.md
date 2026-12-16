@@ -76,13 +76,13 @@ When the file still has Java callers, keep the Java-facing API clean:
 
 ## Quality Gate
 
-These are the tasks this project actually has. `gplay` is not a flavor here — the flavors
-are `fdroid`, `play`, `dev`, and `qa`.
+These are the tasks this project actually has. There is no `fdroid` or `play` flavor — the
+flavors are `generic`, `gplay`, `dev`, and `qa`.
 
 ```bash
-./gradlew lintFdroidDebug
-./gradlew testFdroidDebugUnitTest
-./gradlew createFdroidDebugUnitTestCoverageReport   # JaCoCo, debug builds only
+./gradlew lintGenericDebug
+./gradlew testGenericDebugUnitTest
+./gradlew createGenericDebugUnitTestCoverageReport   # JaCoCo, debug builds only
 ./gradlew check                                     # lint + unit tests for all variants
 ```
 

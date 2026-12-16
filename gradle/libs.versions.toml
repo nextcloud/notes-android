@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Alper Ozturk <alper.ozturk@nextcloud.com>
+# SPDX-FileCopyrightText: 2026 Nextcloud GmbH and Nextcloud contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[versions]
+androidGradlePlugin = "9.5.3"
+kotlin = "2.4.21"
+ksp = "2.3.12"
+
+nextcloudAndroidLibrary = "2.27.0"
+nextcloudAndroidCommon = "e6e3f8af69ae1f77158c671b24652172cff69fad"
+nextcloudSingleSignOn = { strictly = "9e9ccdc177" }
+niedermannAndroidCommons = "1.1.1"
+niedermannNextcloudCommons = "2.6.0"
+
+desugarJdkLibs = "2.1.5"
+commonsHttpclient = "3.1"
+jackrabbitWebdav = "2.13.5"
+glide = "5.0.10"
+androidsvg = "1.4"
+appcompat = "1.8.0"
+coreKtx = "1.19.1"
+coreSplashscreen = "1.2.0"
+fragment = "1.9.1"
+lifecycle = "2.11.1"
+preference = "1.2.1"
+recyclerview = "1.4.0"
+recyclerviewSelection = "1.2.0"
+swiperefreshlayout = "1.2.0"
+work = "2.12.0"
+material = "1.14.0"
+emoji = "0.24.1"
+room = "2.8.5"
+retrofit = "3.0.0"
+gson = "2.15.0"
+rxjava = "2.2.21"
+rxandroid = "2.1.1"
+androidxTestCore = "1.7.0"
+archCoreTesting = "2.2.0"
+junit = "4.13.2"
+mockito = "5.25.0"
+robolectric = "4.18.1"
+
+[libraries]
+android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+ksp-gradle-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+
+nextcloud-android-library = { module = "com.github.nextcloud:android-library", version.ref = "nextcloudAndroidLibrary" }
+nextcloud-android-common-ui = { module = "com.github.nextcloud.android-common:ui", version.ref = "nextcloudAndroidCommon" }
+nextcloud-android-common-core = { module = "com.github.nextcloud.android-common:core", version.ref = "nextcloudAndroidCommon" }
+nextcloud-single-sign-on = { module = "com.github.nextcloud:Android-SingleSignOn", version.ref = "nextcloudSingleSignOn" }
+niedermann-android-commons-shared-preferences = { module = "com.github.stefan-niedermann.android-commons:shared-preferences", version.ref = "niedermannAndroidCommons" }
+niedermann-android-commons-reactive-livedata = { module = "com.github.stefan-niedermann.android-commons:reactive-livedata", version.ref = "niedermannAndroidCommons" }
+niedermann-android-commons-util = { module = "com.github.stefan-niedermann.android-commons:util", version.ref = "niedermannAndroidCommons" }
+niedermann-nextcloud-commons-sso-glide = { module = "com.github.stefan-niedermann.nextcloud-commons:sso-glide", version.ref = "niedermannNextcloudCommons" }
+niedermann-nextcloud-commons-exception = { module = "com.github.stefan-niedermann.nextcloud-commons:exception", version.ref = "niedermannNextcloudCommons" }
+niedermann-nextcloud-commons-markdown = { module = "com.github.stefan-niedermann.nextcloud-commons:markdown", version.ref = "niedermannNextcloudCommons" }
+
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+commons-httpclient = { module = "commons-httpclient:commons-httpclient", version.ref = "commonsHttpclient" }
+jackrabbit-webdav = { module = "org.apache.jackrabbit:jackrabbit-webdav", version.ref = "jackrabbitWebdav" }
+glide-core = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+glide-ksp = { module = "com.github.bumptech.glide:ksp", version.ref = "glide" }
+androidsvg = { module = "com.caverock:androidsvg-aar", version.ref = "androidsvg" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
+androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-preference = { module = "androidx.preference:preference", version.ref = "preference" }
+androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+androidx-recyclerviewSelection = { module = "androidx.recyclerview:recyclerview-selection", version.ref = "recyclerviewSelection" }
+androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+emoji-google = { module = "com.vanniktech:emoji-google", version.ref = "emoji" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+rxjava = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxjava" }
+rxandroid = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxandroid" }
+
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+androidx-arch-core-testing = { module = "androidx.arch.core:core-testing", version.ref = "archCoreTesting" }
+junit = { module = "junit:junit", version.ref = "junit" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
