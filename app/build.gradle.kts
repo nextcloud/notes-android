@@ -14,6 +14,8 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val conscryptFlavors = listOf("generic", "dev", "qa")
+
 android {
     namespace = "it.niedermann.owncloud.notes"
     compileSdk = 37
@@ -135,7 +137,7 @@ dependencies {
     implementation(libs.nextcloud.android.common.ui)
     implementation(libs.nextcloud.android.common.core)
 
-    implementation(libs.conscrypt.android)
+    conscryptFlavors.forEach { add("${it}Implementation", libs.conscrypt.android) }
 
     implementation(libs.nextcloud.single.sign.on)
 
