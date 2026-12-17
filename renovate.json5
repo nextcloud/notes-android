@@ -8,4 +8,10 @@
     "dependencies",
     "3. to review"
   ],
+  "packageRules": [
+    {
+      "matchFileNames": ["gradle/transitive.versions.toml"],
+      "enabled": false
+    }
+  ],
 }
