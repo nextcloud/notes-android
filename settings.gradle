@@ -5,4 +5,12 @@
  * SPDX-FileCopyrightText: 2015-2024 Stefan Niedermann <info@niedermann.it>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+dependencyResolutionManagement {
+    versionCatalogs {
+        transitive {
+            from(files("gradle/transitive.versions.toml"))
+        }
+    }
+}
+
 include ':app'
