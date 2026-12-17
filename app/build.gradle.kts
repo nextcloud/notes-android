@@ -19,6 +19,7 @@ val androidCommonsVersion = rootProject.extra["androidCommonsVersion"] as String
 val nextcloudAndroidCommonLib = rootProject.extra["nextcloudAndroidCommonLib"] as String
 val singleSignOnVersion = rootProject.extra["singleSignOnVersion"] as String
 val conscryptAndroidVersion = rootProject.extra["conscryptAndroidVersion"] as String
+val conscryptFlavors = listOf("generic", "dev", "qa")
 
 android {
     namespace = "it.niedermann.owncloud.notes"
@@ -142,8 +143,7 @@ dependencies {
     implementation("com.github.nextcloud.android-common:ui:$nextcloudAndroidCommonLib")
     implementation("com.github.nextcloud.android-common:core:$nextcloudAndroidCommonLib")
 
-    // Conscrypt
-    implementation("org.conscrypt:conscrypt-android:$conscryptAndroidVersion")
+    conscryptFlavors.forEach { add("${it}Implementation", "org.conscrypt:conscrypt-android:$conscryptAndroidVersion") }
 
     // Nextcloud SSO
     implementation("com.github.nextcloud:Android-SingleSignOn:$singleSignOnVersion") {
