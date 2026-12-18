@@ -32,7 +32,7 @@ import it.niedermann.owncloud.notes.branding.BrandingUtil
 import it.niedermann.owncloud.notes.databinding.FragmentNoteDirectEditBinding
 import it.niedermann.owncloud.notes.edit.directeditingwebview.DirectEditingMobileInterface
 import it.niedermann.owncloud.notes.edit.directeditingwebview.DirectEditingWebViewClient
-import it.niedermann.owncloud.notes.edit.directeditingwebview.DirectEditingWebViewProvider
+import it.niedermann.owncloud.notes.edit.directeditingwebview.directEditingWebViewProvider
 import it.niedermann.owncloud.notes.edit.directeditingwebview.openDirectEditing
 import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.DirectEditingRepository
@@ -88,7 +88,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     ): View? {
         Log.d(TAG, "onCreateView() called")
         val viewBinding = FragmentNoteDirectEditBinding.inflate(inflater, container, false).also { _binding = it }
-        webView = DirectEditingWebViewProvider.attach(
+        webView = requireContext().directEditingWebViewProvider.attach(
             viewBinding.noteWebviewContainer,
             DirectEditingWebViewClient(runCatching { account.url }.getOrNull(), ::handleLoadError),
             mobileInterfaceListener,
@@ -140,7 +140,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     override fun onDestroyView() {
         super.onDestroyView()
         disposables.dispose()
-        binding?.let { DirectEditingWebViewProvider.detach(it.noteWebviewContainer) }
+        binding?.let { requireContext().directEditingWebViewProvider.detach(it.noteWebviewContainer) }
         webView = null
         _binding = null
     }

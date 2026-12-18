@@ -14,21 +14,21 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import it.niedermann.owncloud.notes.BuildConfig
+import it.niedermann.owncloud.notes.NotesApplication
 import it.niedermann.owncloud.notes.R
 
-@SuppressLint("StaticFieldLeak")
-object DirectEditingWebViewProvider {
-    private const val JS_INTERFACE_NAME = "DirectEditingMobileInterface"
+val Context.directEditingWebViewProvider: DirectEditingWebViewProvider
+    get() = (applicationContext as NotesApplication).directEditingWebViewProvider
 
+class DirectEditingWebViewProvider(appContext: Context) {
     private val mobileInterface = DirectEditingMobileInterface()
-    private var webView: WebView? = null
+    private val webView = create(appContext)
 
     fun attach(
         container: ViewGroup,
         client: WebViewClient,
         listener: DirectEditingMobileInterface.Listener,
     ): WebView {
-        val webView = webView ?: create(container.context.applicationContext).also { webView = it }
         (webView.parent as? ViewGroup)?.removeView(webView)
         (webView.context as MutableContextWrapper).baseContext = container.context
         webView.webViewClient = client
@@ -39,7 +39,6 @@ object DirectEditingWebViewProvider {
 
     @SuppressLint("ClickableViewAccessibility")
     fun detach(container: ViewGroup) {
-        val webView = webView ?: return
         if (webView.parent !== container) return
         container.removeView(webView)
         webView.setOnTouchListener(null)
@@ -71,5 +70,9 @@ object DirectEditingWebViewProvider {
             }
         }
         addJavascriptInterface(mobileInterface, JS_INTERFACE_NAME)
+    }
+
+    companion object {
+        private const val JS_INTERFACE_NAME = "DirectEditingMobileInterface"
     }
 }
