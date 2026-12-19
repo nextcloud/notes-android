@@ -7,7 +7,7 @@ androidGradlePlugin = "9.5.3"
 kotlin = "2.4.21"
 ksp = "2.3.12"
 
-nextcloudAndroidLibrary = "2.27.0"
+nextcloudAndroidLibrary = "2.27.1"
 nextcloudAndroidCommon = "e6e3f8af69ae1f77158c671b24652172cff69fad"
 nextcloudSingleSignOn = { strictly = "9e9ccdc177" }
 niedermannAndroidCommons = "1.1.1"
