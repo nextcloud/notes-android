@@ -13,18 +13,22 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.nextcloud.android.sso.helper.SingleAccountHelper
-import com.owncloud.android.lib.resources.files.model.FileVersion
 import it.niedermann.owncloud.notes.R
 import it.niedermann.owncloud.notes.activities.adapter.ActivityListAdapter
 import it.niedermann.owncloud.notes.activities.adapter.OnActivityClickListener
-import it.niedermann.owncloud.notes.activities.adapter.model.Activity
 import it.niedermann.owncloud.notes.activities.repository.ActivitiesRepository
 import it.niedermann.owncloud.notes.activities.repository.model.RestoreVersionsResult
+import it.niedermann.owncloud.notes.activities.repository.model.VersionReference
 import it.niedermann.owncloud.notes.activities.repository.VersionsRepository
+import it.niedermann.owncloud.notes.activities.version.VersionActivity
+import it.niedermann.owncloud.notes.activities.version.RestoreVersionDialogFragment
 import it.niedermann.owncloud.notes.branding.BrandedFragment
 import it.niedermann.owncloud.notes.branding.BrandedSnackbar
 import it.niedermann.owncloud.notes.branding.BrandingUtil
@@ -46,12 +50,16 @@ class ActivitiesFragment : BrandedFragment(), OnActivityClickListener, Activitie
 
     private lateinit var activityDataProvider: ActivitiesDataProvider
 
+    private val versionLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult(), ::onVersionScreenResult)
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         adapter = ActivityListAdapter(requireContext(), this)
         binding = FragmentActivitiesBinding.inflate(inflater, container, false)
 
         initializeArguments()
         initializeList()
+        RestoreVersionDialogFragment.onConfirmed(childFragmentManager, this, ::restoreVersion)
 
         return binding.root
     }
@@ -94,9 +102,23 @@ class ActivitiesFragment : BrandedFragment(), OnActivityClickListener, Activitie
         util.androidx.themeSwipeRefreshLayout(binding.swipeContainingList)
     }
 
-    override fun onActivityItemClick(activity: Activity) = Unit
+    override fun onVersionItemClick(version: VersionReference) {
+        versionLauncher.launch(VersionActivity.createIntent(requireContext(), note, version))
+    }
 
-    override fun onVersionItemClick(version: FileVersion) {
+    override fun onVersionRestoreClick(version: VersionReference) {
+        RestoreVersionDialogFragment.show(childFragmentManager, version)
+    }
+
+    private fun onVersionScreenResult(result: ActivityResult) {
+        if (result.resultCode != android.app.Activity.RESULT_OK) return
+        val version = result.data?.let {
+            IntentCompat.getSerializableExtra(it, VersionActivity.EXTRA_VERSION, VersionReference::class.java)
+        } ?: return
+        restoreVersion(version)
+    }
+
+    private fun restoreVersion(version: VersionReference) {
         showProgress(true)
         lifecycleScope.launch(Dispatchers.IO) {
             // Restore the version

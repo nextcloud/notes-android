@@ -9,8 +9,9 @@ package it.niedermann.owncloud.notes.activities.repository
 
 import android.content.Context
 import com.nextcloud.android.sso.model.SingleSignOnAccount
-import com.owncloud.android.lib.resources.files.model.FileVersion
 import it.niedermann.owncloud.notes.activities.repository.model.RestoreVersionsResult
+import it.niedermann.owncloud.notes.activities.repository.model.VersionContentResult
+import it.niedermann.owncloud.notes.activities.repository.model.VersionReference
 import it.niedermann.owncloud.notes.activities.repository.model.VersionsResult
 import it.niedermann.owncloud.notes.persistence.ApiProvider
 
@@ -24,7 +25,11 @@ class VersionsRepository (
         return api.fetchVersions(noteId)
     }
 
-    fun restoreVersion(version: FileVersion): RestoreVersionsResult {
+    fun fetchVersionContent(version: VersionReference): VersionContentResult {
+        return api.fetchVersionContent(version)
+    }
+
+    fun restoreVersion(version: VersionReference): RestoreVersionsResult {
         return api.restoreVersion(version)
     }
 
