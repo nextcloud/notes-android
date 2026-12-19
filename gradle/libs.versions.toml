@@ -8,7 +8,7 @@ kotlin = "2.4.21"
 ksp = "2.3.12"
 
 nextcloudAndroidLibrary = "2.27.0"
-nextcloudAndroidCommon = "e6e3f8af69ae1f77158c671b24652172cff69fad"
+nextcloudAndroidCommon = "0.35.1"
 nextcloudSingleSignOn = { strictly = "9e9ccdc177" }
 niedermannAndroidCommons = "1.1.1"
 niedermannNextcloudCommons = "2.6.0"
