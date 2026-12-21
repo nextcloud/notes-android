@@ -24,8 +24,10 @@
     <string name="about_translators_transifex">مجتمع نكست كلاود على %1$s</string>
     <string name="about_version">أنت حاليّاً تستعمل %1$s</string>
     <string name="about_version_title">الإصدار</string>
+    <string name="account_access_renewed">تم تجديد الوصول إلى حسابك.</string>
     <string name="account_imported">الحساب تمّ استيراده</string>
     <string name="account_not_found">الحساب غير موجود </string>
+    <string name="account_switch_dialog_status_fetching_error_message">تعذّر جلب الحالة، يرجى المحاولة مرة أخرى.</string>
     <string name="action_back">عودة</string>
     <string name="action_create">ملاحظة Note جديدة </string>
     <string name="action_delete_note">حذف الملاحظة</string>
@@ -153,6 +155,17 @@
     <string name="error_no_network">لا يتوفر اتصال</string>
     <string name="error_setting_status_message">خطأ في تعيين رسالة الحالة!</string>
     <string name="error_sync">فشل في المزامنة: \'%1$s\'</string>
+    <string name="error_sync_account_removed">تمت إزالة هذا الحساب من تطبيق Nextcloud Files. سجّل الدخول مرة أخرى بالحساب نفسه (%1$s) لمواصلة المزامنة.</string>
+    <string name="error_sync_insufficient_storage">مساحة التخزين في Nextcloud ممتلئة. حرّر بعض المساحة لمزامنة تغييراتك.</string>
+    <string name="error_sync_locked">هناك ملاحظة مفتوحة في تطبيق آخر. أغلقها هناك لمزامنة تغييراتك.</string>
+    <string name="error_sync_maintenance">الخادم في وضع الصيانة. ستتم مزامنة تغييراتك لاحقًا.</string>
+    <string name="error_sync_no_network">لا يوجد اتصال بالشبكة. ستتم مزامنة تغييراتك لاحقًا.</string>
+    <string name="error_sync_notes_app_unavailable">تطبيق Notes غير متاح على خادمك.</string>
+    <string name="error_sync_permission">ليس لديك إذن بحفظ هذه الملاحظة. يرجى التحقق من صلاحيات الوصول والمحاولة مرة أخرى.</string>
+    <string name="error_sync_server_error">تعذّر على الخادم حفظ تغييراتك. اطلب من المسؤول التحقق من السجلات.</string>
+    <string name="error_sync_server_unreachable">تعذّر الوصول إلى خادمك. تحقق من اتصالك ومن تطبيق Nextcloud Files.</string>
+    <string name="error_sync_token">فقد تطبيق Notes الوصول إلى حساب Nextcloud الخاص بك. امنح الوصول مرة أخرى لمواصلة المزامنة.</string>
+    <string name="error_sync_unauthorized">لم يعد تسجيل دخولك صالحًا. سجّل الدخول مرة أخرى في تطبيق Nextcloud Files.</string>
     <string name="error_synchronization">فشل في المزامنة</string>
     <string name="error_unknown">حدث خطأ غير مُحدّدٍ</string>
     <string name="failed_the_remove_share">تعذّر إزالة المشاركة</string>
@@ -247,6 +260,7 @@
     <string name="noteMode_rich_edit">وضعية التحرير الغني rich</string>
     <string name="note_has_been_deleted">هذه الملاحظة تمّ مسحها</string>
     <string name="note_share_activity_activity_icon_content_description">أيقونة نشاط الملاحظة</string>
+    <string name="note_share_activity_cannot_created">غير مسموح لك بإنشاء مشاركة.</string>
     <string name="note_share_activity_contact_icon_content_description">أيقونة جهة اتصال مشاركة الملاحظة</string>
     <string name="note_share_activity_contact_no_permission">إذن الاتصال بالجهة مطلوب.</string>
     <string name="note_share_activity_copy_icon_content_description">أيقونة نسخ مشاركة الملاحظة</string>
@@ -262,6 +276,7 @@
     <string name="note_share_activity_shared_with_you">مشارك معك بواسطة %1$s</string>
     <string name="note_share_activity_subject_shared_with_you">تمت مشاركة \"%1$s\" معك</string>
     <string name="note_share_activity_user_icon_content_description">أيقونة مستخدم مشاركة الملاحظة</string>
+    <string name="note_share_activity_you_are_not_allowed_to_share">غير مسموح لك بإنشاء مشاركة عامة.</string>
     <string name="note_share_created">تم إنشاء المشاركة</string>
     <string name="note_share_detail_activity_allow_download_and_sync">السماح بالتنزيل و المزامنة</string>
     <string name="note_share_detail_activity_cancel">إلغاء</string>
@@ -274,6 +289,7 @@
     <string name="note_share_detail_activity_label_empty">لا يمكن أن تكون علامة التصنيف label فارغة</string>
     <string name="note_share_detail_activity_link_name">اسم الرابط</string>
     <string name="note_share_detail_activity_no_share_permission_selected">الرجاء اختيار على الأقل صلاحية واحدة للمشاركة</string>
+    <string name="note_share_detail_activity_password_error_message">تبدو كلمة المرور هذه ضعيفة بعض الشيء. لأمان أفضل، جرّب استخدام كلمة مرور أطول تجمع بين الأحرف والأرقام والرموز.</string>
     <string name="note_share_detail_activity_send_share">إرسال مشاركة</string>
     <string name="note_share_detail_activity_set_note">تعيين ملاحظة</string>
     <string name="note_share_detail_activity_share_copy_link">شارك و انسخ الرابط</string>
@@ -319,6 +335,7 @@
     <string name="settings_show_ecosystem_apps">إظهار مُبدِّل التطبيقات app switcher</string>
     <string name="settings_show_ecosystem_apps_summary">مقترحات بتطبيقات من نكست كلاود في شريط التصفح navigation heading</string>
     <string name="settings_swipe_actions">إجراءات السحب</string>
+    <string name="settings_swipe_actions_summary">أضف إلى المفضلة أو احذف الملاحظات بالسحب</string>
     <string name="settings_theme_title">السمة</string>
     <string name="settings_wifi_only">المزامنة فقط على الواي فاي</string>
     <string name="share">مُشارَكة</string>
@@ -387,7 +404,10 @@
     <string name="today">اليوم</string>
     <string name="unlock_notes">فتح قفل الملاحظات</string>
     <string name="username">اسم المستخدم</string>
+    <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
+    <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">تعذّرت استعادة النسخة</string>
+    <string name="version_restore_failed_unsupported">استعادة النسخة غير مدعومة: يرجى ترقية تطبيق Nextcloud Files</string>
     <string name="version_restored">تمّت استعادة النسخة</string>
     <string name="welcome_text">مرحبًا بك في %1$s</string>
     <string name="whats_your_status">ماهي حالتك؟</string>
