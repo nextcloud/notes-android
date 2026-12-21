@@ -80,6 +80,14 @@ android {
         }
     }
 
+    sourceSets {
+        conscryptFlavors.forEach { flavor ->
+            named(flavor) {
+                kotlin.directories += "src/conscrypt/kotlin"
+            }
+        }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
