@@ -296,7 +296,7 @@
     <string name="oneHour">1 час</string>
     <string name="online">В сети</string>
     <string name="online_status">Онлайн подключения</string>
-    <string name="pin_to_homescreen">Введите PIN-код для домашнего экрана</string>
+    <string name="pin_to_homescreen">Закрепить на главном экране</string>
     <string name="placeholder_filename">Заметка.md</string>
     <string name="pref_value_font_normal">Обычный</string>
     <string name="pref_value_lock">Защита паролем</string>
