@@ -14,6 +14,8 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val conscryptFlavors = listOf("generic", "dev", "qa")
+
 android {
     namespace = "it.niedermann.owncloud.notes"
     compileSdk = 37
@@ -78,6 +80,14 @@ android {
         }
     }
 
+    sourceSets {
+        conscryptFlavors.forEach { flavor ->
+            named(flavor) {
+                kotlin.directories += "src/conscrypt/kotlin"
+            }
+        }
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -134,6 +144,8 @@ dependencies {
 
     implementation(libs.nextcloud.android.common.ui)
     implementation(libs.nextcloud.android.common.core)
+
+    conscryptFlavors.forEach { add("${it}Implementation", libs.conscrypt.android) }
 
     implementation(libs.nextcloud.single.sign.on)
 
