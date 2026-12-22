@@ -56,6 +56,9 @@ public class NotesApplication extends Application {
             WebView.setWebContentsDebuggingEnabled(true);
         }
         directEditingWebViewProvider = new DirectEditingWebViewProvider(this);
+        if (prefs.getBoolean(getString(R.string.pref_key_enable_direct_edit), true)) {
+            directEditingWebViewProvider.preload();
+        }
         registerFilesAppType();
     }
 

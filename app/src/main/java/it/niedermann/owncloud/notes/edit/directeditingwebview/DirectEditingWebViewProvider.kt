@@ -20,15 +20,20 @@ import it.niedermann.owncloud.notes.R
 val Context.directEditingWebViewProvider: DirectEditingWebViewProvider
     get() = (applicationContext as NotesApplication).directEditingWebViewProvider
 
-class DirectEditingWebViewProvider(appContext: Context) {
+class DirectEditingWebViewProvider(private val appContext: Context) {
     private val mobileInterface = DirectEditingMobileInterface()
-    private val webView = create(appContext)
+    private var webView: WebView? = null
+
+    fun preload() {
+        getOrCreate()
+    }
 
     fun attach(
         container: ViewGroup,
         client: WebViewClient,
         listener: DirectEditingMobileInterface.Listener,
     ): WebView {
+        val webView = getOrCreate()
         (webView.parent as? ViewGroup)?.removeView(webView)
         (webView.context as MutableContextWrapper).baseContext = container.context
         webView.webViewClient = client
@@ -39,6 +44,7 @@ class DirectEditingWebViewProvider(appContext: Context) {
 
     @SuppressLint("ClickableViewAccessibility")
     fun detach(container: ViewGroup) {
+        val webView = webView ?: return
         if (webView.parent !== container) return
         container.removeView(webView)
         webView.setOnTouchListener(null)
@@ -47,8 +53,10 @@ class DirectEditingWebViewProvider(appContext: Context) {
         (webView.context as MutableContextWrapper).baseContext = container.context.applicationContext
     }
 
+    private fun getOrCreate(): WebView = webView ?: create().also { webView = it }
+
     @SuppressLint("SetJavaScriptEnabled")
-    private fun create(appContext: Context): WebView = WebView(MutableContextWrapper(appContext)).apply {
+    private fun create(): WebView = WebView(MutableContextWrapper(appContext)).apply {
         settings.run {
             setSupportZoom(true)
             builtInZoomControls = true
