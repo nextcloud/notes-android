@@ -301,9 +301,9 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
         mainViewModel.getNavigationCategories().observe(this, navigationItems -> this.adapterCategories.setItems(navigationItems));
         mainViewModel.getCurrentAccount().observe(this, (nextAccount) -> {
             BrandedSnackbar.onCurrentAccountChanged(nextAccount);
+            ((NotesApplication) getApplication()).getDirectEditingWebViewProvider().preloadIfAvailable(nextAccount);
             fabCreate.hide();
-            Glide
-                    .with(this)
+            Glide.with(this)
                     .load(nextAccount.getUrl() + "/index.php/avatar/" + Uri.encode(nextAccount.getUserName()) + "/64")
                     .placeholder(R.drawable.ic_account_circle_grey_24dp)
                     .error(R.drawable.ic_account_circle_grey_24dp)

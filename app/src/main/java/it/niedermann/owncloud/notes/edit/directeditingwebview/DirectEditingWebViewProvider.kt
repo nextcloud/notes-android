@@ -13,9 +13,11 @@ import android.view.ViewGroup
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.preference.PreferenceManager
 import it.niedermann.owncloud.notes.BuildConfig
 import it.niedermann.owncloud.notes.NotesApplication
 import it.niedermann.owncloud.notes.R
+import it.niedermann.owncloud.notes.persistence.entity.Account
 
 val Context.directEditingWebViewProvider: DirectEditingWebViewProvider
     get() = (applicationContext as NotesApplication).directEditingWebViewProvider
@@ -24,7 +26,8 @@ class DirectEditingWebViewProvider(private val appContext: Context) {
     private val mobileInterface = DirectEditingMobileInterface()
     private var webView: WebView? = null
 
-    fun preload() {
+    fun preloadIfAvailable(account: Account) {
+        if (!account.isDirectEditingAvailable || !isEnabledInSettings()) return
         getOrCreate()
     }
 
@@ -52,6 +55,9 @@ class DirectEditingWebViewProvider(private val appContext: Context) {
         mobileInterface.listener = null
         (webView.context as MutableContextWrapper).baseContext = container.context.applicationContext
     }
+
+    private fun isEnabledInSettings(): Boolean = PreferenceManager.getDefaultSharedPreferences(appContext)
+        .getBoolean(appContext.getString(R.string.pref_key_enable_direct_edit), true)
 
     private fun getOrCreate(): WebView = webView ?: create().also { webView = it }
 
