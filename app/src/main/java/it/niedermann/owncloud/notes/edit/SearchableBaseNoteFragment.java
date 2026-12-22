@@ -21,7 +21,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.content.ContextCompat;
-import androidx.preference.PreferenceManager;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -120,19 +119,14 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     }
 
     private boolean checkDirectEditingAvailableAndEnabled() {
-        // Check availability
         try {
             final SingleSignOnAccount ssoAccount = SingleAccountHelper.getCurrentSingleSignOnAccount(requireContext());
             final Account localAccount = repo.getAccountByName(ssoAccount.name);
-            if (localAccount == null || !localAccount.isDirectEditingAvailable())
-                return false;
+            return DirectEditingExtensionsKt.isDirectEditingEnabled(localAccount, requireContext());
         } catch (NextcloudFilesAppAccountNotFoundException | NoCurrentAccountSelectedException e) {
             Log.w(TAG, "checkDirectEditingAvailable: ", e);
             return false;
         }
-        // Check if enabled in settings
-        final var sp = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext());
-        return sp.getBoolean(getString(R.string.pref_key_enable_direct_edit), true);
     }
 
     @Override
