@@ -266,7 +266,7 @@
     <string name="note_share_activity_icon_content_description">pictogram voor delen</string>
     <string name="note_share_activity_more_icon_content_description">meer-pictogram voor delen</string>
     <string name="note_share_activity_resharing_not_allowed">Beleid of rechten staan opnieuw delen niet toe</string>
-    <string name="note_share_activity_search_text">Naam, Federated Cloud ID of e-mailadres…</string>
+    <string name="note_share_activity_search_text">Naam, gefedereerde cloud-ID of e-mailadres…</string>
     <string name="note_share_activity_send_copy_to">Kopie sturen naar</string>
     <string name="note_share_activity_share_icon_content_description">pictogram voor delen</string>
     <string name="note_share_activity_share_link">Link delen</string>
