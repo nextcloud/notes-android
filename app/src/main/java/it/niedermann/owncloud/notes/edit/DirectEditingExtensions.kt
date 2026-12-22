@@ -11,7 +11,7 @@ import androidx.preference.PreferenceManager
 import it.niedermann.owncloud.notes.R
 import it.niedermann.owncloud.notes.persistence.entity.Account
 
-fun Account?.isDirectEditingEnabled(context: Context): Boolean {
+fun Account?.directEdit(context: Context): Boolean {
     if (this == null || !isDirectEditingAvailable) return false
 
     return PreferenceManager.getDefaultSharedPreferences(context.applicationContext)

@@ -241,12 +241,12 @@ public class EditNoteActivity extends LockedActivity implements BaseNoteFragment
         final var prefValueDirectEdit = getString(R.string.pref_value_mode_direct_edit);
 
         final Note note = noteId > 0 ? repo.getNoteById(noteId) : null;
-        final String storedMode = note == null ? null : note.getNoteMode();
-        if (storedMode != null) {
-            if (storedMode.equals(prefValueDirectEdit) && !isDirectEditingEnabled(accountId)) {
+        final String inAppEdit = note == null ? null : note.getNoteMode();
+        if (inAppEdit != null) {
+            if (inAppEdit.equals(prefValueDirectEdit) && !isDirectEditingEnabled(accountId)) {
                 return defaultMode;
             }
-            return storedMode;
+            return inAppEdit;
         }
 
         final var prefKeyNoteMode = getString(R.string.pref_key_note_mode);
