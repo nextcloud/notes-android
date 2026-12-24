@@ -29,6 +29,7 @@
     <string name="action_edit_save">Guardar</string>
     <string name="action_favorite">Añadir a favoritos</string>
     <string name="action_formatting_help">Formato</string>
+    <string name="action_note_deleted">Eliminado %1$s</string>
     <string name="action_search">Buscar</string>
     <string name="action_see_details">Detalles</string>
     <string name="action_settings">Configuraciones</string>

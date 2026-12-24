@@ -40,6 +40,7 @@
     <string name="action_trashbin">Notas borradas</string>
     <string name="action_uncategorized">Sin categoría</string>
     <string name="action_undo">Deshacer</string>
+    <string name="action_unfavorite">Quitar de favoritos</string>
     <string name="activities_favorite">Favorito</string>
     <string name="activities_no_results">No hay eventos como adiciones, cambios y compartidos todavía.</string>
     <string name="activities_title">Actividades</string>
@@ -232,6 +233,7 @@
     <string name="note_share_activity_subject_shared_with_you">\"%1$s\" ha sido compartido contigo</string>
     <string name="note_share_detail_activity_cancel">Cancelar</string>
     <string name="note_share_detail_activity_common_confirm">Confirmar</string>
+    <string name="note_share_detail_activity_common_next">Siguiente</string>
     <string name="note_share_detail_activity_hint_name">Nombre</string>
     <string name="note_share_detail_activity_hint_note">Nota</string>
     <string name="note_share_detail_activity_label_empty">La etiqueta no puede estar vacía</string>

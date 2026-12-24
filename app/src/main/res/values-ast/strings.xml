@@ -24,6 +24,7 @@
     <string name="action_edit_save">Guardar</string>
     <string name="action_favorite">Meter en Favoritos</string>
     <string name="action_formatting_help">Formatu</string>
+    <string name="action_note_deleted">Desanicióse %1$s</string>
     <string name="action_search">Buscar</string>
     <string name="action_see_details">Detalles</string>
     <string name="action_settings">Configuración</string>
@@ -219,6 +220,7 @@
     <string name="simple_more">Más</string>
     <string name="simple_move">Mover</string>
     <string name="simple_next">Siguiente</string>
+    <string name="simple_other">Otra</string>
     <string name="simple_prev">Anterior</string>
     <string name="simple_remove">Quitar</string>
     <string name="simple_security">Seguranza</string>
