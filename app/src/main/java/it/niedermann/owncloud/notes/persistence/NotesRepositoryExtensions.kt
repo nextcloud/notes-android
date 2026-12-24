@@ -13,16 +13,28 @@ import it.niedermann.owncloud.notes.shared.util.NoteUtil
 
 private val remoteIdLock = Any()
 
+/**
+ * @return the ID of the local note if the remote note has been created from this device in the meantime
+ */
 @WorkerThread
-fun NotesRepository.addPulledNote(accountId: Long, remoteNote: Note) = synchronized(remoteIdLock) {
-    if (getLocalIdByRemoteId(accountId, requireNotNull(remoteNote.remoteId)) == null) {
+fun NotesRepository.addPulledNote(accountId: Long, remoteNote: Note): Long? = synchronized(remoteIdLock) {
+    val localId = getLocalIdByRemoteId(accountId, requireNotNull(remoteNote.remoteId))
+    if (localId == null) {
         addNote(accountId, remoteNote)
     }
+    localId
 }
 
 @WorkerThread
-fun NotesRepository.markAsCreated(localNote: Note, remoteNote: Note) {
-    assignRemoteId(localNote, requireNotNull(remoteNote.remoteId))
+fun NotesRepository.markAsCreated(localNote: Note, createdNote: Note) = synchronized(remoteIdLock) {
+    val remoteId = requireNotNull(createdNote.remoteId)
+    val pulledCopy = getLocalIdByRemoteId(localNote.accountId, remoteId)
+        ?.let { getNoteById(it) }
+        ?.takeIf { it.status == DBStatus.VOID }
+    pulledCopy?.let { deleteByNoteId(it.id, DBStatus.VOID) }
+    updateRemoteId(localNote.id, remoteId)
+
+    val remoteNote = pulledCopy ?: createdNote
     updateIfNotModifiedLocallyDuringSync(
         localNote.id,
         requireNotNull(remoteNote.modified).timeInMillis,
@@ -35,9 +47,4 @@ fun NotesRepository.markAsCreated(localNote: Note, remoteNote: Note) {
         localNote.category,
         localNote.favorite
     )
-}
-
-private fun NotesRepository.assignRemoteId(localNote: Note, remoteId: Long) = synchronized(remoteIdLock) {
-    getLocalIdByRemoteId(localNote.accountId, remoteId)?.let { pulledCopy -> deleteByNoteId(pulledCopy, DBStatus.VOID) }
-    updateRemoteId(localNote.id, remoteId)
 }

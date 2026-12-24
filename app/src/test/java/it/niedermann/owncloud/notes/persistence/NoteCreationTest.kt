@@ -9,6 +9,7 @@ package it.niedermann.owncloud.notes.persistence
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.nextcloud.android.sso.api.ParsedResponse
 import it.niedermann.owncloud.notes.persistence.entity.Account
 import it.niedermann.owncloud.notes.persistence.entity.Note
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
@@ -132,13 +133,44 @@ class NoteCreationTest {
         assertEquals(mapOf(REMOTE_ID to note.id), repo.getIdMap(note.accountId))
     }
 
+    @Test
+    fun textPulledAfterCreationIsStored() {
+        serverResponds.countDown()
+        createInEditor()
+        val account = db.accountDao.getAccountById(note.accountId)
+
+        RemoteNotesMerger(repo, account).merge(ParsedResponse.of(listOf(remoteNote("Newer text"))), emptyMap())
+
+        assertEquals("Newer text", repo.getNoteById(note.id).content)
+    }
+
+    @Test
+    fun textPulledDuringCreationIsStored() {
+        val editor = thread { createInEditor() }
+        assertTrue(requestSent.await(TIMEOUT_SECONDS, TimeUnit.SECONDS))
+        repo.addPulledNote(note.accountId, remoteNote("Newer text"))
+
+        finish(editor)
+
+        assertEquals("Newer text", repo.getNoteById(note.id).content)
+    }
+
+    @Test
+    fun duplicateRemoteIdDoesNotBreakPull() {
+        repo.updateRemoteId(note.id, REMOTE_ID)
+        repo.addNote(note.accountId, remoteNote())
+
+        assertEquals(1, repo.getIdMap(note.accountId).size)
+    }
+
     private fun createInEditor() = NoteCreation.createOnce(repo, notesApi, note.id)
 
     private fun newNote() = Note(null, Calendar.getInstance(), "Title", CONTENT, "", false, null).apply {
         status = DBStatus.LOCAL_EDITED
     }
 
-    private fun remoteNote() = Note(REMOTE_ID, Calendar.getInstance(), "Title", CONTENT, "", false, "etag")
+    private fun remoteNote(content: String = CONTENT) =
+        Note(REMOTE_ID, Calendar.getInstance(), "Title", content, "", false, "etag")
 
     private fun pushInSync() = NoteCreation.pushOnce(repo, note) {
         repo.markAsCreated(it, requireNotNull(notesApi.createNote(it).execute().body()))
