@@ -6,88 +6,39 @@
  */
 package it.niedermann.owncloud.notes.edit
 
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Looper
 import android.view.View
-import androidx.preference.PreferenceManager
-import androidx.room.Room
-import androidx.test.core.app.ApplicationProvider
+import android.widget.TextView
+import androidx.core.view.isVisible
 import com.nextcloud.android.sso.api.ParsedResponse
-import com.nextcloud.android.sso.helper.SingleAccountHelper
-import com.nextcloud.android.sso.model.SingleSignOnAccount
 import io.reactivex.Observable
 import io.reactivex.plugins.RxJavaPlugins
 import io.reactivex.schedulers.TestScheduler
+import io.reactivex.subjects.PublishSubject
 import it.niedermann.owncloud.notes.R
-import it.niedermann.owncloud.notes.persistence.NotesDatabase
-import it.niedermann.owncloud.notes.persistence.NotesRepository
-import it.niedermann.owncloud.notes.persistence.NotesTestingUtil
-import it.niedermann.owncloud.notes.persistence.createRepositoryWithoutSync
-import it.niedermann.owncloud.notes.persistence.notesApiCache
-import it.niedermann.owncloud.notes.persistence.replaceRepositoryInstance
-import it.niedermann.owncloud.notes.persistence.entity.Account
 import it.niedermann.owncloud.notes.persistence.entity.Note
-import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
-import it.niedermann.owncloud.notes.shared.model.Capabilities
 import it.niedermann.owncloud.notes.shared.model.DBStatus
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito.mock
-import org.mockito.Mockito.mockingDetails
 import org.mockito.Mockito.`when`
-import org.robolectric.Robolectric
+import org.mockito.Mockito.mockingDetails
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
-import retrofit2.Call
 import retrofit2.Response
 import java.io.IOException
-import java.util.Calendar
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
-class NoteDirectEditFragmentTest {
-
-    private val context: Context = ApplicationProvider.getApplicationContext()
-    private val richMode = context.getString(R.string.pref_value_mode_direct_edit)
-    private val notesApi = mock(NotesAPI::class.java)
-    private lateinit var db: NotesDatabase
-    private lateinit var repo: NotesRepository
-    private lateinit var account: Account
-    private var controller: ActivityController<EditNoteActivity>? = null
-
-    @Before
-    fun setUp() {
-        db = Room.inMemoryDatabaseBuilder(context, NotesDatabase::class.java).allowMainThreadQueries().build()
-        repo = createRepositoryWithoutSync(context, db)
-        replaceRepositoryInstance(repo)
-        notesApiCache()[ACCOUNT_NAME] = notesApi
-
-        val capabilities = Capabilities().apply { isDirectEditingAvailable = true }
-        val accountId = db.accountDao.insert(Account(SERVER_URL, "test", ACCOUNT_NAME, null, capabilities))
-        account = db.accountDao.getAccountById(accountId)
-        NotesTestingUtil.mockSingleSignOn(SingleSignOnAccount(ACCOUNT_NAME, "test", "1337", SERVER_URL, ""))
-        SingleAccountHelper.commitCurrentAccount(context, ACCOUNT_NAME)
-    }
-
-    @After
-    fun tearDown() {
-        controller?.pause()?.stop()?.destroy()
-        notesApiCache().remove(ACCOUNT_NAME)
-        replaceRepositoryInstance(null)
-        db.close()
-        RxJavaPlugins.reset()
-    }
+class NoteDirectEditFragmentTest : DirectEditTest() {
 
     @Test
     fun newNoteIsNotPushedAgainAfterSuccessfulCreation() {
@@ -244,52 +195,71 @@ class NoteDirectEditFragmentTest {
         awaitPlainEditor(activity, REMOTE_CONTENT)
     }
 
-    private fun mockFailingCreation() {
-        val call = mockCall()
-        `when`(call.execute()).thenThrow(IOException("offline"))
-        `when`(notesApi.createNote(any())).thenReturn(call)
+    @Test
+    fun noteCreatedInPlainEditorCanReturnFromRichEditor() {
+        mockSuccessfulCreation()
+        val activity = openNewNote(mode = context.getString(R.string.pref_value_mode_edit))
+        awaitPlainEditor(activity, LOCAL_CONTENT)
+        val note = repo.getLocalModifiedNotes(account.id).single()
+        repo.updateRemoteId(note.id, REMOTE_ID)
+        activity.findViewById<TextView>(R.id.editContent).append("!")
+        activity.changeMode(BaseNoteFragment.NoteFragmentListener.Mode.DIRECT_EDIT, false)
+        await("load error") { activity.snackbarAction() != null }
+        activity.callFromRichEditor("loaded")
+
+        activity.findViewById<View>(R.id.plain_editing_fab).performClick()
+        activity.callFromRichEditor("close")
+
+        awaitPlainEditor(activity, REMOTE_CONTENT)
     }
 
-    private fun mockSuccessfulCreation(content: String = LOCAL_CONTENT) {
-        val call = mockCall()
-        `when`(call.execute()).thenReturn(Response.success(remoteNote(content)))
-        `when`(notesApi.createNote(any())).thenReturn(call)
-        `when`(notesApi.getNote(REMOTE_ID)).thenReturn(Observable.just(ParsedResponse.of(remoteNote(REMOTE_CONTENT))))
+    @Test
+    fun hangingFetchShowsErrorUntilServerResponds() {
+        val timeouts = TestScheduler()
+        RxJavaPlugins.setComputationSchedulerHandler { timeouts }
+        mockSuccessfulCreation()
+        val response = PublishSubject.create<ParsedResponse<Note>>()
+        `when`(notesApi.getNote(REMOTE_ID)).thenReturn(response)
+        val activity = openNewNote()
+        await("load error") { activity.snackbarAction() != null }
+        timeouts.advanceTimeBy(9, TimeUnit.SECONDS)
+        activity.callFromRichEditor("loaded")
+        await("dismissed error") { activity.snackbarAction() == null }
+
+        activity.findViewById<View>(R.id.plain_editing_fab).performClick()
+        activity.callFromRichEditor("close")
+        await("request") { response.hasObservers() }
+        timeouts.advanceTimeBy(9, TimeUnit.SECONDS)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertNull(activity.snackbarAction())
+        timeouts.advanceTimeBy(1, TimeUnit.SECONDS)
+        switchToPlainEditing(activity)
+        timeouts.advanceTimeBy(10, TimeUnit.SECONDS)
+        await("error") { activity.snackbarAction() != null }
+        response.onNext(ParsedResponse.of(remoteNote(REMOTE_CONTENT)))
+        response.onComplete()
+
+        awaitPlainEditor(activity, REMOTE_CONTENT)
+        await("dismissed error") { activity.snackbarAction() == null }
     }
 
-    private fun remoteNote(content: String) =
-        Note(REMOTE_ID, Calendar.getInstance(), "Title", content, "", false, "etag-$content")
+    @Test
+    fun repeatedSwitchDoesNotCancelHangingFetch() {
+        val timeouts = TestScheduler()
+        RxJavaPlugins.setComputationSchedulerHandler { timeouts }
+        mockSuccessfulCreation()
+        val response = PublishSubject.create<ParsedResponse<Note>>()
+        `when`(notesApi.getNote(REMOTE_ID)).thenReturn(response, Observable.never())
+        val activity = openNewNote()
+        await("load error") { activity.snackbarAction() != null }
+        switchToPlainEditing(activity)
+        await("request") { response.hasObservers() }
+        timeouts.advanceTimeBy(10, TimeUnit.SECONDS)
+        await("error") { activity.snackbarAction() != null }
 
-    @Suppress("UNCHECKED_CAST")
-    private fun mockCall(): Call<Note> = mock(Call::class.java) as Call<Note>
+        switchToPlainEditing(activity)
+        response.onError(IOException("timeout"))
 
-    private fun localNote() = Note(null, Calendar.getInstance(), "Title", LOCAL_CONTENT, "", false, null).apply {
-        status = DBStatus.LOCAL_EDITED
-    }
-
-    private fun openExistingNote(noteId: Long) = launch(
-        Intent(context, EditNoteActivity::class.java)
-            .putExtra(EditNoteActivity.PARAM_NOTE_ID, noteId)
-            .putExtra(EditNoteActivity.PARAM_ACCOUNT_ID, account.id)
-    )
-
-    private fun openNewNote(content: String = LOCAL_CONTENT): EditNoteActivity {
-        PreferenceManager.getDefaultSharedPreferences(context).edit()
-            .putString(context.getString(R.string.pref_key_note_mode), richMode)
-            .commit()
-        return launch(
-            Intent(context, EditNoteActivity::class.java).putExtra(EditNoteActivity.PARAM_CONTENT, content)
-        )
-    }
-
-    private fun launch(intent: Intent): EditNoteActivity =
-        Robolectric.buildActivity(EditNoteActivity::class.java, intent).also { controller = it }.setup().get()
-
-    companion object {
-        private const val ACCOUNT_NAME = "test@example.org"
-        private const val SERVER_URL = "https://example.org"
-        private const val REMOTE_ID = 42L
-        private const val LOCAL_CONTENT = "Local text"
-        private const val REMOTE_CONTENT = "Text from the rich editor"
+        awaitPlainEditor(activity, LOCAL_CONTENT)
     }
 }

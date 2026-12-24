@@ -33,6 +33,7 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.utils.Log_OC
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import it.niedermann.owncloud.notes.BuildConfig
 import it.niedermann.owncloud.notes.R
@@ -61,6 +62,8 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private var switchToEditPending = false
     private var editorLoaded = false
     private var loadError: Snackbar? = null
+    private var loadTimeout: Disposable? = null
+    private var contentFetch: Disposable? = null
 
     val account: SingleSignOnAccount by lazy {
         SingleAccountHelper.getCurrentSingleSignOnAccount(
@@ -138,20 +141,28 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     override fun onDestroyView() {
         super.onDestroyView()
         disposables.dispose()
+        loadError?.dismiss()
         binding?.noteWebview?.destroy()
         _binding = null
     }
 
     override fun onResume() {
         super.onResume()
+        showErrorAfterTimeout(R.string.direct_editing_error)
+    }
+
+    private fun showErrorAfterTimeout(@StringRes message: Int) {
+        loadTimeout?.dispose()
         val timeoutDisposable = Single.just(Unit)
             .delay(LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .map {
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { _ ->
                 if (binding?.noteWebview?.isVisible == false) {
-                    Log.w(TAG, "Editor not loaded after $LOAD_TIMEOUT_SECONDS seconds")
-                    handleLoadError()
+                    Log.w(TAG, "Still loading after $LOAD_TIMEOUT_SECONDS seconds")
+                    handleLoadError(message)
                 }
-            }.subscribe()
+            }
+        loadTimeout = timeoutDisposable
         disposables.add(timeoutDisposable)
     }
 
@@ -163,6 +174,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
         }
 
         Log.d(TAG, "onNoteLoaded() called")
+        activity?.intent?.putExtra(PARAM_NOTE_ID, note.id)
         val newNoteParam = arguments?.getSerializable(PARAM_NEWNOTE) as Note?
         if (newNoteParam != null || note.remoteId == null) {
             createAndLoadNote(note)
@@ -173,7 +185,6 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private fun createAndLoadNote(newNote: Note) {
         Log.d(TAG, "createAndLoadNote() called")
-        activity?.intent?.putExtra(PARAM_NOTE_ID, newNote.id)
         val noteCreateDisposable = Single
             .create { emitter ->
                 // not interrupted on dispose, otherwise the remote ID of the created note is lost
@@ -401,6 +412,11 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
         }
 
         toggleLoadingUI(true)
+        showErrorAfterTimeout(R.string.error_sync_server_unreachable)
+        if (contentFetch?.isDisposed == false) {
+            return
+        }
+
         val updateDisposable = Single.just(note.remoteId)
             .map { remoteId ->
                 val newNote = notesApi.getNote(remoteId).singleOrError().blockingGet().response
@@ -419,6 +435,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
                     listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
                 }
             })
+        contentFetch = updateDisposable
         disposables.add(updateDisposable)
     }
 
@@ -429,6 +446,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private fun onLoaded() {
         Log.d(TAG, "onLoaded: note loaded")
         editorLoaded = true
+        loadTimeout?.dispose()
         loadError?.dismiss()
         toggleLoadingUI(false)
     }
