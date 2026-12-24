@@ -8,6 +8,7 @@ package it.niedermann.owncloud.notes.persistence
 
 import android.content.Context
 import com.google.common.util.concurrent.MoreExecutors
+import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
 import org.mockito.Mockito.mock
 import java.util.concurrent.ExecutorService
 
@@ -24,3 +25,13 @@ fun createRepositoryWithoutSync(context: Context, db: NotesDatabase): NotesRepos
     ).apply { isAccessible = true }
         .newInstance(context, db, executor, inactiveSyncExecutor, executor, ApiProvider.getInstance())
 }
+
+fun replaceRepositoryInstance(repo: NotesRepository?) {
+    NotesRepository::class.java.getDeclaredField("instance").apply { isAccessible = true }.set(null, repo)
+}
+
+@Suppress("UNCHECKED_CAST")
+fun notesApiCache(): MutableMap<String, NotesAPI> =
+    ApiProvider::class.java.getDeclaredField("API_CACHE_NOTES")
+        .apply { isAccessible = true }
+        .get(null) as MutableMap<String, NotesAPI>

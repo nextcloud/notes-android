@@ -46,6 +46,7 @@ import it.niedermann.owncloud.notes.persistence.NoteCreation
 import it.niedermann.owncloud.notes.persistence.entity.Note
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
 import it.niedermann.owncloud.notes.shared.model.ApiVersion
+import it.niedermann.owncloud.notes.shared.model.DBStatus
 import it.niedermann.owncloud.notes.shared.model.ISyncCallback
 import it.niedermann.owncloud.notes.shared.util.ExtendedFabUtil
 import it.niedermann.owncloud.notes.shared.util.rx.DisposableSet
@@ -59,6 +60,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private val disposables: DisposableSet = DisposableSet()
     private var switchToEditPending = false
     private var editorLoaded = false
+    private var loadError: Snackbar? = null
 
     val account: SingleSignOnAccount by lazy {
         SingleAccountHelper.getCurrentSingleSignOnAccount(
@@ -171,6 +173,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private fun createAndLoadNote(newNote: Note) {
         Log.d(TAG, "createAndLoadNote() called")
+        activity?.intent?.putExtra(PARAM_NOTE_ID, newNote.id)
         val noteCreateDisposable = Single
             .create { emitter ->
                 // not interrupted on dispose, otherwise the remote ID of the created note is lost
@@ -185,7 +188,6 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ createdNote ->
                 note = createdNote
-                activity?.intent?.putExtra(PARAM_NOTE_ID, createdNote.id)
                 loadNoteInWebView(createdNote)
             }, { throwable ->
                 handleLoadError()
@@ -234,6 +236,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
             }
 
             snackbar.show()
+            loadError = snackbar
         }
     }
 
@@ -383,13 +386,17 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     }
 
     private fun changeToEditMode() {
-        if (note == null) {
-            Log.d(TAG, "note is null, cant edit")
+        val storedNote = note?.let { repo.getNoteById(it.id) }
+        if (storedNote == null) {
+            Log.d(TAG, "note does not exist, cant edit")
             return
         }
 
-        if (note.remoteId == null) {
-            listener?.changeMode(NoteFragmentListener.Mode.EDIT, false)
+        note = storedNote
+        val existsOnServer = note.remoteId != null
+        val hasUnsyncedText = !editorLoaded && note.status == DBStatus.LOCAL_EDITED
+        if (!existsOnServer || hasUnsyncedText) {
+            listener?.changeMode(NoteFragmentListener.Mode.EDIT, existsOnServer)
             return
         }
 
@@ -422,6 +429,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private fun onLoaded() {
         Log.d(TAG, "onLoaded: note loaded")
         editorLoaded = true
+        loadError?.dismiss()
         toggleLoadingUI(false)
     }
 

@@ -9,10 +9,7 @@ package it.niedermann.owncloud.notes.edit
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Looper
 import android.view.View
-import android.webkit.WebView
-import android.widget.TextView
 import androidx.preference.PreferenceManager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -23,11 +20,12 @@ import io.reactivex.Observable
 import io.reactivex.plugins.RxJavaPlugins
 import io.reactivex.schedulers.TestScheduler
 import it.niedermann.owncloud.notes.R
-import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.NotesDatabase
 import it.niedermann.owncloud.notes.persistence.NotesRepository
 import it.niedermann.owncloud.notes.persistence.NotesTestingUtil
 import it.niedermann.owncloud.notes.persistence.createRepositoryWithoutSync
+import it.niedermann.owncloud.notes.persistence.notesApiCache
+import it.niedermann.owncloud.notes.persistence.replaceRepositoryInstance
 import it.niedermann.owncloud.notes.persistence.entity.Account
 import it.niedermann.owncloud.notes.persistence.entity.Note
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
@@ -61,6 +59,7 @@ import java.util.concurrent.TimeUnit
 class NoteDirectEditFragmentTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
+    private val richMode = context.getString(R.string.pref_value_mode_direct_edit)
     private val notesApi = mock(NotesAPI::class.java)
     private lateinit var db: NotesDatabase
     private lateinit var repo: NotesRepository
@@ -71,7 +70,7 @@ class NoteDirectEditFragmentTest {
     fun setUp() {
         db = Room.inMemoryDatabaseBuilder(context, NotesDatabase::class.java).allowMainThreadQueries().build()
         repo = createRepositoryWithoutSync(context, db)
-        setStaticField(NotesRepository::class.java, "instance", repo)
+        replaceRepositoryInstance(repo)
         notesApiCache()[ACCOUNT_NAME] = notesApi
 
         val capabilities = Capabilities().apply { isDirectEditingAvailable = true }
@@ -85,7 +84,7 @@ class NoteDirectEditFragmentTest {
     fun tearDown() {
         controller?.pause()?.stop()?.destroy()
         notesApiCache().remove(ACCOUNT_NAME)
-        setStaticField(NotesRepository::class.java, "instance", null)
+        replaceRepositoryInstance(null)
         db.close()
         RxJavaPlugins.reset()
     }
@@ -124,7 +123,7 @@ class NoteDirectEditFragmentTest {
     fun existingNoteOpensInPlainEditorAfterFailedCreation() {
         mockFailingCreation()
         val note = repo.addNote(account.id, localNote())
-        repo.updateNoteMode(note.id, context.getString(R.string.pref_value_mode_direct_edit))
+        repo.updateNoteMode(note.id, richMode)
         val activity = openExistingNote(note.id)
 
         switchToPlainEditing(activity)
@@ -139,6 +138,20 @@ class NoteDirectEditFragmentTest {
     fun newNoteKeepsItsTextInPlainEditorAfterFailedCreation() {
         mockFailingCreation()
         val activity = openNewNote()
+
+        switchToPlainEditing(activity)
+
+        awaitPlainEditor(activity, LOCAL_CONTENT)
+        val storedNote = repo.getLocalModifiedNotes(account.id).single()
+        assertEquals(context.getString(R.string.pref_value_mode_edit), storedNote.noteMode)
+    }
+
+    @Test
+    fun unsyncedTextIsNotReplacedByServerContentIfRichEditorFails() {
+        mockSuccessfulCreation()
+        val note = repo.addNote(account.id, localNote().apply { remoteId = REMOTE_ID })
+        repo.updateNoteMode(note.id, richMode)
+        val activity = openExistingNote(note.id)
 
         switchToPlainEditing(activity)
 
@@ -175,9 +188,10 @@ class NoteDirectEditFragmentTest {
         val fetch = notesApi.getNote(REMOTE_ID)
         `when`(notesApi.getNote(REMOTE_ID)).thenReturn(Observable.error(IOException("offline")))
         val activity = openNewNote("")
-        await("created note") { activity.intent.hasExtra(EditNoteActivity.PARAM_NOTE_ID) }
+        await("created note") { activity.snackbarAction() != null }
 
         activity.callFromRichEditor("loaded")
+        await("dismissed error") { activity.snackbarAction() == null }
         activity.findViewById<View>(R.id.plain_editing_fab).performClick()
         activity.callFromRichEditor("close")
         await("error") { activity.snackbarAction() != null }
@@ -200,10 +214,34 @@ class NoteDirectEditFragmentTest {
         await("error without switch") { activity.snackbarAction()?.text?.toString() == label }
     }
 
-    private fun EditNoteActivity.callFromRichEditor(function: String) {
-        val webView = shadowOf(findViewById<WebView>(R.id.note_webview))
-        val callbacks = webView.getJavascriptInterface("DirectEditingMobileInterface")
-        callbacks.javaClass.getMethod(function).apply { isAccessible = true }.invoke(callbacks)
+    @Test
+    fun serverContentIsFetchedIfLocalTextIsUnchanged() {
+        mockSuccessfulCreation()
+        val note = repo.addNote(account.id, localNote().apply { remoteId = REMOTE_ID })
+        repo.updateNoteMode(note.id, richMode)
+        val activity = openExistingNote(note.id)
+        await("load error") { activity.snackbarAction() != null }
+        db.noteDao.updateStatus(note.id, DBStatus.LOCAL_FAVORITED)
+
+        switchToPlainEditing(activity)
+
+        awaitPlainEditor(activity, REMOTE_CONTENT)
+    }
+
+    @Test
+    fun noteSyncedAfterFailedCreationOpensWithServerContent() {
+        mockFailingCreation()
+        val note = repo.addNote(account.id, localNote())
+        repo.updateNoteMode(note.id, richMode)
+        val activity = openExistingNote(note.id)
+        await("load error") { activity.snackbarAction() != null }
+        mockSuccessfulCreation()
+        repo.updateRemoteId(note.id, REMOTE_ID)
+        db.noteDao.updateStatus(note.id, DBStatus.VOID)
+
+        switchToPlainEditing(activity)
+
+        awaitPlainEditor(activity, REMOTE_CONTENT)
     }
 
     private fun mockFailingCreation() {
@@ -237,10 +275,7 @@ class NoteDirectEditFragmentTest {
 
     private fun openNewNote(content: String = LOCAL_CONTENT): EditNoteActivity {
         PreferenceManager.getDefaultSharedPreferences(context).edit()
-            .putString(
-                context.getString(R.string.pref_key_note_mode),
-                context.getString(R.string.pref_value_mode_direct_edit)
-            )
+            .putString(context.getString(R.string.pref_key_note_mode), richMode)
             .commit()
         return launch(
             Intent(context, EditNoteActivity::class.java).putExtra(EditNoteActivity.PARAM_CONTENT, content)
@@ -250,47 +285,11 @@ class NoteDirectEditFragmentTest {
     private fun launch(intent: Intent): EditNoteActivity =
         Robolectric.buildActivity(EditNoteActivity::class.java, intent).also { controller = it }.setup().get()
 
-    private fun switchToPlainEditing(activity: EditNoteActivity) {
-        val label = context.getString(R.string.switch_to_plain_editing)
-        await("error with switch to plain editing") { activity.snackbarAction()?.text?.toString() == label }
-        activity.snackbarAction()?.performClick()
-    }
-
-    private fun EditNoteActivity.snackbarAction(): TextView? =
-        findViewById(com.google.android.material.R.id.snackbar_action)
-
-    private fun awaitPlainEditor(activity: EditNoteActivity, expectedContent: String) {
-        await("plain editor with \"$expectedContent\"") {
-            activity.findViewById<TextView>(R.id.editContent)?.text?.toString() == expectedContent
-        }
-    }
-
-    private fun await(description: String, condition: () -> Boolean) {
-        val deadline = System.currentTimeMillis() + TIMEOUT_MILLIS
-        while (!condition() && System.currentTimeMillis() < deadline) {
-            shadowOf(Looper.getMainLooper()).idle()
-            Thread.sleep(POLL_MILLIS)
-        }
-        assertTrue("Timed out waiting for $description", condition())
-    }
-
-    @Suppress("UNCHECKED_CAST")
-    private fun notesApiCache(): MutableMap<String, NotesAPI> =
-        ApiProvider::class.java.getDeclaredField("API_CACHE_NOTES")
-            .apply { isAccessible = true }
-            .get(null) as MutableMap<String, NotesAPI>
-
-    private fun setStaticField(type: Class<*>, name: String, value: Any?) {
-        type.getDeclaredField(name).apply { isAccessible = true }.set(null, value)
-    }
-
     companion object {
         private const val ACCOUNT_NAME = "test@example.org"
         private const val SERVER_URL = "https://example.org"
         private const val REMOTE_ID = 42L
         private const val LOCAL_CONTENT = "Local text"
         private const val REMOTE_CONTENT = "Text from the rich editor"
-        private const val TIMEOUT_MILLIS = 10_000L
-        private const val POLL_MILLIS = 20L
     }
 }
