@@ -24,6 +24,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ScrollView
+import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import com.google.android.material.snackbar.Snackbar
 import com.nextcloud.android.common.ui.theme.utils.ColorRole
@@ -32,6 +33,7 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.utils.Log_OC
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import it.niedermann.owncloud.notes.BuildConfig
 import it.niedermann.owncloud.notes.R
@@ -58,6 +60,8 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private val disposables: DisposableSet = DisposableSet()
     private var switchToEditPending = false
+    private var noteCreation: Disposable? = null
+    private var editorLoaded = false
 
     val account: SingleSignOnAccount by lazy {
         SingleAccountHelper.getCurrentSingleSignOnAccount(
@@ -189,12 +193,14 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ createdNote ->
+                note = createdNote
+                activity?.intent?.putExtra(PARAM_NOTE_ID, createdNote.id)
                 loadNoteInWebView(createdNote)
             }, { throwable ->
-                note = null
                 handleLoadError()
                 Log.e(TAG, "createAndLoadNote:", throwable)
             })
+        noteCreation = noteCreateDisposable
         disposables.add(noteCreateDisposable)
     }
 
@@ -219,15 +225,15 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
         }
     }
 
-    private fun handleLoadError() {
+    private fun handleLoadError(@StringRes message: Int = R.string.direct_editing_error) {
         binding?.run {
             val snackbar = BrandedSnackbar.make(
                 plainEditingFab,
-                getString(R.string.direct_editing_error),
+                getString(message),
                 Snackbar.LENGTH_INDEFINITE,
             )
 
-            if (note != null) {
+            if (note != null && note.id > 0) {
                 snackbar.setAction(R.string.switch_to_plain_editing) {
                     changeToEditMode()
                 }
@@ -387,8 +393,13 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     }
 
     private fun changeToEditMode() {
-        if (note == null || note.remoteId == null) {
-            Log.d(TAG, "note is null, cant edit")
+        if (note == null || noteCreation?.isDisposed == false) {
+            Log.d(TAG, "note is null or still being created, cant edit")
+            return
+        }
+
+        if (note.remoteId == null) {
+            listener?.changeMode(NoteFragmentListener.Mode.EDIT, false)
             return
         }
 
@@ -405,7 +416,11 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
                 listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
             }, { throwable ->
                 Log.e(TAG, "changeToEditMode: ", throwable)
-                listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
+                if (editorLoaded) {
+                    handleLoadError(R.string.error_sync_server_unreachable)
+                } else {
+                    listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
+                }
             })
         disposables.add(updateDisposable)
     }
@@ -416,6 +431,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private fun onLoaded() {
         Log.d(TAG, "onLoaded: note loaded")
+        editorLoaded = true
         toggleLoadingUI(false)
     }
 
