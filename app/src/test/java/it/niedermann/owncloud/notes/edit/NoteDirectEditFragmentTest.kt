@@ -16,7 +16,6 @@ import android.widget.TextView
 import androidx.preference.PreferenceManager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import com.google.common.util.concurrent.MoreExecutors
 import com.nextcloud.android.sso.api.ParsedResponse
 import com.nextcloud.android.sso.helper.SingleAccountHelper
 import com.nextcloud.android.sso.model.SingleSignOnAccount
@@ -28,6 +27,7 @@ import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.NotesDatabase
 import it.niedermann.owncloud.notes.persistence.NotesRepository
 import it.niedermann.owncloud.notes.persistence.NotesTestingUtil
+import it.niedermann.owncloud.notes.persistence.createRepositoryWithoutSync
 import it.niedermann.owncloud.notes.persistence.entity.Account
 import it.niedermann.owncloud.notes.persistence.entity.Note
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
@@ -54,7 +54,6 @@ import retrofit2.Response
 import java.io.IOException
 import java.util.Calendar
 import java.util.concurrent.CountDownLatch
-import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
@@ -71,7 +70,7 @@ class NoteDirectEditFragmentTest {
     @Before
     fun setUp() {
         db = Room.inMemoryDatabaseBuilder(context, NotesDatabase::class.java).allowMainThreadQueries().build()
-        repo = createRepository()
+        repo = createRepositoryWithoutSync(context, db)
         setStaticField(NotesRepository::class.java, "instance", repo)
         notesApiCache()[ACCOUNT_NAME] = notesApi
 
@@ -100,14 +99,14 @@ class NoteDirectEditFragmentTest {
     }
 
     @Test
-    fun switchToPlainEditorHasToWaitForRunningCreation() {
+    fun hangingCreationDoesNotBlockPlainEditorAndIsCompletedLater() {
         val timeouts = TestScheduler()
         RxJavaPlugins.setComputationSchedulerHandler { timeouts }
         val serverResponds = CountDownLatch(1)
         val call = mockCall()
         `when`(call.execute()).thenAnswer {
             serverResponds.await()
-            throw IOException("timeout")
+            Response.success(remoteNote(LOCAL_CONTENT))
         }
         `when`(notesApi.createNote(any())).thenReturn(call)
         val activity = openNewNote()
@@ -115,12 +114,10 @@ class NoteDirectEditFragmentTest {
 
         timeouts.advanceTimeBy(1, TimeUnit.MINUTES)
         switchToPlainEditing(activity)
-        await("dismissed error") { activity.snackbarAction() == null }
-        assertNull(activity.findViewById(R.id.editContent))
-        serverResponds.countDown()
-        switchToPlainEditing(activity)
-
         awaitPlainEditor(activity, LOCAL_CONTENT)
+        serverResponds.countDown()
+
+        await("stored remote ID") { repo.getNoteByRemoteId(REMOTE_ID)?.status == DBStatus.VOID }
     }
 
     @Test
@@ -275,20 +272,6 @@ class NoteDirectEditFragmentTest {
             Thread.sleep(POLL_MILLIS)
         }
         assertTrue("Timed out waiting for $description", condition())
-    }
-
-    private fun createRepository(): NotesRepository {
-        val executor = MoreExecutors.newDirectExecutorService()
-        val inactiveSyncExecutor = mock(ExecutorService::class.java)
-        return NotesRepository::class.java.getDeclaredConstructor(
-            Context::class.java,
-            NotesDatabase::class.java,
-            ExecutorService::class.java,
-            ExecutorService::class.java,
-            ExecutorService::class.java,
-            ApiProvider::class.java
-        ).apply { isAccessible = true }
-            .newInstance(context, db, executor, inactiveSyncExecutor, executor, ApiProvider.getInstance())
     }
 
     @Suppress("UNCHECKED_CAST")

@@ -50,7 +50,7 @@ class RemoteNotesMerger(private val repo: NotesRepository, private val localAcco
         val label = "remote note ${remoteNote.remoteId} \"${remoteNote.title}\""
         if (!idMap.containsKey(remoteNote.remoteId)) {
             Log.d(TAG, "  → $label is new, creating local note")
-            repo.addNote(localAccount.id, remoteNote)
+            repo.addPulledNote(localAccount.id, remoteNote)
             return
         }
 

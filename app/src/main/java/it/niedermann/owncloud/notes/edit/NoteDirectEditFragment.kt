@@ -33,7 +33,6 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.utils.Log_OC
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import it.niedermann.owncloud.notes.BuildConfig
 import it.niedermann.owncloud.notes.R
@@ -43,14 +42,13 @@ import it.niedermann.owncloud.notes.branding.BrandingUtil
 import it.niedermann.owncloud.notes.databinding.FragmentNoteDirectEditBinding
 import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.DirectEditingRepository
+import it.niedermann.owncloud.notes.persistence.NoteCreation
 import it.niedermann.owncloud.notes.persistence.entity.Note
-import it.niedermann.owncloud.notes.persistence.markAsCreated
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
 import it.niedermann.owncloud.notes.shared.model.ApiVersion
 import it.niedermann.owncloud.notes.shared.model.ISyncCallback
 import it.niedermann.owncloud.notes.shared.util.ExtendedFabUtil
 import it.niedermann.owncloud.notes.shared.util.rx.DisposableSet
-import okio.IOException
 import java.util.concurrent.TimeUnit
 
 class NoteDirectEditFragment : BaseNoteFragment(), Branded {
@@ -60,7 +58,6 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private val disposables: DisposableSet = DisposableSet()
     private var switchToEditPending = false
-    private var noteCreation: Disposable? = null
     private var editorLoaded = false
 
     val account: SingleSignOnAccount by lazy {
@@ -175,22 +172,16 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private fun createAndLoadNote(newNote: Note) {
         Log.d(TAG, "createAndLoadNote() called")
         val noteCreateDisposable = Single
-            .fromCallable {
-                try {
-                    val response = notesApi.createNote(newNote).execute()
-                    response.body()
-                } catch (e: IOException) {
-                    Log_OC.w(TAG, "Cant able to create a note: $e")
-                    null
+            .create { emitter ->
+                // not interrupted on dispose, otherwise the remote ID of the created note is lost
+                executor.execute {
+                    try {
+                        emitter.onSuccess(NoteCreation.createOnce(repo, notesApi, newNote.id))
+                    } catch (e: Exception) {
+                        emitter.tryOnError(e)
+                    }
                 }
             }
-            .flatMap { createdNote ->
-                createdNote?.let {
-                    repo.markAsCreated(newNote, it)
-                    Single.fromCallable { repo.getNoteById(newNote.id) }
-                }
-            }
-            .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ createdNote ->
                 note = createdNote
@@ -200,7 +191,6 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
                 handleLoadError()
                 Log.e(TAG, "createAndLoadNote:", throwable)
             })
-        noteCreation = noteCreateDisposable
         disposables.add(noteCreateDisposable)
     }
 
@@ -393,8 +383,8 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     }
 
     private fun changeToEditMode() {
-        if (note == null || noteCreation?.isDisposed == false) {
-            Log.d(TAG, "note is null or still being created, cant edit")
+        if (note == null) {
+            Log.d(TAG, "note is null, cant edit")
             return
         }
 

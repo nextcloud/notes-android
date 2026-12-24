@@ -8,11 +8,21 @@ package it.niedermann.owncloud.notes.persistence
 
 import androidx.annotation.WorkerThread
 import it.niedermann.owncloud.notes.persistence.entity.Note
+import it.niedermann.owncloud.notes.shared.model.DBStatus
 import it.niedermann.owncloud.notes.shared.util.NoteUtil
+
+private val remoteIdLock = Any()
+
+@WorkerThread
+fun NotesRepository.addPulledNote(accountId: Long, remoteNote: Note) = synchronized(remoteIdLock) {
+    if (getLocalIdByRemoteId(accountId, requireNotNull(remoteNote.remoteId)) == null) {
+        addNote(accountId, remoteNote)
+    }
+}
 
 @WorkerThread
 fun NotesRepository.markAsCreated(localNote: Note, remoteNote: Note) {
-    updateRemoteId(localNote.id, remoteNote.remoteId)
+    assignRemoteId(localNote, requireNotNull(remoteNote.remoteId))
     updateIfNotModifiedLocallyDuringSync(
         localNote.id,
         requireNotNull(remoteNote.modified).timeInMillis,
@@ -25,4 +35,9 @@ fun NotesRepository.markAsCreated(localNote: Note, remoteNote: Note) {
         localNote.category,
         localNote.favorite
     )
+}
+
+private fun NotesRepository.assignRemoteId(localNote: Note, remoteId: Long) = synchronized(remoteIdLock) {
+    getLocalIdByRemoteId(localNote.accountId, remoteId)?.let { pulledCopy -> deleteByNoteId(pulledCopy, DBStatus.VOID) }
+    updateRemoteId(localNote.id, remoteId)
 }
