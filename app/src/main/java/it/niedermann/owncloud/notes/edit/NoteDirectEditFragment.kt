@@ -42,6 +42,7 @@ import it.niedermann.owncloud.notes.databinding.FragmentNoteDirectEditBinding
 import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.DirectEditingRepository
 import it.niedermann.owncloud.notes.persistence.entity.Note
+import it.niedermann.owncloud.notes.persistence.markAsCreated
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
 import it.niedermann.owncloud.notes.shared.model.ApiVersion
 import it.niedermann.owncloud.notes.shared.model.ISyncCallback
@@ -181,7 +182,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
             }
             .flatMap { createdNote ->
                 createdNote?.let {
-                    repo.updateRemoteId(newNote.id, it.remoteId)
+                    repo.markAsCreated(newNote, it)
                     Single.fromCallable { repo.getNoteById(newNote.id) }
                 }
             }
