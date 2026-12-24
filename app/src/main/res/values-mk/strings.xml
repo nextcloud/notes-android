@@ -25,6 +25,7 @@
     <string name="action_edit_save">Зачувај</string>
     <string name="action_favorite">Додади во фаворити</string>
     <string name="action_formatting_help">Форматирање</string>
+    <string name="action_note_deleted">Избришана %1$s</string>
     <string name="action_search">Барај</string>
     <string name="action_see_details">Детали</string>
     <string name="action_settings">Параметри</string>
