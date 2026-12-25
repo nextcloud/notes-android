@@ -19,12 +19,14 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.webkit.WebView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import com.nextcloud.android.sso.FilesAppTypeRegistry;
 import com.nextcloud.android.sso.model.FilesAppType;
 
 import it.niedermann.owncloud.notes.branding.BrandingUtil;
+import it.niedermann.owncloud.notes.edit.directeditingwebview.DirectEditingWebViewProvider;
 import it.niedermann.owncloud.notes.preferences.DarkModeSetting;
 import it.niedermann.owncloud.notes.shared.util.ConscryptInstaller;
 
@@ -39,6 +41,7 @@ public class NotesApplication extends Application {
     private static boolean isGridViewEnabled = false;
     private static boolean isSwipeEnabled = true;
     private static BrandingUtil brandingUtil;
+    private DirectEditingWebViewProvider directEditingWebViewProvider;
 
     @Override
     public void onCreate() {
@@ -54,6 +57,7 @@ public class NotesApplication extends Application {
         if (BuildConfig.DEBUG) {
             WebView.setWebContentsDebuggingEnabled(true);
         }
+        directEditingWebViewProvider = new DirectEditingWebViewProvider(this);
         registerFilesAppType();
     }
 
@@ -66,6 +70,11 @@ public class NotesApplication extends Application {
         }
 
         FilesAppTypeRegistry.getInstance().init(new FilesAppType(packageId, accountType, FilesAppType.Stage.PROD));
+    }
+
+    @NonNull
+    public DirectEditingWebViewProvider getDirectEditingWebViewProvider() {
+        return directEditingWebViewProvider;
     }
 
     public static BrandingUtil brandingUtil() {
