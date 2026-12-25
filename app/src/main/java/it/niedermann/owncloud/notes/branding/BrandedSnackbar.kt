@@ -56,10 +56,11 @@ object BrandedSnackbar {
 
     @JvmStatic
     fun showSyncError(activity: FragmentActivity, view: View, anchor: View, exceptions: Collection<Throwable>) {
-        val reason = SyncErrorMessage(exceptions).reasonOf()
+        val syncError = SyncErrorMessage(exceptions)
+        val reason = syncError.reasonOf()
         if (reason == SyncFailureReason.ACCOUNT_REMOVED && isCurrentAccountAvailable(activity)) return
 
-        val snackbar = make(view, reason.text(view.context), reason.snackbarDuration())
+        val snackbar = make(view, reason.text(view.context, syncError), reason.snackbarDuration())
             .setTextMaxLines(SYNC_ERROR_MAX_LINES)
             .setAnchorView(anchor)
         when (reason) {
@@ -89,8 +90,9 @@ object BrandedSnackbar {
     fun showSyncError(activity: FragmentActivity, view: View, anchor: View, exception: Throwable) =
         showSyncError(activity, view, anchor, listOf(exception))
 
-    private fun SyncFailureReason.text(context: Context): CharSequence = when (this) {
+    private fun SyncFailureReason.text(context: Context, syncError: SyncErrorMessage): CharSequence = when (this) {
         SyncFailureReason.ACCOUNT_REMOVED -> context.getString(message, currentAccount?.userName)
+        SyncFailureReason.LOCKED -> syncError.lockedNotesText(context)
         else -> context.getText(message)
     }
 
