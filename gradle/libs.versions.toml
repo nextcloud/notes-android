@@ -10,7 +10,7 @@ ksp = "2.3.12"
 nextcloudAndroidLibrary = "2.27.0"
 nextcloudAndroidCommon = "e6e3f8af69ae1f77158c671b24652172cff69fad"
 nextcloudSingleSignOn = { strictly = "9e9ccdc177" }
-niedermannAndroidCommons = "1.1.1"
+niedermannAndroidCommons = "1.1.4"
 niedermannNextcloudCommons = "2.6.0"
 
 desugarJdkLibs = "2.1.5"
