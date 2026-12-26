@@ -11,6 +11,7 @@ import android.graphics.Color;
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import com.owncloud.android.lib.resources.shares.OCShare;
@@ -46,6 +47,8 @@ public class Capabilities implements Serializable {
     private boolean isReSharingAllowed;
     private int defaultPermission = OCShare.NO_PERMISSION;
     private Boolean userStatusSupportsBusy = null;
+    @Ignore
+    private boolean userStatusAvailable = false;
 
     public boolean isReSharingAllowed() {
         return isReSharingAllowed;
@@ -153,6 +156,14 @@ public class Capabilities implements Serializable {
 
     public void setDirectEditingAvailable(boolean directEditingAvailable) {
         this.directEditingAvailable = directEditingAvailable;
+    }
+
+    public boolean isUserStatusAvailable() {
+        return userStatusAvailable;
+    }
+
+    public void setUserStatusAvailable(boolean userStatusAvailable) {
+        this.userStatusAvailable = userStatusAvailable;
     }
 
     public boolean isUserStatusSupportsBusy() {

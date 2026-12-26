@@ -112,9 +112,11 @@ public class AccountSwitcherDialog extends BrandedDialogFragment {
                             binding.accountStatusEmoji.setVisibility(View.VISIBLE);
                             binding.accountStatusEmoji.setText(emoji);
                         } else {
-                            final var status = currentStatus.getStatus();
-                            binding.accountStatusIcon.setVisibility(View.VISIBLE);
-                            binding.accountStatusIcon.setImageResource(StatusTypeExtensionsKt.getImageResource(status));
+                            final var statusIcon = StatusTypeExtensionsKt.getImageResource(currentStatus.getStatus());
+                            if (statusIcon != null) {
+                                binding.accountStatusIcon.setVisibility(View.VISIBLE);
+                                binding.accountStatusIcon.setImageResource(statusIcon);
+                            }
                         }
                     });
                 }
@@ -149,6 +151,7 @@ public class AccountSwitcherDialog extends BrandedDialogFragment {
             binding.accountName.setText(currentLocalAccount.getDisplayName());
             binding.accountHost.setText(Uri.parse(currentLocalAccount.getUrl()).getHost());
             AvatarLoader.INSTANCE.load(requireContext(), binding.currentAccountItemAvatar, currentLocalAccount);
+            binding.statusView.setVisibility(currentLocalAccount.isUserStatusAvailable() ? View.VISIBLE : View.GONE);
             binding.accountLayout.setOnClickListener((v) -> dismiss());
 
             binding.onlineStatus.setOnClickListener(v -> showBottomSheetDialog(AccountSwitcherBottomSheetTag.ONLINE_STATUS));
