@@ -28,6 +28,7 @@
     <string name="action_create">פתק חדש</string>
     <string name="action_delete_note">מחיקת פתק</string>
     <string name="action_edit_save">שמירה</string>
+    <string name="action_favorite">הוספה למועדפים</string>
     <string name="action_formatting_help">עיצוב</string>
     <string name="action_note_deleted">%1$s נמחק</string>
     <string name="action_search">חיפוש</string>
@@ -38,6 +39,7 @@
     <string name="action_trashbin">פתקים שנמחקו</string>
     <string name="action_uncategorized">ללא קטגוריה</string>
     <string name="action_undo">ביטול</string>
+    <string name="action_unfavorite">הסרה מהמועדפים</string>
     <string name="activities_favorite">סימון כמועדף</string>
     <string name="activities_no_results">אין אירועים כמו תוספות, שינויים ושיתופים עדיין.</string>
     <string name="activities_title">פעילויות</string>
@@ -174,6 +176,7 @@
     <string name="note_share_activity_subject_shared_with_you">\"%1$s\" שותף אתך</string>
     <string name="note_share_detail_activity_cancel">ביטול</string>
     <string name="note_share_detail_activity_common_confirm">אישור</string>
+    <string name="note_share_detail_activity_common_next">הבא</string>
     <string name="note_share_detail_activity_hint_name">שם</string>
     <string name="note_share_detail_activity_hint_note">פתק</string>
     <string name="note_share_detail_activity_hint_password">ססמה</string>

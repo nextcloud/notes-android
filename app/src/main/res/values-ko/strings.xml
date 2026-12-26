@@ -28,6 +28,7 @@
     <string name="action_back">뒤로</string>
     <string name="action_create">새 메모</string>
     <string name="action_edit_save">저장</string>
+    <string name="action_favorite">즐겨찾기에 추가</string>
     <string name="action_formatting_help">서식</string>
     <string name="action_note_deleted">%1$s 삭제됨</string>
     <string name="action_search">검색</string>

@@ -174,7 +174,7 @@
     <string name="fontSize_medium">中</string>
     <string name="fontSize_small">小</string>
     <string name="formatting_help_cbf_body_1">筆記應用程式的主要設計目標是提供無干擾的工具，但您還是可以使用 Markdown 設定文字樣式。對於下面提到的各種示例，您可以使用捷徑，便無需輸入以下代碼即可設定文字樣式。</string>
-    <string name="formatting_help_cbf_body_2">只要選擇一些文字，或是在畫面上任一處點擊，就會跳出文字樣式選單，除了系統內建的操作%1$s、%2$s、%3$s，也包含其他操作，例如%4$s和%5$s。 </string>
+    <string name="formatting_help_cbf_body_2">只要選擇一些文字，或是在畫面上任一處點擊，就會跳出文字樣式選單，除了系統內建的操作%1$s、%2$s、%3$s，也包含其他操作，例如%4$s和%5$s。</string>
     <string name="formatting_help_cbf_title">文字樣式選單</string>
     <string name="formatting_help_checkboxes_body_1">若要建立一個核取方塊，請在列表後使用中括號</string>
     <string name="formatting_help_checkboxes_body_2">項目 1</string>
