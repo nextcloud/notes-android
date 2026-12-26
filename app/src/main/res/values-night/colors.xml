@@ -47,5 +47,7 @@
     <color name="category_border">@color/transparent</color>
 
     <color name="list_divider_background">#49454F</color>
+    <color name="diff_added_background">#1E3A26</color>
+    <color name="diff_removed_background">#4A1F1F</color>
 
 </resources>

@@ -7,11 +7,10 @@
  */
 package it.niedermann.owncloud.notes.activities.adapter
 
-import com.owncloud.android.lib.resources.files.model.FileVersion
-import it.niedermann.owncloud.notes.activities.adapter.model.Activity
+import it.niedermann.owncloud.notes.activities.repository.model.VersionReference
 
 interface OnActivityClickListener {
-    fun onActivityItemClick(activity: Activity)
-    fun onVersionItemClick(version: FileVersion)
+    fun onVersionItemClick(version: VersionReference)
+    fun onVersionRestoreClick(version: VersionReference)
     fun lastActivityReached()
 }

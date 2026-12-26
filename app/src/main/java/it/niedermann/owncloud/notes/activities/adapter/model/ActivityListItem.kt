@@ -8,8 +8,10 @@
 package it.niedermann.owncloud.notes.activities.adapter.model
 
 import android.content.Context
+import android.text.format.DateUtils
 import com.owncloud.android.lib.resources.files.model.FileVersion
 import it.niedermann.owncloud.notes.R
+import it.niedermann.owncloud.notes.activities.repository.model.VersionReference
 import it.niedermann.owncloud.notes.util.HumanReadableFormatter
 
 sealed class ActivityListItem : Comparable<ActivityListItem> {
@@ -17,6 +19,7 @@ sealed class ActivityListItem : Comparable<ActivityListItem> {
     abstract fun getTitle(): String?
     abstract fun getMessage(): String?
     open fun getIconUrl(): String? = null
+    open fun getExplicitDateTime(): String? = null
     open fun canBeRestored(): Boolean = false
 
     override fun compareTo(other: ActivityListItem): Int =
@@ -29,10 +32,20 @@ sealed class ActivityListItem : Comparable<ActivityListItem> {
         override fun getIconUrl(): String? = activity.icon
     }
 
-    data class FileVersionItem(val context: Context, val fileVersion: FileVersion) : ActivityListItem() {
+    data class FileVersionItem(
+        val context: Context,
+        val fileVersion: FileVersion,
+        val kind: VersionKind
+    ) : ActivityListItem() {
         override fun getTimestamp(): Long = fileVersion.modifiedTimestamp
-        override fun getTitle(): String = context.getString(R.string.new_version_was_created)
-        override fun getMessage(): String = HumanReadableFormatter.formatBytes(fileVersion.fileLength) ?: ""
-        override fun canBeRestored(): Boolean = true
+        override fun getTitle(): String = context.getString(kind.title)
+        override fun getMessage(): String = HumanReadableFormatter.formatBytes(fileVersion.fileLength).orEmpty()
+        override fun getExplicitDateTime(): String = DateUtils.formatDateTime(
+            context,
+            getTimestamp(),
+            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
+        )
+        override fun canBeRestored(): Boolean = kind != VersionKind.CURRENT
+        fun toReference(): VersionReference = VersionReference.of(fileVersion, kind)
     }
 }
