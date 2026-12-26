@@ -234,19 +234,19 @@ public class EditNoteActivity extends LockedActivity implements BaseNoteFragment
     /**
      * Returns the preferred mode for the note. Checks the per-note stored mode first, then falls
      * back to the global preference. If the mode is "remember last" the last mode is returned.
-     * If the mode is "direct edit" and the account does not support direct edit, edit mode is returned.
+     * If the mode is "direct edit" but the account or the user settings disable it, edit mode is returned.
      */
     private String getPreferenceMode(long accountId, long noteId) {
         final var defaultMode = getString(R.string.pref_value_mode_edit);
         final var prefValueDirectEdit = getString(R.string.pref_value_mode_direct_edit);
 
         final Note note = noteId > 0 ? repo.getNoteById(noteId) : null;
-        final String storedMode = note == null ? null : note.getNoteMode();
-        if (storedMode != null) {
-            if (storedMode.equals(prefValueDirectEdit) && !isDirectEditingAvailable(accountId)) {
+        final String inAppEdit = note == null ? null : note.getNoteMode();
+        if (inAppEdit != null) {
+            if (inAppEdit.equals(prefValueDirectEdit) && !isDirectEditingEnabled(accountId)) {
                 return defaultMode;
             }
-            return storedMode;
+            return inAppEdit;
         }
 
         final var prefKeyNoteMode = getString(R.string.pref_key_note_mode);
@@ -263,16 +263,15 @@ public class EditNoteActivity extends LockedActivity implements BaseNoteFragment
             effectiveMode = defaultMode;
         }
 
-        if (effectiveMode.equals(prefValueDirectEdit) && !isDirectEditingAvailable(accountId)) {
+        if (effectiveMode.equals(prefValueDirectEdit) && !isDirectEditingEnabled(accountId)) {
             effectiveMode = defaultMode;
         }
 
         return effectiveMode;
     }
 
-    private boolean isDirectEditingAvailable(long accountId) {
-        final Account account = repo.getAccountById(accountId);
-        return account != null && account.isDirectEditingAvailable();
+    private boolean isDirectEditingEnabled(long accountId) {
+        return DirectEditingExtensionsKt.isDirectEditingEnabled(repo.getAccountById(accountId), this);
     }
 
     private BaseNoteFragment getNoteFragment(long accountId, long noteId, final @Nullable String modePref) {
