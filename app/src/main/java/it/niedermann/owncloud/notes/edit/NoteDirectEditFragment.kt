@@ -24,6 +24,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ScrollView
+import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import com.google.android.material.snackbar.Snackbar
 import com.nextcloud.android.common.ui.theme.utils.ColorRole
@@ -32,6 +33,7 @@ import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.utils.Log_OC
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 import it.niedermann.owncloud.notes.BuildConfig
 import it.niedermann.owncloud.notes.R
@@ -41,13 +43,14 @@ import it.niedermann.owncloud.notes.branding.BrandingUtil
 import it.niedermann.owncloud.notes.databinding.FragmentNoteDirectEditBinding
 import it.niedermann.owncloud.notes.persistence.ApiProvider
 import it.niedermann.owncloud.notes.persistence.DirectEditingRepository
+import it.niedermann.owncloud.notes.persistence.NoteCreation
 import it.niedermann.owncloud.notes.persistence.entity.Note
 import it.niedermann.owncloud.notes.persistence.sync.NotesAPI
 import it.niedermann.owncloud.notes.shared.model.ApiVersion
+import it.niedermann.owncloud.notes.shared.model.DBStatus
 import it.niedermann.owncloud.notes.shared.model.ISyncCallback
 import it.niedermann.owncloud.notes.shared.util.ExtendedFabUtil
 import it.niedermann.owncloud.notes.shared.util.rx.DisposableSet
-import okio.IOException
 import java.util.concurrent.TimeUnit
 
 class NoteDirectEditFragment : BaseNoteFragment(), Branded {
@@ -57,6 +60,10 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private val disposables: DisposableSet = DisposableSet()
     private var switchToEditPending = false
+    private var editorLoaded = false
+    private var loadError: Snackbar? = null
+    private var loadTimeout: Disposable? = null
+    private var contentFetch: Disposable? = null
 
     val account: SingleSignOnAccount by lazy {
         SingleAccountHelper.getCurrentSingleSignOnAccount(
@@ -134,20 +141,28 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     override fun onDestroyView() {
         super.onDestroyView()
         disposables.dispose()
+        loadError?.dismiss()
         binding?.noteWebview?.destroy()
         _binding = null
     }
 
     override fun onResume() {
         super.onResume()
+        showErrorAfterTimeout(R.string.direct_editing_error)
+    }
+
+    private fun showErrorAfterTimeout(@StringRes message: Int) {
+        loadTimeout?.dispose()
         val timeoutDisposable = Single.just(Unit)
             .delay(LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .map {
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe { _ ->
                 if (binding?.noteWebview?.isVisible == false) {
-                    Log.w(TAG, "Editor not loaded after $LOAD_TIMEOUT_SECONDS seconds")
-                    handleLoadError()
+                    Log.w(TAG, "Still loading after $LOAD_TIMEOUT_SECONDS seconds")
+                    handleLoadError(message)
                 }
-            }.subscribe()
+            }
+        loadTimeout = timeoutDisposable
         disposables.add(timeoutDisposable)
     }
 
@@ -159,6 +174,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
         }
 
         Log.d(TAG, "onNoteLoaded() called")
+        activity?.intent?.putExtra(PARAM_NOTE_ID, note.id)
         val newNoteParam = arguments?.getSerializable(PARAM_NEWNOTE) as Note?
         if (newNoteParam != null || note.remoteId == null) {
             createAndLoadNote(note)
@@ -170,27 +186,21 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     private fun createAndLoadNote(newNote: Note) {
         Log.d(TAG, "createAndLoadNote() called")
         val noteCreateDisposable = Single
-            .fromCallable {
-                try {
-                    val response = notesApi.createNote(newNote).execute()
-                    response.body()
-                } catch (e: IOException) {
-                    Log_OC.w(TAG, "Cant able to create a note: $e")
-                    null
+            .create { emitter ->
+                // not interrupted on dispose, otherwise the remote ID of the created note is lost
+                executor.execute {
+                    try {
+                        emitter.onSuccess(NoteCreation.createOnce(repo, notesApi, newNote.id))
+                    } catch (e: Exception) {
+                        emitter.tryOnError(e)
+                    }
                 }
             }
-            .flatMap { createdNote ->
-                createdNote?.let {
-                    repo.updateRemoteId(newNote.id, it.remoteId)
-                    Single.fromCallable { repo.getNoteById(newNote.id) }
-                }
-            }
-            .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ createdNote ->
+                note = createdNote
                 loadNoteInWebView(createdNote)
             }, { throwable ->
-                note = null
                 handleLoadError()
                 Log.e(TAG, "createAndLoadNote:", throwable)
             })
@@ -218,15 +228,15 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
         }
     }
 
-    private fun handleLoadError() {
+    private fun handleLoadError(@StringRes message: Int = R.string.direct_editing_error) {
         binding?.run {
             val snackbar = BrandedSnackbar.make(
                 plainEditingFab,
-                getString(R.string.direct_editing_error),
+                getString(message),
                 Snackbar.LENGTH_INDEFINITE,
             )
 
-            if (note != null) {
+            if (note != null && note.id > 0) {
                 snackbar.setAction(R.string.switch_to_plain_editing) {
                     changeToEditMode()
                 }
@@ -237,6 +247,7 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
             }
 
             snackbar.show()
+            loadError = snackbar
         }
     }
 
@@ -386,12 +397,26 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
     }
 
     private fun changeToEditMode() {
-        if (note == null || note.remoteId == null) {
-            Log.d(TAG, "note is null, cant edit")
+        val storedNote = note?.let { repo.getNoteById(it.id) }
+        if (storedNote == null) {
+            Log.d(TAG, "note does not exist, cant edit")
+            return
+        }
+
+        note = storedNote
+        val existsOnServer = note.remoteId != null
+        val hasUnsyncedText = !editorLoaded && note.status == DBStatus.LOCAL_EDITED
+        if (!existsOnServer || hasUnsyncedText) {
+            listener?.changeMode(NoteFragmentListener.Mode.EDIT, existsOnServer)
             return
         }
 
         toggleLoadingUI(true)
+        showErrorAfterTimeout(R.string.error_sync_server_unreachable)
+        if (contentFetch?.isDisposed == false) {
+            return
+        }
+
         val updateDisposable = Single.just(note.remoteId)
             .map { remoteId ->
                 val newNote = notesApi.getNote(remoteId).singleOrError().blockingGet().response
@@ -404,8 +429,13 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
                 listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
             }, { throwable ->
                 Log.e(TAG, "changeToEditMode: ", throwable)
-                listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
+                if (editorLoaded) {
+                    handleLoadError(R.string.error_sync_server_unreachable)
+                } else {
+                    listener?.changeMode(NoteFragmentListener.Mode.EDIT, true)
+                }
             })
+        contentFetch = updateDisposable
         disposables.add(updateDisposable)
     }
 
@@ -415,6 +445,9 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
 
     private fun onLoaded() {
         Log.d(TAG, "onLoaded: note loaded")
+        editorLoaded = true
+        loadTimeout?.dispose()
+        loadError?.dismiss()
         toggleLoadingUI(false)
     }
 

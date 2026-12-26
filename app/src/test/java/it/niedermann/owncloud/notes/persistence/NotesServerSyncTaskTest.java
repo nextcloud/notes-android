@@ -80,8 +80,10 @@ public class NotesServerSyncTaskTest {
 
     @Test
     public void testPushLocalChanges() {
+        final var newNote = new Note(1, null, Calendar.getInstance(), "Does not has a remoteId yet, therefore", "This note should be created on the server", "", false, "1", LOCAL_EDITED, 0, "", 0);
+        when(repo.getNoteById(newNote.getId())).thenReturn(newNote);
         when(repo.getLocalModifiedNotes(anyLong())).thenReturn(Arrays.asList(
-                new Note(1, null, Calendar.getInstance(), "Does not has a remoteId yet, therefore", "This note should be created on the server", "", false, "1", LOCAL_EDITED, 0, "", 0),
+                newNote,
                 new Note(1, 2L, Calendar.getInstance(), "Has already a remoteId, therefore", "This note should be updated on the server", "", false, "1", LOCAL_EDITED, 0, "", 0),
                 new Note(1, 3L, Calendar.getInstance(), "Was only favorited, therefore", "This favorite should be updated on the server", "", true, "1", LOCAL_FAVORITED, 0, "", 0)
         ));
@@ -98,6 +100,7 @@ public class NotesServerSyncTaskTest {
         when(account.getModified()).thenReturn(Calendar.getInstance());
         when(repo.getAccountById(anyLong())).thenReturn(account);
         when(repo.getIdMap(anyLong())).thenReturn(Map.of(1000L, 1L, 2000L, 2L));
+        when(repo.getLocalIdByRemoteId(anyLong(), anyLong())).thenReturn(null);
         when(repo.updateIfNotModifiedLocallyAndAnyRemoteColumnHasChanged(anyLong(), anyLong(), anyString(), anyBoolean(), anyString(), anyString(), anyString(), anyString())).thenReturn(1);
         when(notesAPI.getNotes(any(), any())).thenReturn(Observable.just(ParsedResponse.of(Arrays.asList(
                 new Note(0, 1000L, Calendar.getInstance(), "RemoteId is in the idMap, therefore", "This note should be updated locally", "", false, "1", VOID, 0, "", 0),
