@@ -24,6 +24,7 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ScrollView
+import androidx.activity.OnBackPressedCallback
 import androidx.core.view.isVisible
 import com.google.android.material.snackbar.Snackbar
 import com.nextcloud.android.common.ui.theme.utils.ColorRole
@@ -128,6 +129,33 @@ class NoteDirectEditFragment : BaseNoteFragment(), Branded {
                 changeToEditMode()
             }
             // if result is OK, switch will be handled by JS interface callback
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    closeViaEditor()
+                }
+            },
+        )
+    }
+
+    private fun closeViaEditor() {
+        val webView = binding?.noteWebview
+        if (webView == null) {
+            close()
+            return
+        }
+        webView.evaluateJavascript(JS_CLOSE) { result ->
+            if (result.replace("\"", "") != JS_RESULT_OK) {
+                Log.w(TAG, "Closing via JS failed: $result")
+                close()
+            }
+            // if result is OK, closing will be handled by JS interface callback
         }
     }
 
