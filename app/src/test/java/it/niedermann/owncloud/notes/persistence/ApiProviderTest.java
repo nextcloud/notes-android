@@ -97,4 +97,21 @@ public class ApiProviderTest {
         assertNotSame("After a manual invalidation, the returned Notes API will be a new instance",
                 newNotesAPI, apiProvider.getNotesAPI(ApplicationProvider.getApplicationContext(), ssoAccount, ApiVersion.API_VERSION_0_2));
     }
+
+    @Test
+    public void testGetFilesAPI() {
+        final var context = ApplicationProvider.getApplicationContext();
+        final var filesAPI = apiProvider.getFilesAPI(context, ssoAccount);
+
+        assertSame(filesAPI, apiProvider.getFilesAPI(context, ssoAccount));
+
+        apiProvider.invalidateAPICache(ssoAccount);
+
+        final var newFilesAPI = apiProvider.getFilesAPI(context, ssoAccount);
+        assertNotSame("After invalidating the cache of the account, a new API instance is returned", filesAPI, newFilesAPI);
+
+        apiProvider.invalidateAPICache();
+
+        assertNotSame("After invalidating the whole cache, a new API instance is returned", newFilesAPI, apiProvider.getFilesAPI(context, ssoAccount));
+    }
 }

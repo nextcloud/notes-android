@@ -186,6 +186,7 @@ public class ApiProvider {
         API_CACHE_NOTES.remove(ssoAccount.name);
         API_CACHE_OCS.remove(ssoAccount.name);
         API_CACHE_USER_STATUS.remove(ssoAccount.name);
+        API_CACHE_FILES.remove(ssoAccount.name);
         API_CACHE_FILES_SHARING.remove(ssoAccount.name);
         API_CACHE_ACTIVITIES.remove(ssoAccount.name);
         API_CACHE_VERSIONS.remove(ssoAccount.name);
@@ -208,6 +209,7 @@ public class ApiProvider {
         API_CACHE_NOTES.clear();
         API_CACHE_OCS.clear();
         API_CACHE_USER_STATUS.clear();
+        API_CACHE_FILES.clear();
         API_CACHE_FILES_SHARING.clear();
         API_CACHE_ACTIVITIES.clear();
         API_CACHE_VERSIONS.clear();
