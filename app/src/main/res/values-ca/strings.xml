@@ -86,7 +86,7 @@
     <string name="category_name">Nom de la categoria</string>
     <string name="category_password">Contrasenya</string>
     <string name="category_passwords">Contrasenyes</string>
-    <string name="category_play">Joguina</string>
+    <string name="category_play">Joc</string>
     <string name="category_present">Obsequi</string>
     <string name="category_presents">Obsequis</string>
     <string name="category_readonly">Només de lectura</string>
@@ -224,7 +224,7 @@
     <string name="link_share_allow_upload_and_editing">Permet la pujada i l\'edició</string>
     <string name="link_share_editing">Edició</string>
     <string name="link_share_file_drop">Tramesa de fitxers (només pujada)</string>
-    <string name="link_share_view_only">Només visualitació</string>
+    <string name="link_share_view_only">Només visualització</string>
     <string name="listview_no_content">Sense contingut</string>
     <string name="listview_updated_last_month">El mes passat</string>
     <string name="listview_updated_last_week">La setmana passada</string>
@@ -360,7 +360,7 @@
     <string name="share_permission_file_request">Sol·licitud de fitxer</string>
     <string name="share_permission_secure_file_drop">Dipòsit segur de fitxers</string>
     <string name="share_permission_unknown">Desconegut</string>
-    <string name="share_permission_view_only">Només visualitació</string>
+    <string name="share_permission_view_only">Només visualització</string>
     <string name="share_permissions">Permisos de compartició</string>
     <string name="share_remote_clarification">%1$s (remot)</string>
     <string name="share_room_clarification">%1$s(conversa)</string>
