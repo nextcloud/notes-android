@@ -27,8 +27,8 @@ public interface AccountDao {
     @Delete
     void deleteAccount(Account localAccount);
 
-    String getAccounts = "SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable FROM Account";
-    String getAccountById = "SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable FROM Account WHERE ID = :accountId";
+    String getAccounts = "SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable, userStatusAvailable FROM Account";
+    String getAccountById = "SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable, userStatusAvailable FROM Account WHERE ID = :accountId";
 
     @Query(getAccounts)
     LiveData<List<Account>> getAccounts$();
@@ -42,7 +42,7 @@ public interface AccountDao {
     @Query(getAccountById)
     Account getAccountById(long accountId);
 
-    @Query("SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable FROM Account WHERE ACCOUNTNAME = :accountName")
+    @Query("SELECT id, url, userName, accountName, eTag, modified, apiVersion, color, textColor, capabilitiesEtag, COALESCE(displayName, userName) as displayName, directEditingAvailable, userStatusAvailable FROM Account WHERE ACCOUNTNAME = :accountName")
     Account getAccountByName(String accountName);
 
     @Query("SELECT COUNT(*) FROM Account")
@@ -66,6 +66,6 @@ public interface AccountDao {
     @Query("UPDATE Account SET DISPLAYNAME = :displayName WHERE id = :id")
     void updateDisplayName(long id, @Nullable String displayName);
 
-    @Query("UPDATE Account SET directEditingAvailable = :available WHERE id = :id")
-    void updateDirectEditingAvailable(long id, boolean available);
+    @Query("UPDATE Account SET directEditingAvailable = :directEditingAvailable, userStatusAvailable = :userStatusAvailable WHERE id = :id")
+    void updateAvailableFeatures(long id, boolean directEditingAvailable, boolean userStatusAvailable);
 }

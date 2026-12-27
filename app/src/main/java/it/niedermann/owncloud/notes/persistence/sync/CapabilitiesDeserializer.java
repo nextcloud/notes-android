@@ -114,6 +114,7 @@ public class CapabilitiesDeserializer implements JsonDeserializer<Capabilities> 
             response.setDirectEditingAvailable(hasDirectEditingCapability(capabilities));
 
             if (capabilities.has(CAPABILITIES_USER_STATUS)) {
+                response.setUserStatusAvailable(true);
                 final var userStatus = capabilities.getAsJsonObject(CAPABILITIES_USER_STATUS);
                 if (userStatus.has(CAPABILITIES_SUPPORTS_BUSY)) {
                     final var userStatusSupportsBusy = userStatus.getAsJsonPrimitive(CAPABILITIES_SUPPORTS_BUSY);

@@ -7,7 +7,9 @@
 package it.niedermann.owncloud.notes.persistence;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import androidx.annotation.NonNull;
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
@@ -92,5 +94,18 @@ public class AccountDaoTest {
 
         db.getAccountDao().updateDisplayName(account.getId(), null);
         assertEquals("Should read userName in favor of displayName if displayName is NULL", "彼得", db.getAccountDao().getAccountById(account.getId()).getDisplayName());
+    }
+
+    @Test
+    public void updateAvailableFeatures() {
+        final var capabilities = new Capabilities();
+        capabilities.setUserStatusAvailable(true);
+        final var account = db.getAccountDao().getAccountById(db.getAccountDao().insert(new Account("https://äöüß.example.com", "彼得", "彼得@äöüß.example.com", null, capabilities)));
+        assertTrue(account.isUserStatusAvailable());
+        assertFalse(account.isDirectEditingAvailable());
+
+        db.getAccountDao().updateAvailableFeatures(account.getId(), true, false);
+        assertFalse(db.getAccountDao().getAccountById(account.getId()).isUserStatusAvailable());
+        assertTrue(db.getAccountDao().getAccountById(account.getId()).isDirectEditingAvailable());
     }
 }

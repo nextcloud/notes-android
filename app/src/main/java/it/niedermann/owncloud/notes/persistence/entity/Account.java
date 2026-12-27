@@ -61,6 +61,8 @@ public class Account implements Serializable {
     @Nullable
     private String displayName;
     private boolean directEditingAvailable;
+    @ColumnInfo(defaultValue = "1")
+    private boolean userStatusAvailable = true;
 
     public Account() {
         // Default constructor
@@ -78,6 +80,7 @@ public class Account implements Serializable {
         capabilitiesETag = capabilities.getETag();
         apiVersion = capabilities.getApiVersion();
         directEditingAvailable = capabilities.isDirectEditingAvailable();
+        userStatusAvailable = capabilities.isUserStatusAvailable();
         setColor(capabilities.getColor());
     }
 
@@ -189,6 +192,14 @@ public class Account implements Serializable {
         this.directEditingAvailable = directEditingAvailable;
     }
 
+    public boolean isUserStatusAvailable() {
+        return userStatusAvailable;
+    }
+
+    public void setUserStatusAvailable(boolean userStatusAvailable) {
+        this.userStatusAvailable = userStatusAvailable;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -207,7 +218,8 @@ public class Account implements Serializable {
             return false;
         if (!Objects.equals(capabilitiesETag, account.capabilitiesETag))
             return false;
-        return directEditingAvailable == account.directEditingAvailable;
+        if (directEditingAvailable != account.directEditingAvailable) return false;
+        return userStatusAvailable == account.userStatusAvailable;
     }
 
     @Override
@@ -223,6 +235,7 @@ public class Account implements Serializable {
         result = 31 * result + textColor;
         result = 31 * result + (capabilitiesETag != null ? capabilitiesETag.hashCode() : 0);
         result = 31 * result + (directEditingAvailable ? 1 : 0);
+        result = 31 * result + (userStatusAvailable ? 1 : 0);
         return result;
     }
 
@@ -241,6 +254,7 @@ public class Account implements Serializable {
                 ", textColor=" + textColor +
                 ", capabilitiesETag='" + capabilitiesETag + '\'' +
                 ", directEditingAvailable='" + directEditingAvailable + '\'' +
+                ", userStatusAvailable=" + userStatusAvailable +
                 '}';
     }
 }

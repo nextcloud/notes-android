@@ -342,8 +342,8 @@ public class NotesRepository {
         db.getAccountDao().updateModified(id, modified);
     }
 
-    public void updateDirectEditingAvailable(final long id, final boolean available) {
-        db.getAccountDao().updateDirectEditingAvailable(id, available);
+    public void updateAvailableFeatures(final long id, @NonNull Capabilities capabilities) {
+        db.getAccountDao().updateAvailableFeatures(id, capabilities.isDirectEditingAvailable(), capabilities.isUserStatusAvailable());
     }
 
     // Notes
