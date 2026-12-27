@@ -43,6 +43,7 @@
     <string name="app_name">Notas</string>
     <string name="app_name_long">Notas de Nextcloud</string>
     <string name="away">Lejos</string>
+    <string name="category_food">Comida</string>
     <string name="category_games">Juegos</string>
     <string name="category_movie">Película</string>
     <string name="category_movies">Películas</string>

@@ -55,6 +55,7 @@
     <string name="appear_offline">Aparecer como desconectado</string>
     <string name="away">Ausente</string>
     <string name="busy">Ocupado</string>
+    <string name="category_food">Comida</string>
     <string name="category_games">Juegos</string>
     <string name="category_movies">Películas</string>
     <string name="category_music">Música</string>
