@@ -105,6 +105,7 @@
     <string name="darkmode_dark">Qorong\'i</string>
     <string name="darkmode_light">Nur</string>
     <string name="darkmode_system_default">Tizim standarti</string>
+    <string name="delete_share">Delete share</string>
     <string name="direct_editing_error">Keng tahrirni yuklashda xatolik yuz berdi</string>
     <string name="dismiss">Rad etish</string>
     <string name="dnd">Bezovta qilmang</string>
