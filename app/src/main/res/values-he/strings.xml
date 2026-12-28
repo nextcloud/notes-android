@@ -89,6 +89,7 @@
     <string name="darkmode_dark">כהה</string>
     <string name="darkmode_light">בהירה</string>
     <string name="darkmode_system_default">ברירת מחדל של המערכת</string>
+    <string name="delete_share">Delete share</string>
     <string name="dismiss">שחרור</string>
     <string name="dontClear">לא לפנות</string>
     <string name="ecosystem_apps_display_files">קבצים</string>

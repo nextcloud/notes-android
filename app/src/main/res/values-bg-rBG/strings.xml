@@ -107,6 +107,7 @@
     <string name="darkmode_dark">Тъмно</string>
     <string name="darkmode_light">Светло</string>
     <string name="darkmode_system_default">Система по Подразбиране</string>
+    <string name="delete_share">Delete share</string>
     <string name="direct_editing_error">Грешка при зареждане на богато редактиране</string>
     <string name="dismiss">Затвори</string>
     <string name="dnd">Не безпокой</string>

@@ -245,9 +245,9 @@
     <string name="new_version_was_created">S\'ha creat una nova versió</string>
     <string name="no_account_configured_yet">Encara no s\'ha configurat cap compte</string>
     <string name="no_actions">No hi ha cap acció per a aquest usuari</string>
-    <string name="no_browser_available">No hi ha cap aplicació disponible per manegar els enllaços</string>
+    <string name="no_browser_available">No hi ha cap aplicació disponible per a gestionar els enllaços</string>
     <string name="no_category">Sense categoria</string>
-    <string name="no_email_app_available">No hi ha cap aplicació disponible per gestionar l\'adreça de correu</string>
+    <string name="no_email_app_available">No hi ha cap aplicació disponible per a gestionar l\'adreça de correu</string>
     <string name="no_notes_yet">Encara no hi ha notes</string>
     <string name="no_notes_yet_description">Premeu el botó + per a crear una nota nova</string>
     <string name="no_other_accounts">Encara no heu configurat cap altre compte.</string>
@@ -317,7 +317,7 @@
     <string name="settings_file_suffix_description">Extensió de fitxer per a les notes noves al Nextcloud</string>
     <string name="settings_file_suffix_success">Sufix dels fitxers nous: %1$s</string>
     <string name="settings_font_size">Mida de la lletra</string>
-    <string name="settings_font_title">Tipus de lletra de mida fixa</string>
+    <string name="settings_font_title">Lletra d’amplada fixa</string>
     <string name="settings_gridview">Visualització de quadrícula</string>
     <string name="settings_keep_screen_on">Mantén la pantalla encesa</string>
     <string name="settings_keep_screen_on_summary">Quan visualitzi o editi una nota</string>

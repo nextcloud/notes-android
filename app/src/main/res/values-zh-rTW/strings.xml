@@ -25,7 +25,7 @@
     <string name="about_version">你目前使用 %1$s</string>
     <string name="about_version_title">版本</string>
     <string name="account_access_renewed">您帳號的存取權已更新。</string>
-    <string name="account_imported">已匯入賬戶。</string>
+    <string name="account_imported">已匯入帳戶。</string>
     <string name="account_not_found">找不到帳號！</string>
     <string name="account_switch_dialog_status_fetching_error_message">無法擷取狀態，請重試。</string>
     <string name="action_back">返回</string>
@@ -136,7 +136,7 @@
     <string name="error_dialog_check_server_logs">您的 Nextcloud 設定有問題，請查看您的伺服器日誌檔。</string>
     <string name="error_dialog_insufficient_storage">您的 Nextcloud 已無可用空間，請刪除部份檔案以將您的本地修改同步至雲端。</string>
     <string name="error_dialog_min_version">Notes Android 功能要求 Nextcloud Android 應用程式最低版本為 3.18。</string>
-    <string name="error_dialog_redirect">您的伺服器以 HTTP 302 狀態代碼回應，這表示您尚未在伺服器上安裝 Notes 應用程式或配置錯誤。這可能是由於 .htaccess 檔案中的自訂覆寫或 Nextcloud 應用程式（如OID客戶端）引起的。</string>
+    <string name="error_dialog_redirect">您的伺服器以 HTTP 302 狀態代碼回應，這表示您尚未在伺服器上安裝 Notes 應用程式或配置錯誤。這可能是由於 .htaccess 檔案中的自訂覆寫或 Nextcloud 應用程式（如OID用戶端）引起的。</string>
     <string name="error_dialog_server_app_enabled">請確保您已在您的伺服器安裝並啟用了「筆記」應用程式。</string>
     <string name="error_dialog_timeout_instance">您的伺服器未在時限內回應，請確保您的 Nextcloud 正常運作。</string>
     <string name="error_dialog_timeout_toggle">請檢查您的網路連線，可以嘗試先停用行動數據或 Wi-Fi 然後再次啟用。</string>
@@ -173,17 +173,17 @@
     <string name="fontSize_large">大</string>
     <string name="fontSize_medium">中</string>
     <string name="fontSize_small">小</string>
-    <string name="formatting_help_cbf_body_1">筆記應用程式的主要設計目標是提供無干擾的工具，但您還是可以使用 Markdown 設定文字樣式。對於下面提到的各種示例，您可以使用捷徑，便無需輸入以下代碼即可設定文字樣式。</string>
+    <string name="formatting_help_cbf_body_1">筆記應用程式的主要設計目標是提供無干擾的工具，但您還是可以使用 Markdown 設定文字樣式。對於下面提到的各種示例，您可以使用捷徑，便無需輸入以下語法即可設定文字樣式。</string>
     <string name="formatting_help_cbf_body_2">只要選擇一些文字，或是在畫面上任一處點擊，就會跳出文字樣式選單，除了系統內建的操作%1$s、%2$s、%3$s，也包含其他操作，例如%4$s和%5$s。</string>
     <string name="formatting_help_cbf_title">文字樣式選單</string>
-    <string name="formatting_help_checkboxes_body_1">若要建立一個核取方塊，請在列表後使用中括號</string>
+    <string name="formatting_help_checkboxes_body_1">若要建立一個核取方塊，請在清單後使用中括號</string>
     <string name="formatting_help_checkboxes_body_2">項目 1</string>
     <string name="formatting_help_checkboxes_body_3">項目 2</string>
     <string name="formatting_help_checkboxes_title">核取方塊</string>
     <string name="formatting_help_code_body_1">有多種方式可以使用 Markdown 語法來設定程式碼的樣式，若您有單行的程式碼區塊，可以將程式碼包在兩個反引號 ` 中間。</string>
     <string name="formatting_help_code_body_2">Markdown 也支援所謂的程式碼圍籬，這個功能允許多行不縮排的程式碼。</string>
     <string name="formatting_help_code_body_3">如果您想要啟用程式碼語法標記，請指定程式語言：</string>
-    <string name="formatting_help_code_title">代碼</string>
+    <string name="formatting_help_code_title">程式碼</string>
     <string name="formatting_help_codefence" translateable="false">```</string>
     <string name="formatting_help_codefence_inline" translateable="false">`%1$s`</string>
     <string name="formatting_help_codefence_inline_escaped" translateable="false">\\`%1$s\\`</string>
@@ -192,9 +192,9 @@
     <string name="formatting_help_divider" translateable="false">---</string>
     <string name="formatting_help_images_alt">漂亮的圖片</string>
     <string name="formatting_help_images_body_1">連結必須是以協定和網域開頭的完整 URL 或以 %1$s 字元開頭的絕對位址。</string>
-    <string name="formatting_help_images_body_2">為符合 Markdown 格式，請在圖像 URL 中使用跳脫字元。 例如，將 URL 中空白替換為%1$s。</string>
+    <string name="formatting_help_images_body_2">為符合 Markdown 格式，請在圖像 URL 中使用跳脫字元。 例如，將 URL 中空白取代為%1$s。</string>
     <string name="formatting_help_images_title">圖片</string>
-    <string name="formatting_help_lists_body_1">有時您會想用數字列表：</string>
+    <string name="formatting_help_lists_body_1">有時您會想用數字清單：</string>
     <string name="formatting_help_lists_body_2">一</string>
     <string name="formatting_help_lists_body_3">二</string>
     <string name="formatting_help_lists_body_4">三</string>
@@ -427,7 +427,7 @@
         <item quantity="other">已刪除 %1$d 記事</item>
     </plurals>
     <plurals name="share_multiple">
-        <item quantity="other">共享 %1$d 記事內容</item>
+        <item quantity="other">分享 %1$d 則記事內容</item>
     </plurals>
     <plurals name="remove_account_message">
         <item quantity="other">刪除帳號 %1$s 同時也會永久刪除 %2$d 項未同步的修改</item>
