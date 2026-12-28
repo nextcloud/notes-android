@@ -428,6 +428,9 @@ public abstract class BaseNoteFragment extends BrandedFragment implements Catego
             } else {
                 Log.v(TAG, "... not saving, since nothing has changed");
             }
+            if (callback != null) {
+                callback.onFinish();
+            }
         } else {
             // FIXME requires database queries on main thread!
             note = repo.updateNoteAndSync(localAccount, note, newContent, null, callback);
