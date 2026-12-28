@@ -24,8 +24,8 @@ android {
         applicationId = "it.niedermann.owncloud.notes"
         minSdk = 28
         targetSdk = 36
-        versionCode = 350200009
-        versionName = "35.20.0 Alpha 09"
+        versionCode = 350200010
+        versionName = "35.20.0 Alpha 10"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
