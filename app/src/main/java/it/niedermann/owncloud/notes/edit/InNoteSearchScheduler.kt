@@ -30,6 +30,7 @@ class InNoteSearchScheduler @JvmOverloads constructor(
     }
 
     private var pendingSearch: Job? = null
+    private var pendingCount: Job? = null
     private var lastSearchDuration: Duration? = null
 
     fun search(query: String, content: () -> String?, listener: OccurrencesCountedListener) {
@@ -38,8 +39,8 @@ class InNoteSearchScheduler @JvmOverloads constructor(
         pendingSearch = lifecycleOwner.lifecycleScope.launch {
             delay(searchDelay)
             val start = timeSource.markNow()
-            val snapshot = content()
-            val count = withContext(countingDispatcher) { countOccurrences(snapshot, query) }
+            val count = countInBackground(content(), query)
+            pendingCount?.cancel()
             listener.onOccurrencesCounted(count)
             if (query.isNotEmpty()) {
                 lastSearchDuration = start.elapsedNow()
@@ -47,10 +48,22 @@ class InNoteSearchScheduler @JvmOverloads constructor(
         }
     }
 
+    fun count(query: String?, content: String?, listener: OccurrencesCountedListener) {
+        pendingCount?.cancel()
+        pendingCount = lifecycleOwner.lifecycleScope.launch {
+            listener.onOccurrencesCounted(countInBackground(content, query))
+        }
+    }
+
     fun cancel() {
         pendingSearch?.cancel()
         pendingSearch = null
+        pendingCount?.cancel()
+        pendingCount = null
     }
+
+    private suspend fun countInBackground(content: String?, query: String?): Int =
+        withContext(countingDispatcher) { countOccurrences(content, query) }
 
     private fun estimatedSearchDuration(content: String?): Duration =
         ASSUMED_SEARCH_DURATION_PER_CHAR * (content?.length ?: 0)

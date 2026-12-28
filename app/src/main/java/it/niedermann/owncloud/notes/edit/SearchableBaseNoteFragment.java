@@ -42,7 +42,6 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     protected static final long USER_CHANGING_TEXT_TIMEOUT = 200;
 
     private int currentOccurrence = 1;
-    private int occurrenceCount = 0;
     private SearchView searchView;
     private String searchQuery = null;
     private InNoteSearchScheduler searchScheduler;
@@ -165,7 +164,6 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
                     } else {
                         jumpToOccurrence();
                         colorWithText(searchQuery, null, color);
-                        occurrenceCount = InNoteSearchScheduler.countOccurrences(getContent(), searchQuery);
                         showSearchFabs();
                     }
 
@@ -180,28 +178,24 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
 
         if (next != null) {
             next.setOnClickListener(v -> {
-                currentOccurrence++;
-                jumpToOccurrence();
-                colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+                showOccurrence(currentOccurrence + 1);
             });
         }
 
         if (prev != null) {
             prev.setOnClickListener(v -> {
-                occurrenceCount = InNoteSearchScheduler.countOccurrences(getContent(),
-                        searchView.getQuery().toString());
-                currentOccurrence--;
-                jumpToOccurrence();
-                colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+                if (currentOccurrence > 1) {
+                    showOccurrence(currentOccurrence - 1);
+                } else {
+                    searchScheduler.count(searchQuery, getContent(), count -> showOccurrence(Math.max(count, 1)));
+                }
             });
         }
 
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(@NonNull String query) {
-                currentOccurrence++;
-                jumpToOccurrence();
-                colorWithText(query, currentOccurrence, color);
+                showOccurrence(currentOccurrence + 1);
                 return true;
             }
 
@@ -214,8 +208,7 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
 
             private void queryMatch(@NonNull String newText, int count) {
                 searchQuery = newText;
-                occurrenceCount = count;
-                if (occurrenceCount > 1) {
+                if (count > 1) {
                     showSearchFabs();
                 } else {
                     hideSearchFabs();
@@ -287,16 +280,18 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
         }
     }
 
+    private void showOccurrence(int occurrence) {
+        currentOccurrence = occurrence;
+        jumpToOccurrence();
+        colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+    }
+
     private void jumpToOccurrence() {
         final var layout = getLayout();
         if (layout == null) {
             Log.w(TAG, "getLayout() is null");
         } else if (getContent() == null || getContent().isEmpty()) {
             Log.w(TAG, "getContent is null or empty");
-        } else if (currentOccurrence < 1) {
-            // if currentOccurrence is lower than 1, jump to last occurrence
-            currentOccurrence = occurrenceCount;
-            jumpToOccurrence();
         } else if (searchQuery != null && !searchQuery.isEmpty()) {
             final String currentContent = getContent().toLowerCase();
             final int indexOfNewText = indexOfNth(currentContent, searchQuery.toLowerCase(), 0, currentOccurrence);
@@ -324,12 +319,11 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     private static int indexOfNth(String input, String value, int startIndex, int nth) {
         if (nth < 1)
             throw new IllegalArgumentException("Param 'nth' must be greater than 0!");
-        if (nth == 1)
-            return input.indexOf(value, startIndex);
-        final int idx = input.indexOf(value, startIndex);
-        if (idx == -1)
-            return -1;
-        return indexOfNth(input, value, idx + 1, nth - 1);
+        int index = input.indexOf(value, startIndex);
+        for (int i = 1; i < nth && index != -1; i++) {
+            index = input.indexOf(value, index + 1);
+        }
+        return index;
     }
 
     @CallSuper

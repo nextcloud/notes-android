@@ -52,7 +52,6 @@ class InNoteSearchSchedulerTest {
         search(LONG_QUERY)
 
         assertCountIsDeliveredAfter(MIN_DELAY)
-        assertEquals(listOf(LONG_QUERY_COUNT), counts)
     }
 
     @Test
@@ -66,7 +65,6 @@ class InNoteSearchSchedulerTest {
     @Test
     fun delayIsTwiceTheMeasuredSearchDuration() {
         completeSearchTaking(MEASURED_DURATION)
-
         search(OTHER_LONG_QUERY)
 
         assertCountIsDeliveredAfter(MEASURED_DURATION * 2)
@@ -75,7 +73,6 @@ class InNoteSearchSchedulerTest {
     @Test
     fun shortQueryAddsExtraDelayToMeasuredDelay() {
         completeSearchTaking(MEASURED_DURATION)
-
         search(SHORT_QUERY)
 
         assertCountIsDeliveredAfter(MEASURED_DURATION * 2 + SHORT_QUERY_EXTRA_DELAY)
@@ -84,7 +81,6 @@ class InNoteSearchSchedulerTest {
     @Test
     fun delayIsCappedAtMaximum() {
         completeSearchTaking(SLOW_DURATION)
-
         search(OTHER_LONG_QUERY)
 
         assertCountIsDeliveredAfter(MAX_DELAY)
@@ -93,7 +89,6 @@ class InNoteSearchSchedulerTest {
     @Test
     fun shortQueryDelayIsCappedAtMaximum() {
         completeSearchTaking(SLOW_DURATION)
-
         search(SHORT_QUERY)
 
         assertCountIsDeliveredAfter(MAX_DELAY)
@@ -101,7 +96,7 @@ class InNoteSearchSchedulerTest {
 
     @Test
     fun firstSearchInLongNoteWaitsDelayEstimatedFromNoteLength() {
-        search(LONG_QUERY, note(length = 20_000))
+        search(LONG_QUERY, "x".repeat(20_000))
 
         assertCountIsDeliveredAfter(200.milliseconds)
     }
@@ -202,11 +197,35 @@ class InNoteSearchSchedulerTest {
     }
 
     @Test
-    fun cancelDropsPendingQuery() {
-        search(LONG_QUERY)
+    fun countStartsInBackgroundWithoutDelay() {
+        scheduler(queuedDispatcher).count(LONG_QUERY, CONTENT) { counts += it }
+        advanceBy(Duration.ZERO)
+        assertEquals(emptyList<Int>(), counts)
+
+        runPendingWork()
+        assertEquals(listOf(LONG_QUERY_COUNT), counts)
+    }
+
+    @Test
+    fun countKeepsPendingSearchAndIsReplacedByItsResult() {
+        val scheduler = scheduler(queuedDispatcher)
+        scheduler.search(OTHER_LONG_QUERY, { CONTENT }) { counts += it }
+        advanceBy(MIN_DELAY)
+        scheduler.count(LONG_QUERY, CONTENT) { counts += it }
+        runPendingWork()
+
+        assertEquals(listOf(OTHER_LONG_QUERY_COUNT), counts)
+    }
+
+    @Test
+    fun cancelDropsPendingSearchAndRunningCount() {
+        val scheduler = scheduler(queuedDispatcher)
+        scheduler.search(LONG_QUERY, { CONTENT }) { counts += it }
+        scheduler.count(LONG_QUERY, CONTENT) { counts += it }
 
         scheduler.cancel()
         advanceBy(MAX_DELAY)
+        runPendingWork()
 
         assertEquals(emptyList<Int>(), counts)
     }
@@ -226,8 +245,6 @@ class InNoteSearchSchedulerTest {
     }
 
     private fun scheduler(dispatcher: CoroutineDispatcher) = InNoteSearchScheduler(owner, dispatcher, timeSource)
-
-    private fun note(length: Int) = "x".repeat(length)
 
     private fun search(query: String, content: String = CONTENT, duration: Duration = Duration.ZERO) {
         scheduler.search(query, { content }) { count ->
@@ -250,9 +267,8 @@ class InNoteSearchSchedulerTest {
     }
 
     private fun runPendingWork() {
-        while (pendingWork.isNotEmpty()) {
-            pendingWork.removeFirst().run()
-        }
+        generateSequence(pendingWork::removeFirstOrNull).forEach(Runnable::run)
+        advanceBy(Duration.ZERO)
     }
 
     private fun advanceBy(duration: Duration) {
