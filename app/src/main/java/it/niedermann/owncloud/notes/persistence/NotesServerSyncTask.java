@@ -123,12 +123,14 @@ abstract class NotesServerSyncTask extends Thread {
         final String step = "Push " + describe(note);
         Log.d(TAG, step + ": " + note.getStatus());
         try {
-            switch (note.getStatus()) {
-                case LOCAL_EDITED, LOCAL_FAVORITED -> pushEditedNote(note);
-                case LOCAL_DELETED -> pushDeletedNote(note);
-                default ->
-                        throw new IllegalStateException("Unknown State of Note " + note + ": " + note.getStatus());
-            }
+            NoteCreation.pushOnce(repo, note, currentNote -> {
+                switch (currentNote.getStatus()) {
+                    case LOCAL_EDITED, LOCAL_FAVORITED -> pushEditedNote(currentNote);
+                    case LOCAL_DELETED -> pushDeletedNote(currentNote);
+                    default ->
+                            throw new IllegalStateException("Unknown State of Note " + currentNote + ": " + currentNote.getStatus());
+                }
+            });
             return true;
         } catch (NextcloudHttpRequestFailedException e) {
             if (e.getStatusCode() == HTTP_NOT_MODIFIED) {

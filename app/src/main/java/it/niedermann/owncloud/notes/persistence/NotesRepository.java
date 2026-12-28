@@ -546,7 +546,7 @@ public class NotesRepository {
         return db.getNoteDao()
                 .getRemoteIdAndId(accountId)
                 .stream()
-                .collect(toMap(Note::getRemoteId, Note::getId));
+                .collect(toMap(Note::getRemoteId, Note::getId, (first, duplicate) -> first));
     }
 
     @AnyThread
