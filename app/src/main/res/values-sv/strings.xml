@@ -7,7 +7,7 @@
     <string name="about_credits_tab_title">Medverkande</string>
     <string name="about_developers_original_author">Ursprunglig upphovsperson</string>
     <string name="about_developers_title">Utvecklare</string>
-    <string name="about_icons_disclaimer_app_icon">För originalikonen, se %1$s.</string>
+    <string name="about_icons_disclaimer_app_icon">Se %1$s för originalikonen.</string>
     <string name="about_icons_disclaimer_mdi">Material Design Icons</string>
     <string name="about_icons_disclaimer_mdi_icons">Alla andra ikoner som används i appen ingår i %1$s. Google Inc. har skapat dem och licensierar dem enligt Apache License 2.0.</string>
     <string name="about_icons_disclaimer_title">Ikoner</string>
@@ -68,7 +68,7 @@
     <string name="appearance_and_behavior">Utseende och beteende</string>
     <string name="append_to_note">Lägg till i anteckningen</string>
     <string name="away">Borta</string>
-    <string name="backup">Vi upptäckte ett fel i appen som inte går att återställa från. Säkerhetskopiera dina anteckningar.</string>
+    <string name="backup">Ett fel har uppstått i appen som inte går att återhämta sig från. Säkerhetskopiera dina osynkroniserade ändringar och rensa lagringen för Anteckningar.</string>
     <string name="busy">Upptagen</string>
     <string name="category_bake">Bakning</string>
     <string name="category_checklists">Checklistor</string>
@@ -103,9 +103,9 @@
     <string name="clear">Rensa</string>
     <string name="clear_status_after">Rensa status efter</string>
     <string name="clipboard_label">Text kopierad från %1$s</string>
-    <string name="clipboard_no_text_to_copy">Det fanns ingen text att kopiera till urklipp</string>
+    <string name="clipboard_no_text_to_copy">Ingen text togs emot för kopiering till urklipp</string>
     <string name="clipboard_text_copied">Länken har kopierats</string>
-    <string name="clipboard_unexpected_error">Oväntat fel när text kopierades till urklipp</string>
+    <string name="clipboard_unexpected_error">Ett oväntat fel uppstod vid kopiering till urklipp</string>
     <string name="common_delete">Ta bort</string>
     <string name="common_loading">Läser in …</string>
     <string name="common_ok">OK</string>
@@ -143,17 +143,17 @@
     <string name="error_dialog_tip_clear_storage">Du kan tömma lagringen genom att öppna appinformationen och välja Lagring → Rensa lagring. ⚠️ Varning: Då tas osynkroniserade anteckningar bort!</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Inaktivera alla batterioptimeringar för Nextcloud-appen och Anteckningar-appen.</string>
     <string name="error_dialog_tip_files_delete_storage">Om det inte hjälper att tvångsavsluta båda apparna kan du försöka tömma deras lagring.</string>
-    <string name="error_dialog_tip_files_force_stop">Något verkar vara fel med Nextcloud-appen. Försök att tvångsavsluta både Nextcloud-appen och Anteckningar-appen.</string>
+    <string name="error_dialog_tip_files_force_stop">Något verkar vara fel med Nextcloud-appen. Tvångsavsluta både Nextcloud-appen och appen Anteckningar.</string>
     <string name="error_dialog_tip_files_outdated">Nextcloud-appen verkar vara föråldrad. Besök Google Play Butik eller F-Droid för att hämta den senaste versionen.</string>
     <string name="error_dialog_tip_token_mismatch_clear_storage">Om problemet kvarstår kan du försöka lösa det genom att tömma lagringen för båda apparna: Nextcloud och Anteckningar.</string>
-    <string name="error_dialog_tip_token_mismatch_retry">Tvångsavsluta appen och starta sedan om den. Det kan ha uppstått en felaktig anslutning till Nextcloud-appen.</string>
+    <string name="error_dialog_tip_token_mismatch_retry">Tvångsavsluta appen och starta sedan om den. Anslutningen till Nextcloud-appen kan ha misslyckats.</string>
     <string name="error_dialog_title">Å nej – vad händer nu? 🙁</string>
     <string name="error_dialog_we_need_info">Vi behöver följande tekniska uppgifter för att kunna hjälpa dig:</string>
     <string name="error_maintenance_mode">Servern är i underhållsläge</string>
     <string name="error_no_network">Ingen nätverksanslutning</string>
     <string name="error_setting_status_message">Ett fel uppstod när statusmeddelandet skulle anges!</string>
     <string name="error_sync">Synkroniseringen misslyckades: %1$s</string>
-    <string name="error_sync_account_removed">Det här kontot har tagits bort från appen Nextcloud Filer. Logga in igen med samma konto (%1$s) för att fortsätta synkronisera.</string>
+    <string name="error_sync_account_removed">Det här kontot har tagits bort från Nextcloud-appen för filer. Logga in igen med samma konto (%1$s) för att fortsätta synkronisera.</string>
     <string name="error_sync_insufficient_storage">Ditt lagringsutrymme i Nextcloud är fullt. Frigör utrymme för att synkronisera dina ändringar.</string>
     <string name="error_sync_locked">En anteckning är öppen i en annan app. Stäng den där för att synkronisera dina ändringar.</string>
     <string name="error_sync_maintenance">Servern är i underhållsläge. Dina ändringar synkroniseras senare.</string>
@@ -176,7 +176,7 @@
     <string name="formatting_help_cbf_body_1">Ett av de viktigaste designmålen för Anteckningar-appen är att vara ett verktyg utan distraktioner. Du kan ändå formatera text med Markdown. I flera av exemplen nedan kan du använda kortkommandon för att formatera anteckningar utan att skriva in koden.</string>
     <string name="formatting_help_cbf_body_2">Markera ett textstycke eller placera markören var som helst. Då visas en snabbmeny med standardalternativ som %1$s, %2$s och %3$s samt alternativ som %4$s och %5$s.</string>
     <string name="formatting_help_cbf_title">Kontextbaserad formatering</string>
-    <string name="formatting_help_checkboxes_body_1">Använd en lista med hakparenteser för att skapa en kryssruta</string>
+    <string name="formatting_help_checkboxes_body_1">Använd hakparenteser i en lista för att skapa en kryssruta</string>
     <string name="formatting_help_checkboxes_body_2">Punkt 1</string>
     <string name="formatting_help_checkboxes_body_3">Punkt 2</string>
     <string name="formatting_help_checkboxes_title">Kryssrutor</string>
@@ -250,7 +250,7 @@
     <string name="no_email_app_available">Det finns ingen app som kan öppna e-postadresser</string>
     <string name="no_notes_yet">Inga anteckningar ännu</string>
     <string name="no_notes_yet_description">Tryck på plustecknet (+) för att skapa en ny anteckning</string>
-    <string name="no_other_accounts">Du har inte konfigurerat några andra konton ännu.</string>
+    <string name="no_other_accounts">Du har ännu inte konfigurerat några andra konton.</string>
     <string name="noteMode_plain_edit">Oformaterat redigeringsläge</string>
     <string name="noteMode_plain_preview">Oformaterad förhandsvisning</string>
     <string name="noteMode_remember_last">Kom ihåg mitt senaste val</string>
@@ -326,7 +326,7 @@
     <string name="settings_note_mode">Visningsläge för anteckningar</string>
     <string name="settings_note_mode_new">Beteende när anteckningar öppnas</string>
     <string name="settings_notes_path">Ange mapp</string>
-    <string name="settings_notes_path_description">Mapp för att lagra dina anteckningar i ditt Nextcloud</string>
+    <string name="settings_notes_path_description">Mapp för att lagra dina anteckningar i Nextcloud</string>
     <string name="settings_notes_path_success">Ny anteckningsmapp: %1$s</string>
     <string name="settings_prevent_screen_capture">Förhindra skärminspelning</string>
     <string name="settings_show_ecosystem_apps">Visa appväxlare</string>
@@ -404,7 +404,7 @@
     <string name="users_and_groups_search_provider_authority">com.nextcloud.android.providers.UsersAndGroupsSearchProvider</string>
     <string name="users_and_groups_search_provider_share_with">com.nextcloud.android.providers.UsersAndGroupsSearchProvider.action.SHARE_WITH</string>
     <string name="version_restore_failed">Det gick inte att återställa versionen</string>
-    <string name="version_restore_failed_unsupported">Återställning av versioner stöds inte. Uppgradera appen Nextcloud Filer.</string>
+    <string name="version_restore_failed_unsupported">Återställning av versioner stöds inte. Uppgradera Nextcloud-appen för filer.</string>
     <string name="version_restored">Versionen har återställts</string>
     <string name="welcome_text">Välkommen till %1$s</string>
     <string name="whats_your_status">Vad är din status?</string>
