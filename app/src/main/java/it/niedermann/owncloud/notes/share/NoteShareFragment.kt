@@ -63,6 +63,7 @@ import it.niedermann.owncloud.notes.share.dialog.SharePasswordDialogFragment
 import it.niedermann.owncloud.notes.share.dialog.SharePasswordDialogFragment.Companion.newInstance
 import it.niedermann.owncloud.notes.share.dialog.SharePasswordDialogFragment.SharePasswordDialogListener
 import it.niedermann.owncloud.notes.share.helper.AvatarLoader
+import it.niedermann.owncloud.notes.share.helper.ShareSuggestionCursorManager
 import it.niedermann.owncloud.notes.share.helper.UsersAndGroupsSearchProvider
 import it.niedermann.owncloud.notes.share.listener.NoteShareItemAction
 import it.niedermann.owncloud.notes.share.listener.ShareeListAdapterListener
@@ -94,6 +95,7 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
     QuickPermissionSharingBottomSheetActions, SharePasswordDialogListener {
     private var executorService: ScheduledExecutorService? = null
     private var future: Future<*>? = null
+    private var suggestionCursorManager: ShareSuggestionCursorManager? = null
     private var binding: ActivityNoteShareBinding? = null
     private var note: Note? = null
     private var account: Account? = null
@@ -204,6 +206,8 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
     private fun setupSearchView() {
         val context = context ?: return
         val suggestionAdapter = SuggestionAdapter(context, null, account!!)
+        suggestionCursorManager?.close()
+        val cursorManager = ShareSuggestionCursorManager(suggestionAdapter).also { suggestionCursorManager = it }
         val provider = UsersAndGroupsSearchProvider(context, repository)
 
         binding!!.searchView.setSuggestionsAdapter(suggestionAdapter)
@@ -222,21 +226,12 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
         }
 
         binding!!.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                // return true to prevent the query from being processed;
-                return true
-            }
+            override fun onQueryTextSubmit(query: String?): Boolean = true
 
             override fun onQueryTextChange(newText: String): Boolean {
                 if (newText.isNotEmpty()) {
                     binding!!.progressBar.visibility = View.VISIBLE
-
-                    // Cancel the previous task if it's still running
-                    if (future != null && !future!!.isDone) {
-                        future!!.cancel(true)
-                    }
-
-                    // Schedule a new task with a delay
+                    future?.cancel(true)
                     future = executorService!!.schedule(Runnable schedule@{
                         if (capabilities == null) {
                             Log_OC.d(TAG, "Capabilities cannot be null")
@@ -244,23 +239,22 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
                         }
                         val isFederationShareAllowed = capabilities!!.federationShare
                         try {
-                            val cursor =
-                                provider.searchForUsersOrGroups(newText, isFederationShareAllowed)
-
+                            val cursor = provider.searchForUsersOrGroups(newText, isFederationShareAllowed)
                             activity?.runOnUiThread {
-                                if (binding!!.searchView.isVisible) {
-                                    suggestionAdapter.swapCursor(cursor)
-                                }
-                                binding!!.progressBar.visibility = View.GONE
-                            }
+                                val isActive = binding?.searchView
+                                    ?.let { it.isVisible && it.query.isNotEmpty() } == true
+                                cursorManager.deliver(cursor, isActive)
+                                binding?.progressBar?.visibility = View.GONE
+                            } ?: cursor?.close()
                         } catch (e: Exception) {
                             Log_OC.d(TAG, "Exception setupSearchView.onQueryTextChange: $e")
-                            activity?.runOnUiThread { binding!!.progressBar.visibility = View.GONE }
+                            activity?.runOnUiThread { binding?.progressBar?.visibility = View.GONE }
                         }
                     }, SEARCH_DELAY_MS, TimeUnit.MILLISECONDS)
                 } else {
+                    future?.cancel(true)
                     binding!!.progressBar.visibility = View.GONE
-                    suggestionAdapter.swapCursor(null)
+                    cursorManager.clear()
                 }
                 return false
             }
@@ -277,21 +271,18 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
         }
 
         binding!!.searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
-            override fun onSuggestionSelect(position: Int): Boolean {
-                return false
-            }
+            override fun onSuggestionSelect(position: Int): Boolean = false
 
             override fun onSuggestionClick(position: Int): Boolean {
                 val cursor = suggestionAdapter.cursor
                 if (cursor != null && cursor.moveToPosition(position)) {
                     val suggestion =
                         cursor.getString(cursor.getColumnIndexOrThrow(SearchManager.SUGGEST_COLUMN_TEXT_1))
-                    binding!!.searchView.setQuery(suggestion, false)
-
                     val shareWith =
                         cursor.getString(cursor.getColumnIndexOrThrow(UsersAndGroupsSearchProvider.SHARE_WITH))
                     val shareType =
                         cursor.getInt(cursor.getColumnIndexOrThrow(UsersAndGroupsSearchProvider.SHARE_TYPE))
+                    binding!!.searchView.setQuery(suggestion, false)
                     navigateNoteShareDetail(shareWith, shareType)
                 }
                 return true
@@ -798,8 +789,15 @@ class NoteShareFragment : BrandedFragment(), ShareeListAdapterListener, NoteShar
         util.notes.themeSearchCardView(binding!!.searchCardWrapper)
     }
 
+    override fun onDestroyView() {
+        future?.cancel(true)
+        suggestionCursorManager?.close()
+        suggestionCursorManager = null
+        super.onDestroyView()
+    }
+
     override fun onDestroy() {
-        executorService!!.shutdown()
+        executorService?.shutdown()
         super.onDestroy()
     }
 
