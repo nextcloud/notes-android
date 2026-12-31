@@ -218,7 +218,7 @@
     <string name="formatting_help_text_title">ข้อความ</string>
     <string name="fourHours">4 ชั่วโมง</string>
     <string name="http_status_code">รหัสสถานะ HTTP: %1$d</string>
-    <string name="invisible">ซ่อนตัว</string>
+    <string name="invisible">มองไม่เห็น</string>
     <string name="label_all_notes">โน้ตทั้งหมด</string>
     <string name="label_favorites">รายการโปรด</string>
     <string name="link_share_allow_upload_and_editing">อนุญาตการอัปโหลดและแก้ไข</string>

@@ -59,7 +59,7 @@
     <string name="add_account">Afegeix un compte</string>
     <string name="add_another_public_share_link">Afegeix un altre enllaç</string>
     <string name="add_category">Afegeix %1$s</string>
-    <string name="add_new_public_share">Afegeix nou enllaç d\'accés públic</string>
+    <string name="add_new_public_share">Afegeix un enllaç públic nou</string>
     <string name="added_content">S\'ha afegit «%1$s»</string>
     <string name="allow_resharing">Permet l\'ús compartit derivat</string>
     <string name="app_name">Notes</string>
@@ -105,7 +105,7 @@
     <string name="clipboard_label">Text copiat des de %1$s</string>
     <string name="clipboard_no_text_to_copy">No s\'ha rebut cap text per copiar al porta-retalls</string>
     <string name="clipboard_text_copied">S\'ha copiat l\'enllaç</string>
-    <string name="clipboard_unexpected_error">Error inesperat mentre es copiava al porta-papers</string>
+    <string name="clipboard_unexpected_error">Error inesperat mentre es copiava al porta-retalls</string>
     <string name="common_delete">Suprimir</string>
     <string name="common_loading">S\'està carregant…</string>
     <string name="common_ok">D\'acord</string>
@@ -241,7 +241,7 @@
     <string name="menu_preview">Previsualitza</string>
     <string name="menu_share">Comparteix</string>
     <string name="menu_shared_note">Nota compartida</string>
-    <string name="mute_all_notifications">Silencieu totes les notificacions</string>
+    <string name="mute_all_notifications">Silencia totes les notificacions</string>
     <string name="new_version_was_created">S\'ha creat una nova versió</string>
     <string name="no_account_configured_yet">Encara no s\'ha configurat cap compte</string>
     <string name="no_actions">No hi ha cap acció per a aquest usuari</string>
@@ -269,7 +269,7 @@
     <string name="note_share_activity_search_text">Nom, ID del núvol federat o adreça electrònica…</string>
     <string name="note_share_activity_send_copy_to">Envia una còpia a</string>
     <string name="note_share_activity_share_icon_content_description">icona de compartició de la nota</string>
-    <string name="note_share_activity_share_link">Comparteix un enllaç</string>
+    <string name="note_share_activity_share_link">Enllaç de compartició</string>
     <string name="note_share_activity_shared_with_you">Compartit per %1$s</string>
     <string name="note_share_activity_subject_shared_with_you">\"%1$s\" us ha estat compartit</string>
     <string name="note_share_activity_user_icon_content_description">icona d\'usuari de la compartició de la nota</string>
@@ -347,9 +347,9 @@
     <string name="share_internal_link_to_file_text">L\'enllaç de compartició intern només funciona per a usuaris amb permís d\'accés a aquest fitxer</string>
     <string name="share_internal_link_to_folder_text">L\'enllaç de compartició intern només funciona per a usuaris amb permís d\'accés a aquesta carpeta</string>
     <string name="share_known_remote_on_clarification">al %1$s</string>
-    <string name="share_link">Comparteix un enllaç</string>
+    <string name="share_link">Enllaç de compartició</string>
     <string name="share_link_password_title">Escriviu una contrasenya</string>
-    <string name="share_link_with_label">Compartir enllaç (%1$s)</string>
+    <string name="share_link_with_label">Enllaç de compartició (%1$s)</string>
     <string name="share_no_expiration_date_label">Estableix la data de caducitat</string>
     <string name="share_no_password_title">Estableix una contrasenya</string>
     <string name="share_password_dialog_fragment_share_link_optional_password_title">Introduïu una contrasenya opcional</string>
@@ -366,7 +366,7 @@
     <string name="share_room_clarification">%1$s(conversa)</string>
     <string name="share_send_new_email">Envia un correu nou</string>
     <string name="share_settings">Paràmetres</string>
-    <string name="share_via_link_section_title">Comparteix un enllaç</string>
+    <string name="share_via_link_section_title">Enllaç de compartició</string>
     <string name="share_via_link_send_link_label">Envia l\'enllaç</string>
     <string name="share_via_link_unset_password">Treu</string>
     <string name="share_with_title">Comparteix amb…</string>
