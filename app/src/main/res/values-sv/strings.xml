@@ -33,7 +33,7 @@
     <string name="action_delete_note">Ta bort anteckningen</string>
     <string name="action_edit_category">Redigera kategori</string>
     <string name="action_edit_save">Spara</string>
-    <string name="action_favorite">Favoritmarkera</string>
+    <string name="action_favorite">Lägg till i favoriter</string>
     <string name="action_formatting_help">Formatering</string>
     <string name="action_note_deleted">Tog bort %1$s</string>
     <string name="action_search">Sök</string>
@@ -60,7 +60,7 @@
     <string name="add_another_public_share_link">Lägg till en annan länk</string>
     <string name="add_category">Lägg till %1$s</string>
     <string name="add_new_public_share">Lägg till en ny offentlig delningslänk</string>
-    <string name="added_content">Lade till ”%1$s”</string>
+    <string name="added_content">”%1$s” lades till</string>
     <string name="allow_resharing">Tillåt vidaredelning</string>
     <string name="app_name">Anteckningar</string>
     <string name="app_name_long">Nextcloud Notes</string>
@@ -98,7 +98,7 @@
     <string name="category_todo">Att göra</string>
     <string name="category_todos">Att göra</string>
     <string name="category_work">Arbete</string>
-    <string name="change_note_title">Ändra anteckningstitel</string>
+    <string name="change_note_title">Ändra anteckningens titel</string>
     <string name="choose_account">Välj konto</string>
     <string name="clear">Rensa</string>
     <string name="clear_status_after">Rensa status efter</string>
@@ -140,11 +140,11 @@
     <string name="error_dialog_server_app_enabled">Kontrollera att appen Notes är installerad och aktiverad på servern.</string>
     <string name="error_dialog_timeout_instance">Servern svarade inte inom den angivna tiden. Kontrollera att Nextcloud-instansen fungerar som den ska.</string>
     <string name="error_dialog_timeout_toggle">Kontrollera nätverksanslutningen. Ibland kan det hjälpa att slå av och på mobildata eller Wi-Fi.</string>
-    <string name="error_dialog_tip_clear_storage">Du kan tömma lagringen genom att öppna appinformationen och välja Lagring → Rensa lagring. ⚠️ Varning: Då tas osynkroniserade anteckningar bort!</string>
+    <string name="error_dialog_tip_clear_storage">Du kan tömma lagringen genom att öppna appinformationen och välja Lagring → Rensa lagring. ⚠️ Varning: Då tas anteckningar som ännu inte har synkroniserats bort!</string>
     <string name="error_dialog_tip_disable_battery_optimizations">Inaktivera alla batterioptimeringar för Nextcloud-appen och Anteckningar-appen.</string>
     <string name="error_dialog_tip_files_delete_storage">Något verkar vara fel med Nextcloud-appen. Försök att tvångsavsluta både Nextcloud-appen och Nextcloud Notes-appen.</string>
     <string name="error_dialog_tip_files_force_stop">Något verkar vara fel med Nextcloud-appen. Försök att tvångsavsluta både Nextcloud-appen och Nextcloud Notes-appen.</string>
-    <string name="error_dialog_tip_files_outdated">Nextcloud-appen verkar vara föråldrad. Besök Google Play Butik eller F-Droid för att hämta den senaste versionen.</string>
+    <string name="error_dialog_tip_files_outdated">Nextcloud-appen verkar vara föråldrad. Besök Google Play eller F-Droid för att hämta den senaste versionen.</string>
     <string name="error_dialog_tip_token_mismatch_clear_storage">Om problemet kvarstår kan du försöka tömma lagringen för båda apparna: Nextcloud och Nextcloud Notes.</string>
     <string name="error_dialog_tip_token_mismatch_retry">Tvångsavsluta appen och starta sedan om den. Anslutningen till Nextcloud-appen kan ha misslyckats.</string>
     <string name="error_dialog_title">Å nej – vad händer nu? 🙁</string>
@@ -166,7 +166,7 @@
     <string name="error_sync_unauthorized">Din inloggning är inte längre giltig. Logga in igen i Nextcloud Files-appen.</string>
     <string name="error_synchronization">Synkroniseringen misslyckades</string>
     <string name="error_unknown">Ett okänt fel uppstod.</string>
-    <string name="failed_the_remove_share">Kunde inte ta bort delningen</string>
+    <string name="failed_the_remove_share">Det gick inte att ta bort delningen</string>
     <string name="failed_update_ui">Det gick inte att uppdatera gränssnittet</string>
     <string name="file_detail_sharing_fragment_no_contact_app_message">Det finns ingen app som kan välja kontakter</string>
     <string name="file_list_seconds_ago">sekunder sedan</string>
@@ -191,7 +191,7 @@
     <string name="formatting_help_codefence_outer" translateable="false">````</string>
     <string name="formatting_help_divider" translateable="false">---</string>
     <string name="formatting_help_images_alt">Snygg bild</string>
-    <string name="formatting_help_images_body_1">Länkar måste vara fullständiga webbadresser som börjar med ett protokoll och en domän, eller absoluta sökvägar som börjar med tecknet %1$s.</string>
+    <string name="formatting_help_images_body_1">Länkar måste vara antingen fullständiga webbadresser som börjar med ett protokoll och en domän eller absoluta sökvägar som börjar med tecknet %1$s.</string>
     <string name="formatting_help_images_body_2">För att följa Markdown-formatet ska du URL-koda specialtecken i bildens webbadress. Ersätt till exempel mellanslag med %1$s i webbadressen.</string>
     <string name="formatting_help_images_title">Bilder</string>
     <string name="formatting_help_lists_body_1">Ibland vill du skapa en numrerad lista:</string>
@@ -223,7 +223,7 @@
     <string name="label_favorites">Favoriter</string>
     <string name="link_share_allow_upload_and_editing">Tillåt uppladdning och redigering</string>
     <string name="link_share_editing">Redigering</string>
-    <string name="link_share_file_drop">Endast uppladdning</string>
+    <string name="link_share_file_drop">Filinlämning (endast uppladdning)</string>
     <string name="link_share_view_only">Endast visning</string>
     <string name="listview_no_content">Inget innehåll</string>
     <string name="listview_updated_last_month">Förra månaden</string>
@@ -288,7 +288,7 @@
     <string name="note_share_detail_activity_no_share_permission_selected">Välj minst en behörighet för delningen.</string>
     <string name="note_share_detail_activity_password_error_message">Lösenordet verkar vara lite svagt. För bättre säkerhet bör du använda ett längre lösenord med en blandning av bokstäver, siffror och symboler.</string>
     <string name="note_share_detail_activity_send_share">Ange meddelande</string>
-    <string name="note_share_detail_activity_set_note">Ange meddelande</string>
+    <string name="note_share_detail_activity_set_note">Ange anteckning</string>
     <string name="note_share_detail_activity_share_copy_link">Dela och kopiera länken</string>
     <string name="note_share_detail_activity_share_link_empty_password">Du måste ange ett lösenord</string>
     <string name="note_share_detail_activity_share_send_note">Meddelande till mottagaren</string>
@@ -314,7 +314,7 @@
     <string name="settings_enable_direct_edit">Direktredigering</string>
     <string name="settings_enable_direct_edit_summary">När funktionen är inaktiverad döljs den avancerade redigeraren.</string>
     <string name="settings_file_suffix">Filändelse</string>
-    <string name="settings_file_suffix_description">Filändelse för nya anteckningar i din Nextcloud</string>
+    <string name="settings_file_suffix_description">Filändelse för nya anteckningar i Nextcloud</string>
     <string name="settings_file_suffix_success">Ny filändelse: %1$s</string>
     <string name="settings_font_size">Teckenstorlek</string>
     <string name="settings_font_title">Teckensnitt med fast bredd</string>
@@ -324,7 +324,7 @@
     <string name="settings_lock">Applås (beta)</string>
     <string name="settings_lock_summary">Enhetens autentiseringsuppgifter</string>
     <string name="settings_note_mode">Beteende när anteckningar öppnas</string>
-    <string name="settings_note_mode_new">Beteende när anteckningar öppnas</string>
+    <string name="settings_note_mode_new">När anteckningar öppnas</string>
     <string name="settings_notes_path">Mapp för att lagra dina anteckningar i Nextcloud</string>
     <string name="settings_notes_path_description">Mapp för att lagra dina anteckningar i Nextcloud</string>
     <string name="settings_notes_path_success">Förhindra skärmbilder</string>
@@ -332,7 +332,7 @@
     <string name="settings_show_ecosystem_apps">Förslag på Nextcloud-appar i navigeringsrubriken</string>
     <string name="settings_show_ecosystem_apps_summary">Förslag på Nextcloud-appar i navigeringsrubriken</string>
     <string name="settings_swipe_actions">Svepåtgärder</string>
-    <string name="settings_swipe_actions_summary">Favoritmarkera eller ta bort anteckningar genom att svepa</string>
+    <string name="settings_swipe_actions_summary">Svep för att favoritmarkera eller ta bort anteckningar</string>
     <string name="settings_theme_title">Tema</string>
     <string name="settings_wifi_only">Synkronisera endast via Wi-Fi</string>
     <string name="share">Dela</string>
@@ -349,7 +349,7 @@
     <string name="share_known_remote_on_clarification">på %1$s</string>
     <string name="share_link">Delningslänk</string>
     <string name="share_link_password_title">Ange ett lösenord</string>
-    <string name="share_link_with_label">Dela länk (%1$s)</string>
+    <string name="share_link_with_label">Dela länken (%1$s)</string>
     <string name="share_no_expiration_date_label">Ange utgångsdatum</string>
     <string name="share_no_password_title">Ange lösenord</string>
     <string name="share_password_dialog_fragment_share_link_optional_password_title">Ange ett valfritt lösenord</string>
@@ -435,6 +435,6 @@
     </plurals>
     <plurals name="remove_account_message">
         <item quantity="one">Om du tar bort kontot %1$s försvinner också en osynkroniserad ändring som inte går att återställa.</item>
-        <item quantity="other">Om du tar bort kontot %1$s tas också %2$d osynkroniserade ändringar bort permanent.</item>
+        <item quantity="other">Om du tar bort kontot %1$s försvinner också %2$d osynkroniserade ändringar oåterkalleligt.</item>
     </plurals>
 </resources>
