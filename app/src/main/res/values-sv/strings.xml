@@ -327,7 +327,7 @@
     <string name="settings_note_mode_new">När anteckningar öppnas</string>
     <string name="settings_notes_path">Mapp för att lagra dina anteckningar i Nextcloud</string>
     <string name="settings_notes_path_description">Mapp för att lagra dina anteckningar i Nextcloud</string>
-    <string name="settings_notes_path_success">Förhindra skärmbilder</string>
+    <string name="settings_notes_path_success">Ny anteckningsmapp: %1$s</string>
     <string name="settings_prevent_screen_capture">Förhindra skärmbilder</string>
     <string name="settings_show_ecosystem_apps">Förslag på Nextcloud-appar i navigeringsrubriken</string>
     <string name="settings_show_ecosystem_apps_summary">Förslag på Nextcloud-appar i navigeringsrubriken</string>
