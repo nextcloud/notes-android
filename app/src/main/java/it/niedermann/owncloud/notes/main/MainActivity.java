@@ -208,9 +208,17 @@ public class MainActivity extends LockedActivity implements NoteClickListener, A
                         runOnUiThread(() -> mainViewModel.postCurrentAccount(account));
                     } catch (NextcloudFilesAppAccountNotFoundException e) {
                         // Verbose log output for https://github.com/nextcloud/notes-android/issues/1256
-                        runOnUiThread(() -> showAppAccountNotFoundAlertDialog(e));
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                showAppAccountNotFoundAlertDialog(e);
+                            }
+                        });
                     } catch (NoCurrentAccountSelectedException e) {
-                        runOnUiThread(() -> ExceptionDialogFragment.newInstance(e).show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName()));
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed() && !getSupportFragmentManager().isStateSaved()) {
+                                ExceptionDialogFragment.newInstance(e).show(getSupportFragmentManager(), ExceptionDialogFragment.class.getSimpleName());
+                            }
+                        });
                     }
                 });
             }
