@@ -301,8 +301,8 @@
     <string name="pref_value_font_normal">Normal</string>
     <string name="pref_value_lock">Passwortschutz</string>
     <string name="pref_value_wifi_and_mobile">Über WLAN und mobile Daten synchronisieren</string>
-    <string name="progress_import">Importiere Notiz %1$d von %2$d…</string>
-    <string name="progress_import_indeterminate">Importiere Notizen…</string>
+    <string name="progress_import">Importiere Notiz %1$d von %2$d …</string>
+    <string name="progress_import_indeterminate">Importiere Notizen …</string>
     <string name="public_share_name">Neuer Name</string>
     <string name="remote">(extern)</string>
     <string name="remove_account">%1$s entfernen</string>
