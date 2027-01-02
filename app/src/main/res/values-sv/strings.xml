@@ -115,7 +115,7 @@
     <string name="darkmode_dark">Mörkt</string>
     <string name="darkmode_light">Ljust</string>
     <string name="darkmode_system_default">Följ systeminställningen</string>
-    <string name="delete_share">Fel vid inläsning av redigering av formaterad text</string>
+    <string name="delete_share">Ta bort delningen</string>
     <string name="direct_editing_error">Fel vid inläsning av redigering av formaterad text</string>
     <string name="dismiss">Stäng</string>
     <string name="dnd">Stör ej</string>
@@ -152,7 +152,7 @@
     <string name="error_maintenance_mode">Servern är i underhållsläge</string>
     <string name="error_no_network">Ingen nätverksanslutning</string>
     <string name="error_setting_status_message">Ett fel uppstod när statusmeddelandet skulle anges!</string>
-    <string name="error_sync">Det här kontot har tagits bort från Nextcloud Files-appen. Logga in igen med samma konto (%1$s) för att fortsätta synkronisera.</string>
+    <string name="error_sync">Synkroniseringen misslyckades: %1$s</string>
     <string name="error_sync_account_removed">Det här kontot har tagits bort från Nextcloud Files-appen. Logga in igen med samma konto (%1$s) för att fortsätta synkronisera.</string>
     <string name="error_sync_insufficient_storage">Ditt lagringsutrymme i Nextcloud är fullt. Frigör utrymme för att synkronisera dina ändringar.</string>
     <string name="error_sync_locked">En anteckning är öppen i en annan app. Stäng den där för att synkronisera dina ändringar.</string>
@@ -372,7 +372,7 @@
     <string name="share_with_title">Dela med…</string>
     <string name="shared_text_empty">Den delade texten var tom</string>
     <string name="shortcut_create_long">Skapa en ny anteckning</string>
-    <string name="simple_about">Säkerhetskopia</string>
+    <string name="simple_about">Om</string>
     <string name="simple_backup">Säkerhetskopia</string>
     <string name="simple_cancel">Avbryt</string>
     <string name="simple_checkbox">Kryssruta</string>
@@ -394,7 +394,7 @@
     <string name="sort_alphabetically">Sortera alfabetiskt</string>
     <string name="sort_last_modified">Sortera efter ändringsdatum</string>
     <string name="status_message">Statusmeddelande</string>
-    <string name="status_set_fail_message">Byt till redigering av oformaterad text</string>
+    <string name="status_set_fail_message">Det gick inte att ange status!</string>
     <string name="switch_to_plain_editing">Byt till redigering av oformaterad text</string>
     <string name="thirtyMinutes">30 minuter</string>
     <string name="thisWeek">Denna vecka</string>
@@ -413,7 +413,7 @@
     <string name="widget_note_list_placeholder">Inga anteckningar</string>
     <string name="widget_note_list_title">Anteckningslista</string>
     <string name="widget_single_note_loading">Läser in anteckning…</string>
-    <string name="widget_single_note_note_not_found">Enskild anteckning</string>
+    <string name="widget_single_note_note_not_found">Anteckningen hittades inte</string>
     <string name="widget_single_note_title">Enskild anteckning</string>
     <string name="write_email">Skicka e-post</string>
     <string name="you_have_to_be_connected_to_the_internet_in_order_to_add_an_account">Du måste vara ansluten till internet för att lägga till ett konto.</string>

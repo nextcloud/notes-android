@@ -103,9 +103,9 @@
     <string name="clear">清除</string>
     <string name="clear_status_after">繼此之後清空狀態</string>
     <string name="clipboard_label">文字已由 %1$s 複製</string>
-    <string name="clipboard_no_text_to_copy">無任何文字複製到剪貼板。</string>
+    <string name="clipboard_no_text_to_copy">無任何文字複製到剪貼簿。</string>
     <string name="clipboard_text_copied">已複製連結</string>
-    <string name="clipboard_unexpected_error">複製到剪貼板時出現不可遇期的錯誤</string>
+    <string name="clipboard_unexpected_error">複製到剪貼簿時出現不可遇期的錯誤</string>
     <string name="common_delete">刪除</string>
     <string name="common_loading">加載中…</string>
     <string name="common_ok">OK</string>
