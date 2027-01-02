@@ -64,6 +64,9 @@
             android:name=".share.NoteShareDetailActivity" />
 
         <activity
+            android:name=".activities.version.VersionActivity" />
+
+        <activity
             android:name=".importaccount.ImportAccountActivity"
             android:label="@string/add_account" />
 

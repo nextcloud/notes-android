@@ -12,6 +12,7 @@ import com.owncloud.android.lib.resources.files.model.FileVersion
 import it.niedermann.owncloud.notes.activities.adapter.model.Activity
 import it.niedermann.owncloud.notes.activities.adapter.model.ActivityListItem
 import it.niedermann.owncloud.notes.activities.adapter.model.ActivityListItem.FileVersionItem
+import it.niedermann.owncloud.notes.activities.adapter.model.VersionKind
 
 data class ActivitiesData(
     val activities: ArrayList<Activity> = arrayListOf(),
@@ -25,11 +26,24 @@ data class ActivitiesData(
             activities.map { ActivityListItem.ActivityItem(it) }
         )
         items.addAll(
-            versions.map { FileVersionItem(context, it) }
+            versionItems(context)
         )
         items.sortDescending()
         return items
     }
 
     fun isEmpty() : Boolean = activities.isEmpty() && versions.isEmpty()
+
+    private fun versionItems(context: Context): List<FileVersionItem> {
+        val newest = versions.maxByOrNull { it.modifiedTimestamp }
+        val oldest = versions.minByOrNull { it.modifiedTimestamp }
+        return versions.map { version ->
+            val kind = when (version) {
+                newest -> VersionKind.CURRENT
+                oldest -> VersionKind.INITIAL
+                else -> VersionKind.INTERMEDIATE
+            }
+            FileVersionItem(context, version, kind)
+        }
+    }
 }

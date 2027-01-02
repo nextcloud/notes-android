@@ -11,18 +11,22 @@ import android.util.Log
 import com.nextcloud.android.sso.aidl.NextcloudRequest
 import com.nextcloud.android.sso.api.NextcloudAPI
 import com.nextcloud.android.sso.api.Response
+import com.nextcloud.android.sso.exceptions.NextcloudHttpRequestFailedException
 import com.nextcloud.android.sso.exceptions.NextcloudUnsupportedMethodException
 import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.owncloud.android.lib.common.network.WebdavEntry
 import com.owncloud.android.lib.common.network.WebdavUtils
 import com.owncloud.android.lib.resources.files.model.FileVersion
 import it.niedermann.owncloud.notes.activities.repository.model.RestoreVersionsResult
+import it.niedermann.owncloud.notes.activities.repository.model.VersionContentResult
+import it.niedermann.owncloud.notes.activities.repository.model.VersionReference
 import it.niedermann.owncloud.notes.activities.repository.model.VersionsResult
 import org.apache.jackrabbit.webdav.DavConstants
 import org.apache.jackrabbit.webdav.MultiStatus
 import org.apache.jackrabbit.webdav.client.methods.PropFindMethod
 import org.apache.jackrabbit.webdav.xml.DomUtil
 import java.io.ByteArrayOutputStream
+import java.net.HttpURLConnection
 
 
 class VersionsAPI (
@@ -31,7 +35,7 @@ class VersionsAPI (
     private val davEndpoint: String
 ) {
     fun fetchVersions(fileId: Long) : VersionsResult {
-        val uri = "${getDavPath()}versions/${ssoAccount.userId}/versions/$fileId"
+        val uri = "${getVersionsPath()}/versions/$fileId"
         val propSet = WebdavUtils.getFileVersionPropSet()
 
         val query = PropFindMethod(uri, propSet, DavConstants.DEPTH_1)
@@ -55,11 +59,30 @@ class VersionsAPI (
         }
     }
 
-    fun restoreVersion(version: FileVersion): RestoreVersionsResult {
+    fun fetchVersionContent(version: VersionReference): VersionContentResult {
+        val request = NextcloudRequest.Builder()
+            .setMethod("GET")
+            .setUrl(getVersionFilePath(version))
+            .build()
+
+        return try {
+            val response = nextcloudAPI.performNetworkRequestV2(request)
+            val content = response.body.use { it.readBytes().toString(Charsets.UTF_8) }
+            VersionContentResult.Success(content.removePrefix(BYTE_ORDER_MARK))
+        } catch (e: NextcloudHttpRequestFailedException) {
+            Log.e(TAG, "Unable to fetch version content: $e")
+            if (e.statusCode == HttpURLConnection.HTTP_NOT_FOUND) VersionContentResult.NotFound
+            else VersionContentResult.Failed
+        } catch (e: Exception) {
+            Log.e(TAG, "Unable to fetch version content: $e")
+            VersionContentResult.Failed
+        }
+    }
+
+    fun restoreVersion(version: VersionReference): RestoreVersionsResult {
         // Version restore is a move from the versions file path to the original one
-        val versionsPath = "${getDavPath()}versions/${ssoAccount.userId}"
-        val source = "$versionsPath/versions/${version.localId}/${Uri.encode(version.fileName)}"
-        val destination = "$versionsPath/restore/${version.localId}"
+        val source = getVersionFilePath(version)
+        val destination = "${getVersionsPath()}/restore/${version.fileId}"
         val request = NextcloudRequest.Builder()
             .setMethod("MOVE")
             .setUrl(source)
@@ -113,7 +136,13 @@ class VersionsAPI (
         return davEndpoint
     }
 
+    private fun getVersionsPath(): String = "${getDavPath()}versions/${ssoAccount.userId}"
+
+    private fun getVersionFilePath(version: VersionReference): String =
+        "${getVersionsPath()}/versions/${version.fileId}/${Uri.encode(version.revisionId)}"
+
     companion object {
         val TAG = "VersionsAPI"
+        private const val BYTE_ORDER_MARK = "\uFEFF"
     }
 }
