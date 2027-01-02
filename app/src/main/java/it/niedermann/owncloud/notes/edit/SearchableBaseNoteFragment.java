@@ -7,7 +7,6 @@
 package it.niedermann.owncloud.notes.edit;
 
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Layout;
 import android.text.TextUtils;
 import android.util.Log;
@@ -30,8 +29,6 @@ import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException;
 import com.nextcloud.android.sso.helper.SingleAccountHelper;
 import com.nextcloud.android.sso.model.SingleSignOnAccount;
 
-import java.util.regex.Pattern;
-
 import it.niedermann.owncloud.notes.R;
 import it.niedermann.owncloud.notes.branding.BrandingUtil;
 import it.niedermann.owncloud.notes.persistence.entity.Account;
@@ -45,12 +42,9 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     protected static final long USER_CHANGING_TEXT_TIMEOUT = 200;
 
     private int currentOccurrence = 1;
-    private int occurrenceCount = 0;
     private SearchView searchView;
     private String searchQuery = null;
-    private static final int delay = 50; // If the search string does not change after $delay ms, then the search task starts.
-    private static final int shortStringDelay = 200; // A longer delay for short search strings.
-    private static final int shortStringSize = 3; // The maximum length of a short search string.
+    private InNoteSearchScheduler searchScheduler;
     private boolean directEditEnabled = false;
 
     @ColorInt
@@ -91,6 +85,7 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        searchScheduler = new InNoteSearchScheduler(getViewLifecycleOwner());
         directEditEnabled = checkDirectEditingAvailableAndEnabled();
         if (directEditEnabled) {
             ExtendedFloatingActionButton edit = getNormalEditButton();
@@ -162,13 +157,13 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
 
                 if (currentVisibility != oldVisibility) {
                     if (currentVisibility != View.VISIBLE) {
+                        searchScheduler.cancel();
                         colorWithText("", null, color);
                         searchQuery = "";
                         hideSearchFabs();
                     } else {
                         jumpToOccurrence();
                         colorWithText(searchQuery, null, color);
-                        occurrenceCount = countOccurrences(getContent(), searchQuery);
                         showSearchFabs();
                     }
 
@@ -183,43 +178,37 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
 
         if (next != null) {
             next.setOnClickListener(v -> {
-                currentOccurrence++;
-                jumpToOccurrence();
-                colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+                showOccurrence(currentOccurrence + 1);
             });
         }
 
         if (prev != null) {
             prev.setOnClickListener(v -> {
-                occurrenceCount = countOccurrences(getContent(), searchView.getQuery().toString());
-                currentOccurrence--;
-                jumpToOccurrence();
-                colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+                if (currentOccurrence > 1) {
+                    showOccurrence(currentOccurrence - 1);
+                } else {
+                    searchScheduler.count(searchQuery, getContent(), count -> showOccurrence(Math.max(count, 1)));
+                }
             });
         }
 
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            private DelayQueryRunnable delayQueryTask;
-            private final Handler handler = new Handler();
-
             @Override
             public boolean onQueryTextSubmit(@NonNull String query) {
-                currentOccurrence++;
-                jumpToOccurrence();
-                colorWithText(query, currentOccurrence, color);
+                showOccurrence(currentOccurrence + 1);
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(@NonNull String newText) {
-                queryWithHandler(newText);
+                searchScheduler.search(newText, SearchableBaseNoteFragment.this::getContent,
+                        count -> queryMatch(newText, count));
                 return true;
             }
 
-            private void queryMatch(@NonNull String newText) {
+            private void queryMatch(@NonNull String newText, int count) {
                 searchQuery = newText;
-                occurrenceCount = countOccurrences(getContent(), searchQuery);
-                if (occurrenceCount > 1) {
+                if (count > 1) {
                     showSearchFabs();
                 } else {
                     hideSearchFabs();
@@ -227,37 +216,6 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
                 currentOccurrence = 1;
                 jumpToOccurrence();
                 colorWithText(searchQuery, currentOccurrence, color);
-            }
-
-            private void queryWithHandler(@NonNull String newText) {
-                if (delayQueryTask != null) {
-                    delayQueryTask.cancel();
-                    handler.removeCallbacksAndMessages(null);
-                }
-                delayQueryTask = new DelayQueryRunnable(newText);
-                // If there are few chars in the search pattern, we should start the search later.
-                handler.postDelayed(delayQueryTask, newText.length() > shortStringSize ? delay : shortStringDelay);
-            }
-
-            class DelayQueryRunnable implements Runnable {
-                private String text;
-                private boolean canceled = false;
-
-                public DelayQueryRunnable(String text) {
-                    this.text = text;
-                }
-
-                @Override
-                public void run() {
-                    if (canceled) {
-                        return;
-                    }
-                    queryMatch(text);
-                }
-
-                public void cancel() {
-                    canceled = true;
-                }
             }
         });
     }
@@ -322,16 +280,18 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
         }
     }
 
+    private void showOccurrence(int occurrence) {
+        currentOccurrence = occurrence;
+        jumpToOccurrence();
+        colorWithText(searchView.getQuery().toString(), currentOccurrence, color);
+    }
+
     private void jumpToOccurrence() {
         final var layout = getLayout();
         if (layout == null) {
             Log.w(TAG, "getLayout() is null");
         } else if (getContent() == null || getContent().isEmpty()) {
             Log.w(TAG, "getContent is null or empty");
-        } else if (currentOccurrence < 1) {
-            // if currentOccurrence is lower than 1, jump to last occurrence
-            currentOccurrence = occurrenceCount;
-            jumpToOccurrence();
         } else if (searchQuery != null && !searchQuery.isEmpty()) {
             final String currentContent = getContent().toLowerCase();
             final int indexOfNewText = indexOfNth(currentContent, searchQuery.toLowerCase(), 0, currentOccurrence);
@@ -359,29 +319,11 @@ public abstract class SearchableBaseNoteFragment extends BaseNoteFragment {
     private static int indexOfNth(String input, String value, int startIndex, int nth) {
         if (nth < 1)
             throw new IllegalArgumentException("Param 'nth' must be greater than 0!");
-        if (nth == 1)
-            return input.indexOf(value, startIndex);
-        final int idx = input.indexOf(value, startIndex);
-        if (idx == -1)
-            return -1;
-        return indexOfNth(input, value, idx + 1, nth - 1);
-    }
-
-    private static int countOccurrences(String haystack, String needle) {
-        if (haystack == null || haystack.isEmpty() || needle == null || needle.isEmpty()) {
-            return 0;
+        int index = input.indexOf(value, startIndex);
+        for (int i = 1; i < nth && index != -1; i++) {
+            index = input.indexOf(value, index + 1);
         }
-        // Use regrex which is faster before.
-        // Such that the main thread will not stop for a long tilme
-        // And so there will not an ANR problem
-        final var matcher = Pattern.compile(needle, Pattern.CASE_INSENSITIVE | Pattern.LITERAL)
-                .matcher(haystack);
-
-        int count = 0;
-        while (matcher.find()) {
-            count++;
-        }
-        return count;
+        return index;
     }
 
     @CallSuper
